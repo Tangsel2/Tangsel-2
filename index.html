@@ -48595,6 +48595,8 @@
                     state.saveStatus = 'error';
                     // e.g. private browsing / storage disabled - target stays in-memory only
                 }
+                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
+                    window.ts2ScheduleDashboardSave();
                 clearTimeout(saveStatusTimer);
                 saveStatusTimer = setTimeout( () => {
                     state.saveStatus = null;
@@ -48727,6 +48729,8 @@
                 } catch (e) {
                     alert('Pengaturan tampilan tidak dapat disimpan. Gambar latar mungkin terlalu besar.');
                 }
+                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
+                    window.ts2ScheduleDashboardSave();
             }
             function loadPromos() {
                 try {
@@ -48769,6 +48773,8 @@
             function savePromoImages() {
                 try {
                     localStorage.setItem(PROMO_IMAGES_KEY, JSON.stringify(state.promoImages));
+                    if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
+                        window.ts2ScheduleDashboardSave();
                     return true;
                 } catch (e) {
                     console.error('Gagal menyimpan gambar promo:', e);
@@ -48779,12 +48785,20 @@
             function savePromos() {
                 try {
                     localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(state.promos));
-                } catch (e) {}
+                } catch (e) {
+                    console.error('Gagal menyimpan promo di browser:', e);
+                }
+                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
+                    window.ts2ScheduleDashboardSave();
             }
             function savePromoSpeed() {
                 try {
                     localStorage.setItem(PROMO_SPEED_KEY, String(state.promoSpeed));
-                } catch (e) {}
+                } catch (e) {
+                    console.error('Gagal menyimpan kecepatan promo di browser:', e);
+                }
+                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
+                    window.ts2ScheduleDashboardSave();
             }
             let promoTimer = null;
             let promoBannerTimer = null;
@@ -48866,27 +48880,13 @@
             }
             async function submitAdminLogin(event) {
                 event.preventDefault();
-                const username = document.getElementById('admin-username').value.trim().toLowerCase();
+                const email = document.getElementById('admin-username').value.trim().toLowerCase();
                 const password = document.getElementById('admin-password').value;
-                state.adminLoginUsername = username;
-                if (username !== ADMIN_USERNAME) {
-                    state.adminLoginError = 'Username atau password salah.';
-                    render();
-                    return;
-                }
+                state.adminLoginUsername = email;
                 try {
-                    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-                    const bits = await crypto.subtle.deriveBits({
-                        name: 'PBKDF2',
-                        salt: new TextEncoder().encode(ADMIN_PASSWORD_SALT),
-                        iterations: ADMIN_PASSWORD_ITERATIONS,
-                        hash: 'SHA-256'
-                    }, key, 256);
-                    const digest = Array.from(new Uint8Array(bits)).map(function(value) {
-                        return value.toString(16).padStart(2, '0');
-                    }).join('');
-                    if (digest !== ADMIN_PASSWORD_HASH) {
-                        state.adminLoginError = 'Username atau password salah.';
+                    const result = await window.ts2SupabaseSignIn(email, password);
+                    if (!result.ok) {
+                        state.adminLoginError = result.message;
                         render();
                         return;
                     }
@@ -48899,11 +48899,18 @@
                     render();
                 } catch (error) {
                     console.error('Verifikasi login Admin gagal:', error);
-                    state.adminLoginError = 'Login tidak dapat diverifikasi oleh browser ini.';
+                    state.adminLoginError = error.message || 'Login Admin tidak dapat diverifikasi.';
                     render();
                 }
             }
-            function logoutAdmin() {
+            async function logoutAdmin() {
+                try {
+                    await window.ts2SupabaseSignOut();
+                } catch (error) {
+                    console.error('Gagal keluar dari Supabase:', error);
+                    alert('Sesi Admin tidak dapat ditutup dengan benar. Periksa koneksi, lalu coba lagi.');
+                    return;
+                }
                 state.adminAuthenticated = false;
                 state.adminLoginOpen = false;
                 state.adminLoginError = '';
@@ -48930,7 +48937,7 @@
                 return '<div class="admin-login-overlay" role="presentation" onclick="if(event.target===this)closeAdminLogin()"><form class="admin-login-card" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" onsubmit="submitAdminLogin(event)" onclick="event.stopPropagation()">' +
                     '<button type="button" class="admin-login-close" aria-label="Tutup" onclick="closeAdminLogin()">✕</button>' +
                     '<div class="admin-login-icon">🔐</div><h2 id="admin-login-title">Masuk Admin</h2><p>Masuk untuk mengakses pengaturan dan fitur administrasi.</p>' +
-                    '<label>Username<input id="admin-username" name="username" autocomplete="username" value="' + escapeHtml(state.adminLoginUsername) + '" required></label>' +
+                    '<label>Email Admin<input id="admin-username" name="email" type="email" autocomplete="username" value="' + escapeHtml(state.adminLoginUsername) + '" required></label>' +
                     '<label>Password<input id="admin-password" name="password" type="password" autocomplete="current-password" required></label>' +
                     (state.adminLoginError ? '<div class="admin-login-error" role="alert">' + escapeHtml(state.adminLoginError) + '</div>' : '') +
                     '<div class="admin-login-actions"><button type="button" class="btn" onclick="closeAdminLogin()">Batal</button><button type="submit" class="btn active">Masuk</button></div></form></div>';
@@ -49390,11 +49397,6 @@
                 };
             }
             const BAKED_RANGE = initialDateRangeForMonth(BAKED_RAW, BAKED_ACTIVE_MONTH);
-            const ADMIN_USERNAME = 'admin';
-            const ADMIN_PASSWORD_SALT = 'ReportTS2-Admin-v1';
-            const ADMIN_PASSWORD_HASH = 'dfe560a716194685e1bd9a0b1974fa069c7967618d9051d3b891d7bc0d3f7890';
-            const ADMIN_PASSWORD_ITERATIONS = 120000;
-
             let state = {
                 page: 'dashboard',
                 adminAuthenticated: false,
@@ -50750,9 +50752,9 @@
                 if (!file)
                     return;
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = async function(e) {
                     busyShow('Membaca master data... file besar bisa memakan 10-30 detik.');
-                    setTimeout(function() {
+                    setTimeout(async function() {
                         try {
                             const data = new Uint8Array(e.target.result);
                             // No cellDates:true here on purpose - keep dates as raw Excel serial numbers so
@@ -50782,6 +50784,7 @@
                             state.selectedStore = '';
                             state.salesStoreFilter = '';
                             render();
+                            await window.ts2UploadMasterFile(file);
                         } catch (err) {
                             alert('Gagal membaca file: ' + err.message);
                         }
@@ -50843,7 +50846,7 @@
                 }
             }
             /* Auto-load dimatikan supaya dashboard mulai dari 0 data. Ubah ke true bila ingin file master di folder yang sama dibaca otomatis lagi. */
-            const AUTO_LOAD_MASTER = true;
+            const AUTO_LOAD_MASTER = false;
             if (AUTO_LOAD_MASTER)
                 window.addEventListener('load', autoLoadMaster);
             /* ============ TEMPLATE EXCEL MASTER DATA ============
@@ -50898,6 +50901,8 @@
                 state.selectedStore = '';
                 state.salesStoreFilter = '';
                 render();
+                if (window.ts2ClearMasterFile)
+                    window.ts2ClearMasterFile();
             }
             function resetTargets() {
                 if (!requireAdmin())
@@ -63952,7 +63957,7 @@
                 if (!file)
                     return;
                 const rd = new FileReader();
-                rd.onload = function(e) {
+                rd.onload = async function(e) {
                     try {
                         const wb = XLSX.read(fixZip64Local(new Uint8Array(e.target.result)), {
                             type: 'array'
@@ -63960,6 +63965,7 @@
                         if (!payTryWb(wb, file.name))
                             throw new Error('kolom Site, Transaction Date, Bank Name (atau Main Issuer Desc. untuk file lama) & Amount tidak ditemukan');
                         render();
+                        await window.ts2UploadPaymentFile(file);
                     } catch (err) {
                         alert('Gagal membaca data payment: ' + err.message);
                     }
@@ -65470,5 +65476,8 @@
             render();
             startPromoBannerRotation();
         </script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="supabase-config.js"></script>
+        <script src="supabase-backend.js"></script>
     </body>
 </html>
