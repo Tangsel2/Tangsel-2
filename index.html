@@ -41981,15 +41981,16 @@
             .promo-marquee-track {
                 display: flex;
                 width: max-content;
+                padding-left: 100%;
                 animation: promo-marquee-run 24s linear infinite;
             }
             .promo-marquee-track span {
-                padding-left: 35px;
+                padding-right: 35px;
                 font-size: 12px;
                 font-weight: 800;
             }
             @keyframes promo-marquee-run {
-                to { transform: translateX(-50%); }
+                to { transform: translateX(-100%); }
             }
             .category-store-filter {
                 display: flex;
@@ -56244,7 +56245,7 @@
 
             function renderEmptyBanner() {
                 const text = state.displaySettings.tickerText || 'Selamat datang di Dashboard Tangsel 2';
-                return '<section class="promo-marquee-block"><div class="promo-marquee"><div class="promo-marquee-track" style="animation-duration:' + Number(state.displaySettings.tickerSpeed || 24) + 's"><span>' + escapeHtml(text) + '</span><span aria-hidden="true">' + escapeHtml(text) + '</span></div></div></section>';
+                return '<section class="promo-marquee-block"><div class="promo-marquee"><div class="promo-marquee-track" style="animation-duration:' + Number(state.displaySettings.tickerSpeed || 24) + 's"><span>' + escapeHtml(text) + '</span></div></div></section>';
             }
 
             function renderPromoHighlightCard() {
