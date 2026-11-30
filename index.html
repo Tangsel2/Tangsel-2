@@ -36631,6 +36631,7 @@
             }
             .promo-editor { padding: 18px; }
             .promo-preview { min-height: 430px; padding: 18px; overflow: hidden; }
+            .promo-user-running { min-height: 0; }
             .promo-editor-title,.promo-preview-title {
                 font-weight: 900;
                 color: var(--text-strong);
@@ -36688,6 +36689,40 @@
             .promo-item.inactive .promo-dot { background: var(--muted-2); }
             .promo-item-name { font-size: 12px; font-weight: 900; color: var(--text-strong); }
             .promo-item-date { font-size: 10px; color: var(--muted); margin-top: 2px; }
+            .promo-user-list { display: grid; gap: 10px; }
+            .promo-user-entry {
+                overflow: hidden;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: var(--card);
+            }
+            .promo-user-toggle {
+                display: grid;
+                grid-template-columns: 9px minmax(0,1fr) auto;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 12px;
+                border: 0;
+                background: var(--sub);
+                color: var(--text-strong);
+                text-align: left;
+                cursor: pointer;
+            }
+            .promo-user-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+            .promo-user-toggle:not(.active) .promo-dot { background: var(--muted-2); }
+            .promo-user-folder { padding: 12px; border-top: 1px solid var(--border); }
+            .promo-user-folder-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 12px;
+                color: var(--text-mid);
+                font-size: 11px;
+            }
+            .promo-user-folder-empty { padding: 14px; color: var(--muted); font-size: 12px; text-align: center; }
             .promo-actions { display: flex; gap: 5px; }
             .promo-actions button {
                 border: 1px solid var(--border);
@@ -36699,56 +36734,38 @@
             }
             .promo-stage {
                 position: relative;
-                min-height: 345px;
+                min-height: 0;
                 border-radius: 18px;
                 background:
                     radial-gradient(circle at 85% 20%, rgba(255,255,255,.18), transparent 24%),
                     linear-gradient(135deg, #0f9d66 0%, #2c7d64 48%, #244c63 100%);
                 color: #fff;
                 display: flex;
-                align-items: center;
+                flex-direction: column;
+                align-items: stretch;
                 overflow: hidden;
-                padding: 34px;
+                padding: 0;
                 box-shadow: 0 18px 40px rgba(20,40,50,.18);
             }
             .promo-stage.portrait {
-                min-height: 520px;
-                max-width: 430px;
-                margin: 0 auto;
+                min-height: 0;
+                max-width: 100%;
             }
             .promo-stage-image {
-                position: absolute;
-                inset: 0;
+                display: block;
                 width: 100%;
-                height: 100%;
+                height: clamp(280px, 42vw, 520px);
                 object-fit: contain;
                 background: #10243a;
             }
-            .promo-stage:has(.promo-stage-image:not([hidden])) {
-                background: #10243a;
-            }
-            .promo-stage:has(.promo-stage-image:not([hidden]))::after {
-                display: none;
-            }
-            .promo-stage:has(.promo-stage-image:not([hidden])) .promo-stage-content {
-                align-self: end;
+            .promo-stage.portrait .promo-stage-image { height: clamp(320px, 72vw, 600px); }
+            .promo-stage-content {
+                position: relative;
+                z-index: 1;
                 max-width: 100%;
-                width: 100%;
-                margin: 0 -34px -34px;
-                padding: 48px 34px 26px;
-                background: linear-gradient(transparent,rgba(0,0,0,.76));
+                padding: 24px 28px;
+                background: linear-gradient(135deg, #0f9d66 0%, #2c7d64 48%, #244c63 100%);
             }
-            .promo-stage::after {
-                content: "";
-                position: absolute;
-                width: 220px;
-                height: 220px;
-                right: -70px;
-                bottom: -95px;
-                border: 28px solid rgba(255,255,255,.10);
-                border-radius: 50%;
-            }
-            .promo-stage-content { position: relative; z-index: 1; max-width: 72%; }
             .promo-stage-label {
                 display: inline-block;
                 background: rgba(255,255,255,.16);
@@ -36935,9 +36952,10 @@
             }
             @media (max-width: 900px) {
                 .promo-layout { grid-template-columns: 1fr; }
-                .promo-stage { min-height: 300px; }
-                .promo-stage-content { max-width: 88%; }
-                .promo-stage.portrait { min-height: min(135vw, 520px); }
+                .promo-stage { min-height: 0; }
+                .promo-stage-image { height: min(62vw, 420px); }
+                .promo-stage.portrait .promo-stage-image { height: min(115vw, 560px); }
+                .promo-stage-content { max-width: 100%; }
                 .promo-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
                 .promo-image-card img { height: min(62vw, 320px); }
                 .promo-image-card.portrait img { height: min(95vw, 460px); }
@@ -41972,7 +41990,7 @@
         <style>
             body.user-view input[type="file"],
             body.user-view .slide-download-btn,
-            body.user-view [onclick*="download"],
+            body.user-view [onclick*="download"]:not(.promo-user-download),
             body.user-view [onclick*="captureCatPopup"],
             body.user-view [onclick*="shareFile"],
             body.user-view [onclick*="downloadTemplate"],
@@ -49161,7 +49179,7 @@
                     state.pendingPromoUploadLoading = false;
                     document.getElementById('promo-folder-existing').value = '';
                     document.getElementById('promo-folder-upload-status').textContent =
-                        folderName + ' · ' + images.length + ' gambar siap. Klik “Simpan Promo” untuk menyimpan.';
+                        folderName + ' · ' + images.length + ' gambar siap. Klik “Simpan Promo” untuk menayangkan ke semua pengguna.';
                 }).catch(function(error) {
                     state.pendingPromoImages = [];
                     state.pendingPromoFolder = '';
@@ -49246,8 +49264,6 @@
                     setPromoBannerImageOrientation(activeImage);
             });
             function downloadPromoImage(id) {
-                if (!requireAdmin())
-                    return;
                 const image = state.promoImages.find(function(item) { return item.id === id; });
                 if (!image)
                     return;
@@ -49302,6 +49318,13 @@
                 state.promoFolderOpen[folder] = !state.promoFolderOpen[folder];
                 render();
             }
+            function toggleUserPromoFolder(button) {
+                const promoId = button && button.dataset ? button.dataset.promoId : '';
+                if (!promoId)
+                    return;
+                state.userPromoOpenId = state.userPromoOpenId === promoId ? '' : promoId;
+                render();
+            }
             function setPromoFolderHighlight(folder) {
                 if (!requireAdmin())
                     return;
@@ -49335,11 +49358,18 @@
                 startPromoBannerRotation();
             }
             function downloadAllPromoImages(folder) {
-                if (!requireAdmin())
-                    return;
                 const images = folder ? state.promoImages.filter(function(image) {
                     return (image.folder || 'Galeri Umum') === folder;
                 }) : state.promoImages;
+                downloadPromoImageList(images);
+            }
+            function downloadPromoImagesForPromo(promoId) {
+                const promo = state.promos.find(function(item) { return item.id === promoId; });
+                if (!promo)
+                    return;
+                downloadPromoImageList(promoImagesFor(promo));
+            }
+            function downloadPromoImageList(images) {
                 if (!images.length) {
                     alert('Belum ada gambar promo.');
                     return;
@@ -49415,6 +49445,7 @@
                 promoImagePreviewId: null,
                 promoFormDraft: null,
                 promoIndex: 0,
+                userPromoOpenId: '',
                 promoBannerIndex: 0,
                 promoFolderOpen: {},
                 promoFolderHighlight: '',
@@ -62561,10 +62592,32 @@
                 const today = todayISO();
                 const items = promos.map(function(promo) {
                     const active = promo.highlight && promo.start <= today && promo.end >= today;
-                    return '<div class="promo-item' + (active ? '' : ' inactive') + '">' +
-                        '<span class="promo-dot"></span><div><div class="promo-item-name">' + escapeHtml(promo.name) + '</div>' +
-                        '<div class="promo-item-date">' + escapeHtml(formatDateLabelShort(promo.start)) + ' – ' + escapeHtml(formatDateLabelShort(promo.end)) +
-                            (active ? ' · Sedang berjalan' : promo.highlight ? ' · Belum/ sudah berakhir' : ' · Tidak ditampilkan') + '</div></div></div>';
+                    const open = state.userPromoOpenId === promo.id;
+                    const images = promoImagesFor(promo);
+                    const folder = promo.imageFolder || (images.length ? images[0].folder : 'Folder belum ditautkan');
+                    const cards = images.map(function(image) {
+                        const promoForImageItem = promoForImage(image);
+                        const dateLabel = promoForImageItem
+                            ? escapeHtml(formatDateLabelShort(promoForImageItem.start)) + ' – ' + escapeHtml(formatDateLabelShort(promoForImageItem.end))
+                            : '';
+                        return '<div class="promo-image-card"><img src="' + image.data + '" alt="' + escapeHtml(image.name) +
+                            '" title="Klik untuk pratinjau penuh" onclick="openPromoImage(\'' + image.id + '\')" onload="setPromoImageOrientation(this)">' +
+                            '<div class="promo-image-name" title="' + escapeHtml(image.name) + '">' + escapeHtml(image.name) + '</div>' +
+                            (dateLabel ? '<div class="promo-image-name">Periode: ' + dateLabel + '</div>' : '') +
+                            '<div class="promo-image-actions" style="grid-template-columns:1fr;"><button type="button" class="promo-user-download" onclick="downloadPromoImage(\'' +
+                            image.id + '\')">Unduh</button></div></div>';
+                    }).join('');
+                    return '<div class="promo-user-entry"><button type="button" class="promo-user-toggle' + (active ? ' active' : '') +
+                        '" data-promo-id="' + escapeHtml(promo.id) + '" aria-expanded="' + (open ? 'true' : 'false') +
+                        '" onclick="toggleUserPromoFolder(this)"><span class="promo-dot"></span><span><span class="promo-item-name">' +
+                        escapeHtml(promo.name) + '</span><span class="promo-item-date">' + escapeHtml(formatDateLabelShort(promo.start)) + ' – ' +
+                        escapeHtml(formatDateLabelShort(promo.end)) + (active ? ' · Sedang berjalan' : promo.highlight ? ' · Belum/sudah berakhir' : ' · Tidak ditampilkan') +
+                        '<br>📁 ' + escapeHtml(folder) + '</span></span><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>' +
+                        (open ? '<div class="promo-user-folder"><div class="promo-user-folder-header"><strong>Folder: ' + escapeHtml(folder) +
+                            ' · ' + images.length + ' gambar</strong>' + (images.length ? '<button type="button" class="btn promo-user-download" data-promo-id="' +
+                            escapeHtml(promo.id) + '" onclick="downloadPromoImagesForPromo(this.dataset.promoId)">↓ Unduh Semua</button>' : '') +
+                            '</div>' + (images.length ? '<div class="promo-image-grid">' + cards + '</div>' :
+                            '<div class="promo-user-folder-empty">Belum ada gambar pada folder promo ini.</div>') + '</div>' : '') + '</div>';
                 }).join('');
                 const activePromosNow = activePromos();
                 state.promoIndex = activePromosNow.length ? state.promoIndex % activePromosNow.length : 0;
@@ -62577,10 +62630,10 @@
                         '<div class="promo-stage-content"><span class="promo-stage-label">PROMO BERJALAN</span><h2 id="promo-stage-title">' + escapeHtml(promo.name) +
                         '</h2><p id="promo-stage-description">' + escapeHtml(promo.description || 'Nikmati penawaran spesial pada periode promo yang berjalan.') + '</p></div></div>'
                     : '<div class="promo-empty-preview">Belum ada promo highlight<br>yang sedang berjalan.</div>';
-                return '<div class="promo-page">' + renderNavigation() + '<div class="promo-layout">' +
-                    '<section class="promo-readonly"><div class="promo-editor-title">Daftar Promo</div><div class="promo-list">' +
-                    (items || '<div style="font-size:12px;color:var(--muted);">Belum ada promo.</div>') + '</div></section>' +
-                    '<div class="promo-preview"><div class="promo-preview-title">Promo Berjalan</div>' + preview + '</div></div></div>';
+                return '<div class="promo-page">' + renderNavigation() +
+                    '<section class="promo-preview promo-user-running"><div class="promo-preview-title">Promo Berjalan</div>' + preview + '</section>' +
+                    '<section class="promo-readonly"><div class="promo-editor-title">Daftar Promo</div><div class="promo-user-list">' +
+                    (items || '<div style="font-size:12px;color:var(--muted);">Belum ada promo.</div>') + '</div></section></div>';
             }
             function renderPromoPage() {
                 if (!state.adminAuthenticated)

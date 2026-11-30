@@ -8,6 +8,9 @@
   let masterFilePath = null;
   let paymentFilePath = null;
   let saveTimer = null;
+  let publicRefreshTimer = null;
+  let lastSharedUpdatedAt = null;
+  let publicRefreshError = "";
 
   function showStatus(message, isError) {
     let node = document.getElementById("supabase-status");
@@ -169,12 +172,16 @@
     const client = requireClient();
     const { data, error } = await client
       .from("dashboard_state")
-      .select("master_file_path,payment_file_path,payload")
+      .select("master_file_path,payment_file_path,payload,updated_at")
       .eq("id", STATE_ROW_ID)
       .maybeSingle();
     if (error) throw error;
-    if (!data) return;
+    if (!data) {
+      lastSharedUpdatedAt = null;
+      return;
+    }
 
+    lastSharedUpdatedAt = data.updated_at || null;
     masterFilePath = data.master_file_path;
     paymentFilePath = data.payment_file_path;
     if (masterFilePath) {
@@ -190,6 +197,53 @@
     applySavedPayload(data.payload);
     render();
     startPromoBannerRotation();
+  }
+
+  async function refreshPublicState() {
+    if (state.adminAuthenticated || document.visibilityState === "hidden") return;
+    const client = requireClient();
+    const { data: version, error: versionError } = await client
+      .from("dashboard_state")
+      .select("updated_at")
+      .eq("id", STATE_ROW_ID)
+      .maybeSingle();
+    if (versionError) throw versionError;
+    if (!version || version.updated_at === lastSharedUpdatedAt) return;
+
+    const { data, error } = await client
+      .from("dashboard_state")
+      .select("payload,updated_at")
+      .eq("id", STATE_ROW_ID)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data || data.updated_at === lastSharedUpdatedAt) return;
+
+    applySavedPayload(data.payload);
+    lastSharedUpdatedAt = data.updated_at || null;
+    render();
+    startPromoBannerRotation();
+    startPromoRotation();
+    showStatus("Promo diperbarui otomatis.", false);
+  }
+
+  function startPublicStateRefresh() {
+    if (publicRefreshTimer) return;
+    publicRefreshTimer = window.setInterval(async () => {
+      try {
+        await refreshPublicState();
+        if (publicRefreshError) {
+          publicRefreshError = "";
+          showStatus("Pembaruan promo kembali tersambung.", false);
+        }
+      } catch (error) {
+        const message = error.message || String(error);
+        if (message !== publicRefreshError) {
+          publicRefreshError = message;
+          console.error("Gagal memperbarui promo dari Supabase:", error);
+          showStatus("Gagal memperbarui promo dari Supabase: " + message, true);
+        }
+      }
+    }, 5000);
   }
 
   window.ts2UploadMasterFile = async function (file) {
@@ -271,6 +325,7 @@
         state.locked = false;
       }
       await loadSharedState();
+      startPublicStateRefresh();
       showStatus("Dashboard tersambung ke Supabase. Data dashboard dapat dibaca publik.", false);
     } catch (error) {
       console.error("Gagal memuat data Supabase:", error);
