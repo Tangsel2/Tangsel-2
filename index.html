@@ -39674,6 +39674,38 @@
                 gap: 8px;
             }
 
+            .dashboard-header-layout {
+                display: grid;
+                grid-template-columns: minmax(0,1fr) auto;
+                align-items: start;
+                gap: 8px;
+            }
+
+            .dashboard-header-layout > .header-row {
+                grid-column: 1;
+                grid-row: 1;
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+                margin-bottom: 0;
+            }
+
+            .dashboard-header-layout > .promo-nav {
+                grid-column: 2;
+                grid-row: 1;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+                margin: 0;
+            }
+
+            .dashboard-header-layout .header-row > div:first-child {
+                min-width: 0;
+            }
+
+            .dashboard-header-layout .header-row > .controls:last-child {
+                justify-content: flex-start;
+            }
+
             .header-title {
                 font-size: 20px;
             }
@@ -39683,9 +39715,32 @@
             }
 
             .row1 {
-                grid-template-columns: 290px minmax(0,1fr) 300px;
+                grid-template-columns: minmax(240px,.95fr) minmax(260px,1fr) minmax(360px,1.45fr);
                 gap: 10px;
                 margin-bottom: 10px;
+            }
+
+            .daily-promo-layout {
+                display: grid;
+                grid-template-columns: minmax(0,1fr) minmax(250px,28%);
+                align-items: start;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+
+            .daily-promo-layout > .card {
+                min-width: 0;
+            }
+
+            .promo-highlight-title {
+                justify-content: center;
+                color: var(--text-strong);
+                text-transform: none;
+                letter-spacing: 0;
+            }
+
+            .promo-highlight-card .promo-banner-slider {
+                height: clamp(260px,33vw,420px);
             }
 
             .row-top {
@@ -41926,25 +41981,39 @@
             @keyframes promo-marquee-run {
                 to { transform: translateX(-50%); }
             }
-            .store-filter-under-highlight {
-                display: flex;
-                justify-content: flex-end;
-                margin: 0 0 14px;
-                padding: 10px 12px;
-                border: 1px solid var(--border);
-                border-radius: 12px;
-                background: var(--card);
-            }
-            .store-filter-under-highlight .field-label {
+            .category-store-filter {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: 5px;
+                color: var(--muted);
+                font-size: 10px;
+                white-space: nowrap;
             }
-            .store-filter-under-highlight .store-select {
-                min-width: 220px;
+            .category-store-filter .store-select {
+                min-width: 0;
+                max-width: 180px;
+                padding: 5px 8px;
+                font-size: 10px;
             }
             .header-row div.controls:has(> select[data-focuskey="selectedStore"]) {
                 display: none !important;
+            }
+            @media (max-width: 980px) {
+                .dashboard-header-layout {
+                    grid-template-columns: minmax(0,1fr);
+                }
+                .dashboard-header-layout > .header-row {
+                    grid-column: 1;
+                    grid-row: 2;
+                }
+                .dashboard-header-layout > .promo-nav {
+                    grid-column: 1;
+                    grid-row: 1;
+                    justify-content: flex-start;
+                }
+                .daily-promo-layout {
+                    grid-template-columns: minmax(0,1fr);
+                }
             }
             .display-settings {
                 display: grid;
@@ -41983,8 +42052,7 @@
             @media (max-width: 700px) {
                 .display-settings-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
                 .display-setting-wide { grid-column: 1/-1; }
-                .store-filter-under-highlight { justify-content: flex-start; }
-                .store-filter-under-highlight .store-select { min-width: 0; width: min(64vw,280px); }
+                .category-store-filter .store-select { width: min(36vw,180px); }
             }
         </style>
         <style>
@@ -56153,8 +56221,8 @@
                 return '';
             }
 
-            function renderEmptyBanner() {
-                const highlights = state.promoImages.filter(function(image) {
+            function getPromoHighlights() {
+                return state.promoImages.filter(function(image) {
                     if (!image.highlight)
                         return false;
                     const linkedPromo = image.promoId
@@ -56162,22 +56230,29 @@
                         : state.promos.find(function(promo) { return promo.imageFolder && promo.imageFolder === image.folder; });
                     return !linkedPromo || (linkedPromo.highlight && linkedPromo.start <= todayISO() && linkedPromo.end >= todayISO());
                 });
+            }
+
+            function renderEmptyBanner() {
+                const text = state.displaySettings.tickerText || 'Selamat datang di Dashboard Tangsel 2';
+                return '<section class="promo-marquee-block"><div class="promo-marquee"><div class="promo-marquee-track" style="animation-duration:' + Number(state.displaySettings.tickerSpeed || 24) + 's"><span>' + escapeHtml(text) + '</span><span aria-hidden="true">' + escapeHtml(text) + '</span></div></div></section>';
+            }
+
+            function renderPromoHighlightCard() {
+                const highlights = getPromoHighlights();
                 const slides = highlights.length ? highlights.map(function(image, index) {
                     return '<div class="promo-banner-slide" data-promo-slide="' + index + '" data-orientation="' + (image.orientation || 'landscape') + '" style="opacity:' + (index === 0 ? '1' : '0') + '"><img src="' + image.data + '" alt="' + escapeHtml(image.name) + '" onload="setPromoBannerImageOrientation(this)"></div>';
                 }).join('') : '<div class="promo-banner-empty"><div><span>✦</span><strong>Highlight Promo</strong><small>Atur folder highlight melalui menu Promo Berjalan</small></div></div>';
-                const text = state.displaySettings.tickerText || 'Selamat datang di Dashboard Tangsel 2';
-                return '<section class="promo-banner-block"><div class="promo-banner-slider-wrap"><div class="promo-banner-slider' + (highlights.length && highlights[0].orientation === 'portrait' ? ' portrait' : '') + '">' + slides + '</div></div></section>' +
-                    '<section class="promo-marquee-block"><div class="promo-marquee"><div class="promo-marquee-track" style="animation-duration:' + Number(state.displaySettings.tickerSpeed || 24) + 's"><span>' + escapeHtml(text) + '</span><span aria-hidden="true">' + escapeHtml(text) + '</span></div></div></section>';
+                return '<div class="card promo-highlight-card"><div class="section-title promo-highlight-title">Promo Highlight</div><div class="promo-banner-slider-wrap"><div class="promo-banner-slider' + (highlights.length && highlights[0].orientation === 'portrait' ? ' portrait' : '') + '">' + slides + '</div></div></div>';
             }
 
             function renderStoreFilter(d) {
                 const stores = (d.allStores || []).slice().sort(function(a, b) {
                     return a.site_desc.localeCompare(b.site_desc, 'id');
                 });
-                return '<div class="store-filter-under-highlight"><label class="field-label">Toko<select class="store-select" data-focuskey="selectedStore" onchange="selectStore(this.value)"' + (state.raw ? '' : ' disabled') + '><option value=""' + (state.selectedStore === '' ? ' selected' : '') + '>Semua Toko</option>' +
+                return '<label class="category-store-filter">Toko<select class="store-select" data-focuskey="selectedStore" onchange="selectStore(this.value)"' + (state.raw ? '' : ' disabled') + '><option value=""' + (state.selectedStore === '' ? ' selected' : '') + '>Semua Toko</option>' +
                     stores.map(function(store) {
                         return '<option value="' + escapeHtml(store.site_desc) + '"' + (state.selectedStore === store.site_desc ? ' selected' : '') + '>' + escapeHtml(store.site_desc) + '</option>';
-                    }).join('') + '</select></label></div>';
+                    }).join('') + '</select></label>';
             }
 
             function toggleDisplaySettings() {
@@ -56332,7 +56407,7 @@
                 const key = 'category';
                 const collapsed = !!state.collapsed[key];
                 const body = '<div class="cat-grid">' + cards + '</div>' + '<table class="cat-main-tbl"><thead>' + theadHtml + '</thead><tbody>' + rows + '</tbody></table>' + growthCaption(d) + '<div class="group-row">' + groupHtml + '</div>' + renderCategoryDetail(d) + renderCategoryPivot(d) + renderCategoryTop(d) + renderCategoryOperator(d);
-                return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, 'PENCAPAIAN BY KATEGORI', catMetricToggle()) + collapsibleBody(key, body) + '</div>';
+                return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, 'PENCAPAIAN BY KATEGORI', renderStoreFilter(d) + catMetricToggle()) + collapsibleBody(key, body) + '</div>';
             }
 
             // Rincian pencapaian satu kategori by Store & by Sales Leader - muncul di bawah kartu OMZET PER
@@ -62735,10 +62810,9 @@
 
             function buildAppHTML() {
                 const d = computeDerived();
-                const nav = renderNavigation();
                 if (state.page === 'promo')
                     return renderPromoPage();
-                return nav + renderDisplaySettings() + renderHeader(d) + renderEmptyBanner() + renderStoreFilter(d) + '<div class="row1">' + renderKPI(d) + renderCategoryCard(d) + renderWeeklyCard(d) + '</div>' + renderDailyCard(d) + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d);
+                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d);
             }
 
             /* ============ DOWNLOAD SLIDE SEBAGAI GAMBAR (PNG) ============ */
