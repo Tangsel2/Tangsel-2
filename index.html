@@ -38967,6 +38967,52 @@
                 border-color: var(--green);
             }
 
+            .ero-blockbar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 7px;
+                margin: 0 0 10px;
+                padding: 9px 10px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--sub);
+            }
+
+            .ero-blockbar-label {
+                flex: 0 0 100%;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: .5px;
+                text-transform: uppercase;
+            }
+
+            .ero-blockbar .pv-btn {
+                min-height: 30px;
+                padding: 6px 10px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .ero-blockbar .pv-btn:focus-visible {
+                outline: 2px solid var(--blue);
+                outline-offset: 2px;
+            }
+
+            @media (max-width: 480px) {
+                .ero-blockbar {
+                    gap: 6px;
+                    padding: 8px;
+                }
+
+                .ero-blockbar .pv-btn {
+                    padding: 6px 8px;
+                    font-size: 10px;
+                }
+            }
+
             .pivot-wrap {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
@@ -54789,11 +54835,11 @@
                     return '<th style="cursor:pointer;user-select:none;font-size:' + fz(11) + ';white-space:nowrap;' + (active ? 'color:var(--blue);' : '') + '" onclick="setSalesAchvSort(\'' + colKey + '\')" title="Klik untuk urutkan berdasarkan ' + escapeHtml(label.replace(/<[^>]+>/g, '')) + ' (terbesar/terkecil)">' + label + sortArrow(colKey) + (extraHtml || '') + '</th>';
                 }
                 // Tombol pilihan blok detail (Target / MTD / GAP / Daily). Tidak ada yang dipilih = tabel lengkap seperti biasa.
-                const BLOCK_BTNS = [['all', '🌐 All Bisnis'], ['dev', '📱 Handphone'], ['acc', '🎧 Accessories (AR & SOB)'], ['rc', '🛡️ Repair Contract (AR & SOB)'], ['op-in', '📡 Indosat'], ['op-xl', '📡 XL'], ['op-tsel', '📡 Telkomsel'], ['op-vl', '🎬 Vidio Lite'], ['op-ar', '📊 AR & SOB Operator'], ['ce', '🖥️ CE'], ['lap', '💻 Laptop']];
+                const BLOCK_BTNS = [['all', 'Total Bisnis'], ['dev', 'Perangkat Seluler'], ['acc', 'Aksesori · AR & SOB'], ['rc', 'Kontrak Perbaikan · AR & SOB'], ['op-in', 'Indosat'], ['op-xl', 'XL Axiata'], ['op-tsel', 'Telkomsel'], ['op-vl', 'Vidio Lite'], ['op-ar', 'Operator · AR & SOB'], ['ce', 'Elektronik Konsumen (CE)'], ['lap', 'Laptop']];
                 const _bsel = state.salesAchvBlocks || [];
-                const blockBarHtml = (state.raw && d.salesAchvRows.length) ? '<div class="ero-blockbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px;">' + '<span style="font-size:10.5px;font-weight:800;color:var(--muted);margin-right:2px;">Detail Target &middot; MTD &middot; GAP &middot; Daily:</span>' + BLOCK_BTNS.map(function(b) {
+                const blockBarHtml = (state.raw && d.salesAchvRows.length) ? '<div class="ero-blockbar" role="group" aria-label="Filter pencapaian ERO">' + '<span class="ero-blockbar-label">Rincian Target &middot; MTD &middot; GAP &middot; Harian</span>' + BLOCK_BTNS.map(function(b) {
                     return '<button class="pv-btn' + (_bsel.indexOf(b[0]) >= 0 ? ' on' : '') + '" onclick="toggleAchvBlock(\'' + b[0] + '\')">' + b[1].replace(/&/g, '&amp;') + '</button>';
-                }).join('') + (_bsel.length ? '<button class="pv-btn" onclick="clearAchvBlocks()" title="Kembali ke tabel lengkap">✕ Tabel Lengkap</button>' : '') + '</div>' : '';
+                }).join('') + (_bsel.length ? '<button class="pv-btn" onclick="clearAchvBlocks()" title="Tampilkan semua rincian">Tampilkan Semua</button>' : '') + '</div>' : '';
                 let body;
                 if (!state.raw) {
                     const cols = ['#', 'Nama Sales'].concat(d.categories.map(cat => (CATEGORY_ICON[cat] || '📦') + ' ' + (CATEGORY_LABEL[cat] || cat))).concat(['Total']).concat(sobCols);
@@ -54837,7 +54883,7 @@
                     function th2(label, attrs) {
                         return '<th ' + attrs + ' style="font-size:' + fz(11) + ';white-space:nowrap;">' + label + '</th>';
                     }
-                    let head1 = '<tr class="ero-h1">' + _th('<th style="font-size:' + fz(11) + ';">#</th>', 'rowspan="3" class="c-rank"') + _th(thSort('ERO', 'name'), 'rowspan="3" class="c-name"') + _th(thSort('🌐 All Bisnis', 'total'), 'colspan="2" rowspan="2" class="gs"');
+                    let head1 = '<tr class="ero-h1">' + _th('<th style="font-size:' + fz(11) + ';">#</th>', 'rowspan="3" class="c-rank"') + _th(thSort('ERO', 'name'), 'rowspan="3" class="c-name"') + _th(thSort('Total Bisnis', 'total'), 'colspan="2" rowspan="2" class="gs"');
                     let head2 = '<tr class="ero-h2">';
                     let head3 = '<tr class="ero-h3">' + th2('Target', 'class="gs"') + th2('MTD', '');
                     d.categories.forEach(cat => {
