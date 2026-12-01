@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
@@ -49848,9 +49848,11 @@
                 render();
             }
             const UI_LANGUAGE_STORAGE_KEY = 'tangsel-dashboard-language';
-            let uiLanguage = 'id';
+            let uiLanguage = 'en';
             try {
-                uiLanguage = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'id';
+                const savedLanguage = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY);
+                if (savedLanguage === 'id' || savedLanguage === 'en')
+                    uiLanguage = savedLanguage;
             } catch (error) {
                 console.warn('Gagal membaca preferensi bahasa:', error);
             }
