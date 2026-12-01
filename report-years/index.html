@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d"><title>Tangsel 2 | Sales Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+ <a class="brand-logo" href="../"><span class="brand-arc"></span><span class="brand-name">Tangsel <b>2</b></span></a>
+ <div class="side-caption">SALES PERFORMANCE</div>
+ <nav class="nav-menu">
+  <button class="nav-link active" data-view="dashboard"><span>⌂</span>Dashboard</button>
+  <button class="nav-link" data-view="store"><span>▦</span>Store</button>
+  <button class="nav-link" data-view="category"><span>◫</span>Category</button>
+  <button class="nav-link" data-view="brand"><span>♜</span>Brand</button>
+  <button class="nav-link" data-view="report"><span>▤</span>Report</button>
+  <button class="nav-link" data-view="upload"><span>⇧</span>Upload Excel</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="city-art"><i class="tower"></i><i class="building b1"></i><i class="building b2"></i><i class="building b3"></i><i class="road"></i></div><span class="sidebar-caption bottom">TANGSEL 2 · BUSINESS INTELLIGENCE</span></div>
+</aside>
+<main class="main-content">
+<header class="topbar">
+ <div class="heading"><div class="heading-icon">▥</div><div><h1 id="pageTitle">Sales Dashboard</h1><p>Tangsel 2 <span>•</span> Performance Overview</p></div></div>
+ <div class="top-actions"><span class="data-status" id="dataStatus">Data sumber · Acv 2025</span><button class="outline-btn" id="topUpload">⇧ Upload Excel</button></div>
+</header>
+
+<section class="view active" id="view-dashboard">
+ <div class="kpi-grid">
+  <article class="kpi-card blue"><div class="kpi-icon">▣</div><div class="kpi-label">Total Qty · Acv 2025</div><div class="kpi-value" id="kpiQty">66.621</div><div class="kpi-foot">Est Acv 2026 <strong>59.664</strong></div></article>
+  <article class="kpi-card green"><div class="kpi-icon">↗</div><div class="kpi-label">Growth Qty · Est 2026 vs Acv 2025</div><div class="kpi-value" id="kpiGrowth">-10,4%</div><div class="kpi-foot">Qty forecast <strong>59.664</strong></div></article>
+  <article class="kpi-card purple"><div class="kpi-icon">◎</div><div class="kpi-label">Achievement · Target 2027</div><div class="kpi-value" id="kpiAch">104,7%</div><div class="kpi-foot">Acv 2025 dibanding target</div></article>
+  <article class="kpi-card amber"><div class="kpi-icon">♜</div><div class="kpi-label">Grand Total Value · Acv 2025</div><div class="kpi-value compact" id="kpiValue">Rp182,57 M</div><div class="kpi-foot">Target 2027 <strong>Rp174,39 M</strong></div></article>
+ </div>
+ <div class="dashboard-grid">
+  <article class="panel trend-panel"><div class="panel-heading"><div><span class="panel-symbol">⌁</span><h2>Trend Penjualan</h2></div><div class="legend"><span><i class="dot blue-dot"></i>Qty</span><span><i class="dot green-dot"></i>Value (Rp M)</span></div></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></article>
+  <article class="panel"><div class="panel-heading"><div><span class="panel-symbol">▥</span><h2>Performa Kategori · Value</h2></div></div><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></article>
+  <article class="panel"><div class="panel-heading"><div><span class="panel-symbol gold">◉</span><h2>Kontribusi Brand · Acv 2025</h2></div></div><div class="donut-layout"><div class="donut-wrap"><canvas id="brandDonut"></canvas><div class="donut-center"><b>182,57</b><span>Rp Miliar</span></div></div><div class="brand-legend" id="brandLegend"></div></div></article>
+  <article class="panel"><div class="panel-heading"><div><span class="panel-symbol gold">♜</span><h2>Top 5 Brand · Value</h2></div></div><div class="ranking-list" id="brandRanking"></div></article>
+  <article class="panel"><div class="panel-heading"><div><span class="panel-symbol">▤</span><h2>Ringkasan Periode</h2></div></div><div class="table-scroll"><table><thead><tr><th>Periode</th><th>Qty</th><th>Value</th></tr></thead><tbody id="dashboardSummary"></tbody></table></div></article>
+  <article class="panel insight-panel"><div class="panel-heading"><div><span class="panel-symbol gold">☼</span><h2>Insight Utama</h2></div></div><ul class="insight-list" id="insightList"></ul></article>
+ </div>
+</section>
+
+<section class="view" id="view-store">
+ <div class="section-intro"><div><h2>Performa per Store</h2><p>Pilih salah satu store untuk melihat rincian performanya.</p></div><input id="storeSearch" class="search-input" type="search" placeholder="Cari nama store..."></div>
+ <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Store Name</th><th>Acv 2025 Qty</th><th>Acv 2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th></tr></thead><tbody id="storeTable"></tbody></table></div></div>
+ <div class="panel detail-panel" id="storeDetail"><div class="empty-detail">Klik salah satu nama store untuk melihat detail.</div></div>
+</section>
+
+<section class="view" id="view-category">
+ <div class="section-intro"><div><h2>Perbandingan per Category</h2><p>Perbandingan Acv 2025, Est Acv 2026, dan Target 2027 untuk Qty dan Value.</p></div></div>
+ <div class="panel category-compare-panel"><div class="panel-heading"><div><span class="panel-symbol">▥</span><h2>Perbandingan Value per Category</h2></div><div class="legend"><span><i class="dot blue-dot"></i>2025</span><span><i class="dot green-dot"></i>Est 2026</span><span><i class="dot purple-dot"></i>Target 2027</span></div></div><div class="chart-wrap tall"><canvas id="categoryCompareChart"></canvas></div></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Detail Qty & Value per Category</h3><span>Selisih dan pertumbuhan dihitung dari Acv 2025 ke Est Acv 2026</span></div><div class="table-scroll"><table><thead><tr><th rowspan="2">Category</th><th colspan="2">Acv 2025</th><th colspan="2">Est Acv 2026</th><th colspan="2">Target 2027</th><th colspan="2">Est vs 2025</th></tr><tr><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th><th>Δ Value</th><th>Growth</th></tr></thead><tbody id="categoryTable"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-brand">
+ <div class="section-intro"><div><h2>Performa per Brand</h2><p>Analisis merek perangkat, channel, dan segment produk.</p></div></div>
+ <div class="subtabs"><button class="subtab active" data-brandtab="deviceBrands">Merek Perangkat</button><button class="subtab" data-brandtab="channels">Channel</button><button class="subtab" data-brandtab="segments">Segment</button></div>
+ <div class="panel table-panel"><div class="table-title"><h3 id="brandTableTitle">Perbandingan Merek Perangkat</h3><span>Acv 2025 vs Est Acv 2026 vs Target 2027</span></div><div class="table-scroll"><table><thead><tr><th>Nama</th><th>2025 Qty</th><th>2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th><th>Growth Value</th></tr></thead><tbody id="brandTable"></tbody></table></div></div>
+ <div class="panel brand-compare-panel"><div class="panel-heading"><div><span class="panel-symbol">↗</span><h2>Top Brand · Perbandingan Value</h2></div></div><div class="chart-wrap tall"><canvas id="brandCompareChart"></canvas></div></div>
+</section>
+
+<section class="view" id="view-report">
+ <div class="section-intro"><div><h2>Report Lengkap</h2><p>Seluruh data store, category, brand, channel, dan segment dalam satu halaman.</p></div><button class="outline-btn" id="printReport">⇩ Cetak / Simpan PDF</button></div>
+ <div class="report-kpis" id="reportKpis"></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Summary per Periode</h3></div><div class="table-scroll"><table><thead><tr><th>Periode</th><th>Qty</th><th>Value (Rp)</th></tr></thead><tbody id="reportSummary"></tbody></table></div></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Seluruh Category</h3></div><div class="table-scroll"><table><thead><tr><th>Category</th><th>2025 Qty</th><th>2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th></tr></thead><tbody id="reportCategories"></tbody></table></div></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Seluruh Brand · Merek Perangkat</h3></div><div class="table-scroll"><table><thead><tr><th>Brand</th><th>2025 Qty</th><th>2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th></tr></thead><tbody id="reportBrands"></tbody></table></div></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Channel Penjualan</h3></div><div class="table-scroll"><table><thead><tr><th>Channel</th><th>2025 Qty</th><th>2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th></tr></thead><tbody id="reportChannels"></tbody></table></div></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Segment Produk</h3></div><div class="table-scroll"><table><thead><tr><th>Segment</th><th>2025 Qty</th><th>2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th></tr></thead><tbody id="reportSegments"></tbody></table></div></div>
+ <div class="panel table-panel"><div class="table-title"><h3>Seluruh Store</h3></div><div class="table-scroll"><table><thead><tr><th>Store</th><th>2025 Qty</th><th>2025 Value</th><th>Est 2026 Qty</th><th>Est 2026 Value</th><th>Target 2027 Qty</th><th>Target 2027 Value</th></tr></thead><tbody id="reportStores"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-upload">
+ <div class="section-intro"><div><h2>Upload Data Excel</h2><p>Impor data laporan ke dashboard. Data baru akan menggantikan data yang sedang tampil.</p></div></div>
+ <div class="upload-layout">
+  <div class="panel upload-panel"><div class="upload-icon">⇧</div><h3>Upload file Excel</h3><p>Format yang didukung: .xlsx, .xls, dan .csv. Pilih workbook dengan sheet <b>Store</b>, <b>Category</b>, dan <b>Brand</b>.</p><label class="file-drop" for="excelFile"><span>＋</span><b>Pilih file Excel</b><small id="fileName">Belum ada file dipilih</small><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"></label><button class="primary-btn" id="importBtn" disabled>Import Data</button><div class="upload-message" id="uploadMessage"></div></div>
+  <div class="panel template-panel"><h3>Struktur template yang dibaca</h3><p>Workbook dapat berisi sheet terpisah. Gunakan nama kolom berikut agar pembacaan otomatis akurat.</p><div class="template-list"><div><b>Store</b><code>Store Name, Acv 2025 Qty, Acv 2025 Value, Est Acv 2026 Qty, Est Acv 2026 Value, Target 2027 Qty, Target 2027 Value</code></div><div><b>Category</b><code>Category, Acv 2025 Qty, Acv 2025 Value, Est Acv 2026 Qty, Est Acv 2026 Value, Target 2027 Qty, Target 2027 Value</code></div><div><b>Brand</b><code>Brand, Acv 2025 Qty, Acv 2025 Value, Est Acv 2026 Qty, Est Acv 2026 Value, Target 2027 Qty, Target 2027 Value</code></div></div><p class="small-note">Template Excel asli dari Anda belum terlampir sebagai file .xlsx. Jika format kolom atau susunan sheet berbeda, kirimkan file template tersebut agar mapping upload bisa disesuaikan persis.</p></div>
+ </div>
+</section>
+<footer>© 2026 Tangsel 2 · Sales Performance Dashboard</footer>
+</main>
+</div>
+<div class="modal" id="storeModal"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
