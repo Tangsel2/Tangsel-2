@@ -39493,6 +39493,42 @@
                 margin-bottom: 6px;
             }
 
+            .brand-achievement {
+                margin: 2px auto 7px;
+                text-align: left;
+            }
+
+            .brand-achievement-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px;
+                margin-bottom: 4px;
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 800;
+                line-height: 1.2;
+            }
+
+            .brand-achievement-head strong {
+                font-size: 11px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .brand-achievement-track {
+                height: 10px;
+                overflow: hidden;
+                border: 1px solid var(--border);
+                border-radius: 999px;
+                background: var(--border);
+            }
+
+            .brand-achievement-fill {
+                height: 100%;
+                border-radius: inherit;
+                transition: width .25s ease;
+            }
+
             .brand-card .details {
                 font-size: 10px;
                 text-align: left;
@@ -40128,10 +40164,6 @@
             .brand-card .name {
                 margin-bottom: 3px;
                 font-size: 11.5px;
-            }
-
-            .brand-card>div[style*="position:relative"] {
-                margin: 0 auto;
             }
 
             .brand-card .details {
@@ -62529,13 +62561,11 @@
                     };
                     const {pct, compareValue, hasTarget} = periodPct(t, row.omzet, d);
                     const isOpen = state.brandDetailKey === b.key;
-                    cards += '<div class="brand-card' + (isOpen ? ' brand-card-active' : '') + '" onclick="toggleBrandDetail(\'' + b.key + '\')" title="Klik untuk lihat rincian tipe terjual" style="cursor:pointer;">' + '<div class="name">' + escapeHtml(b.label) + '</div>' + ringSVG(pct, {
-                        size: 64,
-                        stroke: 6,
-                        fit: true,
-                        label: periodCompareLabel(),
-                        sub: fmtPct(hasTarget ? pct : null)
-                    }) + '<div class="details">' + '<div class="mini-row"><span class="k">MTD</span><span class="v">' + fmt(row.omzet) + '</span></div>' + '<div class="mini-row"><span class="k">' + periodCompareLabel() + '</span><span class="v">' + fmt(compareValue) + '</span></div>' + '<div class="mini-row"><span class="k">Target</span><span class="v hl">' + editableNum(t, canEditTargets(), 'brand', b.key) + '</span></div>'
+                    const periodLabel = periodCompareLabel();
+                    const pctLabel = fmtPct(hasTarget ? pct : null);
+                    const barPct = Math.min(100, Math.max(0, Number.isFinite(pct) ? pct : 0));
+                    const barColor = pct >= 100 ? 'var(--green)' : pct >= 70 ? 'var(--yellow)' : 'var(--red)';
+                    cards += '<div class="brand-card' + (isOpen ? ' brand-card-active' : '') + '" onclick="toggleBrandDetail(\'' + b.key + '\')" title="Klik untuk lihat rincian tipe terjual" style="cursor:pointer;">' + '<div class="name">' + escapeHtml(b.label) + '</div>' + '<div class="brand-achievement">' + '<div class="brand-achievement-head"><span>' + periodLabel + '</span><strong style="color:' + barColor + ';">' + pctLabel + '</strong></div>' + '<div class="brand-achievement-track" role="progressbar" aria-label="' + escapeHtml(periodLabel + ' pencapaian ' + b.label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + barPct + '" aria-valuetext="' + escapeHtml(pctLabel) + '"><div class="brand-achievement-fill" style="width:' + barPct + '%;background:' + barColor + ';"></div></div>' + '</div>' + '<div class="details">' + '<div class="mini-row"><span class="k">MTD</span><span class="v">' + fmt(row.omzet) + '</span></div>' + '<div class="mini-row"><span class="k">' + periodLabel + '</span><span class="v">' + fmt(compareValue) + '</span></div>' + '<div class="mini-row"><span class="k">Target</span><span class="v hl">' + editableNum(t, canEditTargets(), 'brand', b.key) + '</span></div>'
                     + '<div class="mini-row"><span class="k">Qty</span><span class="v">' + fmt(row.qty) + '</span></div>' + '<div class="mini-row" title="Pertumbuhan / penurunan Value dibanding bulan lalu"><span class="k">vs Bln Lalu</span><span class="v">' + trendPctSpan(growthCalc(d, row, d.growth && d.growth.brand[b.key]).val) + '</span></div>' + '</div>' + '<div class="brand-store-btn" onclick="event.stopPropagation();toggleBrandStore(\'' + b.key + '\')" title="Lihat pencapaian by Store brand ini">📊 Pencapaian by Store</div>' + '</div>';
                 }
                 );
