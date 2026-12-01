@@ -54224,7 +54224,7 @@
                 );
             }
 
-            const UI_ICON_TEXT = /[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D\u2190-\u21FF\u2300-\u23FF\u25A0-\u25FF\u2B00-\u2BFF]/gu;
+            const UI_ICON_TEXT = /[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D\u2190-\u21FF\u2300-\u23FF\u25A0-\u27BF\u2B00-\u2BFF]/gu;
             const UI_ICON_ONLY = /^[^\p{L}\p{N}]+$/u;
             function cleanUiIconText(value) {
                 return String(value || '').replace(UI_ICON_TEXT, '').replace(/[\uFE0E\uFE0F\u200D]/g, '').trim();
