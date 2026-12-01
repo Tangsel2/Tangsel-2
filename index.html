@@ -37689,7 +37689,7 @@
 
             .ero-detail {
                 display: grid;
-                grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+                grid-template-columns: repeat(auto-fill,minmax(min(100%, 185px),1fr));
                 gap: 8px;
                 text-align: left;
             }
@@ -37717,12 +37717,14 @@
                 font-size: 13px;
                 font-weight: 800;
                 color: var(--text-strong);
+                white-space: nowrap;
             }
 
             .ero-dqty {
                 font-size: 10.5px;
                 color: var(--muted);
                 font-weight: 800;
+                white-space: nowrap;
             }
 
             .ero-dsub {
@@ -37733,8 +37735,56 @@
                 white-space: normal;
             }
 
-            .ero-dratio {
-                grid-column: span 2;
+            .ero-gap-stats {
+                display: grid;
+                gap: 4px;
+                margin-top: 7px;
+                padding-top: 6px;
+                border-top: 1px solid var(--border);
+            }
+
+            .ero-gap-stat {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                min-width: 0;
+                gap: 6px;
+            }
+
+            .ero-gap-stat span {
+                min-width: 0;
+                color: var(--muted);
+                font-size: 8.5px;
+                font-weight: 700;
+            }
+
+            .ero-gap-stat strong {
+                flex: 0 0 auto;
+                color: var(--text-strong);
+                font-size: 9px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .ero-gap-stat.shortfall strong {
+                color: var(--red);
+            }
+
+            .ero-gap-stat.shortfall.zero strong {
+                color: var(--green);
+            }
+
+            .ero-gap-stat.daily strong {
+                color: var(--blue);
+            }
+
+            .ero-gap-unavailable {
+                margin-top: 6px;
+                color: var(--muted-2);
+                font-size: 9px;
+                font-weight: 700;
             }
 
             @media (max-width: 640px) {
@@ -37742,9 +37792,6 @@
                     min-width:110px;
                 }
 
-                .ero-dratio {
-                    grid-column: span 1;
-                }
             }
 
             /* ===== PENCAPAIAN ALL KATEGORI ERO - tabel lengkap yang dirapikan ===== */
@@ -39001,48 +39048,516 @@
             }
 
             .ero-blockbar {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 7px;
-                margin: 0 0 10px;
-                padding: 9px 10px;
-                border: 1px solid var(--border);
-                border-radius: 10px;
-                background: var(--sub);
+                margin: 0 0 12px;
             }
 
-            .ero-blockbar-label {
-                flex: 0 0 100%;
+            .ero-detail-menu {
+                position: relative;
+                width: min(100%, 340px);
+                z-index: 20;
+            }
+
+            .ero-detail-menu summary {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                width: fit-content;
+                min-height: 38px;
+                padding: 8px 12px;
+                border: 1px solid var(--border);
+                border-radius: 9px;
+                background: var(--sub);
+                color: var(--text-strong);
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .ero-detail-menu summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .ero-detail-menu summary:hover,
+            .ero-detail-menu[open] summary {
+                border-color: var(--green);
+                color: var(--green);
+            }
+
+            .ero-detail-menu-count {
                 color: var(--muted);
                 font-size: 10px;
-                font-weight: 800;
-                letter-spacing: .5px;
-                text-transform: uppercase;
-            }
-
-            .ero-blockbar .pv-btn {
-                min-height: 30px;
-                padding: 6px 10px;
-                border-radius: 6px;
-                font-size: 11px;
                 font-weight: 700;
             }
 
-            .ero-blockbar .pv-btn:focus-visible {
-                outline: 2px solid var(--blue);
-                outline-offset: 2px;
+            .ero-detail-options {
+                display: grid;
+                gap: 3px;
+                max-height: min(62vh, 430px);
+                overflow-y: auto;
+                margin-top: 6px;
+                padding: 6px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--card);
+                box-shadow: var(--shadow);
             }
 
-            @media (max-width: 480px) {
-                .ero-blockbar {
-                    gap: 6px;
-                    padding: 8px;
+            .ero-detail-option {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                width: 100%;
+                min-height: 36px;
+                padding: 7px 9px;
+                border: 1px solid transparent;
+                border-radius: 7px;
+                background: transparent;
+                color: var(--text-mid);
+                text-align: left;
+                font-family: inherit;
+                font-size: 11.5px;
+                font-weight: 700;
+                line-height: 1.3;
+                cursor: pointer;
+            }
+
+            .ero-detail-option:hover {
+                border-color: var(--border);
+                background: var(--sub);
+                color: var(--text-strong);
+            }
+
+            .ero-detail-option.on {
+                border-color: color-mix(in srgb, var(--green) 38%, var(--border));
+                color: var(--green);
+            }
+
+            .ero-detail-check {
+                display: grid;
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                place-items: center;
+                border: 1px solid var(--divider);
+                border-radius: 6px;
+                color: var(--muted);
+                font-size: 11px;
+            }
+
+            .ero-detail-option.on .ero-detail-check {
+                border-color: var(--green);
+                color: var(--green);
+            }
+
+            .ero-detail-reset {
+                margin-top: 4px;
+                padding-top: 8px;
+                border: 0;
+                border-top: 1px solid var(--border);
+                border-radius: 0;
+                color: var(--muted);
+            }
+
+            .ero-overview {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin: 0 0 10px;
+                padding: 12px 14px;
+                border: 1px solid var(--border);
+                border-radius: 11px;
+                background: linear-gradient(110deg, var(--sub), var(--card));
+            }
+
+            .ero-overview-title {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: .06em;
+                text-transform: uppercase;
+            }
+
+            .ero-overview-stats {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 18px;
+            }
+
+            .ero-overview-stat {
+                display: grid;
+                gap: 2px;
+                text-align: right;
+            }
+
+            .ero-overview-stat span,
+            .ero-person-total span {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 700;
+            }
+
+            .ero-overview-stat strong {
+                color: var(--text-strong);
+                font-size: 14px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .ero-person-list {
+                display: grid;
+                gap: 8px;
+            }
+
+            .ero-person-card {
+                min-width: 0;
+                padding: 11px 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--card);
+                transition: border-color .15s ease, background .15s ease;
+            }
+
+            .ero-person-card:hover {
+                border-color: var(--divider);
+            }
+
+            .ero-person-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .ero-person-toggle {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                min-width: 0;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                color: var(--text-strong);
+                text-align: left;
+                font: inherit;
+                cursor: pointer;
+            }
+
+            .ero-person-rank {
+                display: grid;
+                width: 26px;
+                height: 26px;
+                flex: 0 0 26px;
+                place-items: center;
+                border-radius: 8px;
+                background: var(--sub);
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .ero-person-name {
+                display: flex;
+                align-items: baseline;
+                min-width: 0;
+                overflow: hidden;
+                font-size: 12px;
+                font-weight: 800;
+                white-space: nowrap;
+            }
+
+            .ero-person-name-main {
+                flex: 0 1 auto;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .ero-person-store {
+                flex: 1 1 0;
+                min-width: 0;
+                overflow: hidden;
+                color: var(--muted);
+                font-size: 11px;
+                font-weight: 600;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .ero-person-caret {
+                color: var(--muted);
+                font-size: 11px;
+                transition: transform .15s ease;
+            }
+
+            .ero-person-toggle[aria-expanded="true"] .ero-person-caret {
+                transform: rotate(90deg);
+            }
+
+            .ero-person-total {
+                display: grid;
+                gap: 2px;
+                text-align: right;
+            }
+
+            .ero-person-total strong {
+                color: var(--green);
+                font-size: 13px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .ero-person-total small {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 700;
+            }
+
+            .ero-pct-overview {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+                gap: 5px;
+                margin-top: 9px;
+            }
+
+            .ero-pct-tile {
+                min-width: 0;
+                padding: 7px 8px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: var(--sub);
+            }
+
+            .ero-pct-title {
+                overflow: hidden;
+                margin-bottom: 5px;
+                color: var(--text-mid);
+                font-size: 9.5px;
+                font-weight: 800;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .ero-pct-pair {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+            }
+
+            .ero-pct-cell {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 4px;
+                min-width: 0;
+            }
+
+            .ero-pct-cell span {
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 700;
+            }
+
+            .ero-pct-cell strong,
+            .ero-pct-extra strong {
+                color: var(--text-strong);
+                font-size: 10px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+
+            .ero-pct-extra {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 8px;
+                margin-top: 5px;
+                padding-top: 5px;
+                border-top: 1px solid var(--border);
+            }
+
+            .ero-pct-extra span {
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 700;
+            }
+
+            .ero-pct-no-target {
+                margin-top: 4px;
+                color: var(--muted-2);
+                font-size: 8.5px;
+                font-weight: 700;
+            }
+
+            .ero-metric-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+                gap: 7px;
+                margin-top: 10px;
+            }
+
+            .ero-metric-card {
+                min-width: 0;
+                padding: 9px 10px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: var(--sub);
+            }
+
+            .ero-metric-head {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 8px;
+                padding-bottom: 6px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .ero-metric-head span {
+                color: var(--text-mid);
+                font-size: 10.5px;
+                font-weight: 800;
+            }
+
+            .ero-metric-head strong {
+                color: var(--text-strong);
+                font-size: 12px;
+                font-weight: 800;
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .ero-metric-stats {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px 10px;
+                padding-top: 7px;
+            }
+
+            .ero-metric-stat {
+                display: grid;
+                min-width: 0;
+                gap: 2px;
+            }
+
+            .ero-metric-stat span {
+                color: var(--muted);
+                font-size: 9.5px;
+                font-weight: 700;
+            }
+
+            .ero-metric-stat strong {
+                color: var(--text-strong);
+                font-size: clamp(8px, 2.5vw, 10.5px);
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+
+            .ero-metric-stat.ero-percent strong {
+                font-size: 12px;
+            }
+
+            .ero-ratio-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+                gap: 7px;
+                margin-top: 7px;
+            }
+
+            .ero-ratio-item {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 8px;
+                padding-top: 6px;
+                border-top: 1px solid var(--border);
+            }
+
+            .ero-ratio-item span {
+                color: var(--muted);
+                font-size: 9.5px;
+                font-weight: 700;
+            }
+
+            .ero-ratio-item strong {
+                font-size: 11.5px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+
+            .ero-person-types {
+                margin-top: 9px;
+            }
+
+            .ero-person-types:empty {
+                display: none;
+            }
+
+            .ero-types-toggle,
+            .ero-expand-all {
+                padding: 5px 8px;
+                border: 1px solid var(--border);
+                border-radius: 7px;
+                background: transparent;
+                color: var(--muted);
+                font-family: inherit;
+                font-size: 10px;
+                font-weight: 700;
+                line-height: 1.2;
+                cursor: pointer;
+            }
+
+            .ero-types-toggle:hover,
+            .ero-expand-all:hover {
+                border-color: var(--green);
+                color: var(--green);
+            }
+
+            .ero-expand-all {
+                margin: 0 0 9px;
+            }
+
+            .ero-empty-state {
+                padding: 18px;
+                border: 1px dashed var(--border);
+                border-radius: 10px;
+                color: var(--muted);
+                text-align: center;
+                font-size: 12px;
+            }
+
+            @media (max-width: 600px) {
+                .ero-overview {
+                    align-items: flex-start;
+                    flex-direction: column;
                 }
 
-                .ero-blockbar .pv-btn {
-                    padding: 6px 8px;
-                    font-size: 10px;
+                .ero-overview-stats {
+                    justify-content: flex-start;
+                    gap: 12px;
+                    width: 100%;
+                }
+
+                .ero-overview-stat {
+                    text-align: left;
+                }
+
+                .ero-person-card {
+                    padding: 9px;
+                }
+
+                .ero-person-head {
+                    align-items: flex-start;
+                }
+
+                .ero-person-total strong {
+                    font-size: 11.5px;
                 }
             }
 
@@ -39448,15 +39963,31 @@
                 width: 56px;
             }
 
-            .group-row {
-                display: flex;
-                gap: 10px;
-                margin-top: 12px;
-                justify-content: center;
+            .group-pie-row {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+                margin-top: 14px;
+                padding-top: 12px;
+                border-top: 1px solid var(--border);
             }
 
             .group-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                min-width: 0;
                 text-align: center;
+            }
+
+            .group-pie {
+                width: 56px;
+                aspect-ratio: 1;
+                flex: 0 0 auto;
+                border-radius: 50%;
+                background: conic-gradient(var(--green) 0 var(--pie-value), var(--track) var(--pie-value) 100%);
+                border: 1px solid var(--border);
             }
 
             .group-item .g-lbl {
@@ -39473,6 +40004,22 @@
             .group-item .g-tgt {
                 font-size: 9px;
                 color: var(--muted);
+                overflow-wrap: anywhere;
+            }
+
+            @media (max-width: 480px) {
+                .group-pie-row {
+                    gap: 6px;
+                    padding-top: 10px;
+                }
+
+                .group-pie {
+                    width: 48px;
+                }
+
+                .group-item .g-tgt {
+                    font-size: 8px;
+                }
             }
 
             .brand-grid {
@@ -49855,19 +50402,20 @@
                 storePerfSort: null,
                 // {col, dir} - urutan tabel PERFORMANCE STORE saat header % MTD ROFO / % EST ROFO / GAP TARGET / DAILY SALES diklik. null = urutan asli
                 salesAchvSort: null,
-                // {col, dir} - urutan tabel "Pencapaian Semua Kategori per Sales (SPG)" saat header kolom diklik. null = urutan default (Total, terbesar dulu)
+                // {col, dir} - urutan manual mode Top 10 ERO.
                 salesAchvMenuOpen: false,
-                // panel "Filter & Tampilan" pada slide Pencapaian per Sales (SPG)
+                salesAchvCardSort: 'est',
+                // Urutan kartu ERO: nilai penjualan terbesar atau persentase EST tertinggi.
                 salesAchvLayout: 'detail',
-                // 'simple' = tampilan ringkas by ERO (baris per ERO + bar komposisi, klik utk rincian) | 'detail' = tabel lebar semua kolom kategori
+                // Pengaturan kompatibilitas untuk kontrol zoom lama.
                 salesAchvTop10: false,
-                // true = tabel hanya menampilkan 10 ERO teratas; peringkat mengikuti kolom yang diklik (Total/AR/SOB/kategori)
+                // true = hanya menampilkan 10 ERO teratas.
                 salesAchvBlocks: [],
-                // blok detail yang dipilih (Target/MTD/GAP/Daily): all, dev, acc, rc, op-in, op-xl, op-tsel, op-vl, op-ar, ce, lap. Kosong = tabel lengkap seperti biasa
+                // Blok target/MTD/GAP/Daily yang dipilih di menu Detail.
                 salesAchvOpen: {},
-                // baris ERO yang sedang dibuka rinciannya (tampilan ringkas)
+                // Kartu ERO yang sedang membuka rincian.
                 salesAchvView: 'all',
-                // 'all' = gabungan (satu tabel) | 'store' = tabel terpisah untuk tiap toko (saat filter "Semua Toko")
+                // 'all' = gabungan | 'store' = grup per toko | 'channel' = grup per channel.
                 salesAchvChannel: '',
                 // Filter lokal kartu pencapaian ERO: '' = semua channel | ERABLUE / ERAFONE
                 salesAchvTopMode: null,
@@ -53282,6 +53830,13 @@
                 _salesAchvAutoFitAttempts = 0;
                 render();
             }
+            function setSalesAchvCardSort(v) {
+                state.salesAchvCardSort = v === 'est' ? 'est' : 'value';
+                state.salesAchvSort = null;
+                state.salesAchvTopMode = null;
+                state.salesAchvTop10 = false;
+                render();
+            }
             // Per Toko -> tabel otomatis pas layar
             function setSalesAchvLayout(v) {
                 state.salesAchvLayout = (v === 'detail') ? 'detail' : 'simple';
@@ -54827,7 +55382,7 @@
                     });
                 });
                 [...scope.querySelectorAll('span')].reverse().forEach(node => {
-                    if (!node.textContent.trim() && !node.children.length)
+                    if (!node.textContent.trim() && !node.children.length && !node.classList.contains('wk-fill'))
                         node.remove();
                 });
                 const controls = [];
@@ -54943,31 +55498,9 @@
                 }
                 return '<div style="position:relative;width:' + size + 'px;height:' + size + 'px;">' + '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' + '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="var(--sub)" stroke="var(--muted-2)" stroke-width="' + stroke + '"/>' + '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + ringColor + '" stroke-width="' + stroke + '" ' + 'stroke-dasharray="' + dash + ' ' + (c - dash) + '" stroke-linecap="round" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' + '</svg>' + '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;' + (opts.fit ? 'line-height:1;gap:' + gapY + 'px;' : '') + '">' + '<span style="color:var(--text-mid);font-size:' + fontLbl + 'px;font-weight:800;letter-spacing:' + lblSp + 'px;' + (opts.fit ? 'line-height:1;white-space:nowrap;margin-right:-' + lblSp + 'px;' : '') + '">' + label + '</span>' + '<span style="color:var(--text-strong);font-size:' + fontMain + 'px;font-weight:800;' + (opts.fit ? 'line-height:1;white-space:nowrap;' : '') + '">' + sub + '</span>' + '</div></div>';
             }
-            function polar(cx, cy, r, angle) {
-                const rad = (angle * Math.PI) / 180;
-                return {
-                    x: cx + r * Math.cos(rad),
-                    y: cy + r * Math.sin(rad)
-                };
-            }
-            function arcPath(cx, cy, r, a0, a1) {
-                const p0 = polar(cx, cy, r, a0)
-                  , p1 = polar(cx, cy, r, a1);
-                const large = a1 - a0 > 180 ? 1 : 0;
-                return 'M ' + p0.x + ' ' + p0.y + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p1.x + ' ' + p1.y;
-            }
-            function gaugeSVG(percent, size) {
-                size = size || 150;
-                const cx = size / 2
-                  , cy = size / 2 + 6
-                  , r = size / 2 - 14;
-                const capped = Math.max(0, Math.min(percent, 150));
-                const valAngle = 180 + (capped / 150) * 180;
-                const zone1 = 180 + (80 / 150) * 180;
-                const zone2 = 180 + (100 / 150) * 180;
-                const needle = polar(cx, cy, r - 6, valAngle);
-                const color = percent >= 100 ? 'var(--green)' : percent >= 80 ? 'var(--red)' : 'var(--muted-2)';
-                return '<svg width="' + size + '" height="' + (size * 0.62) + '" viewBox="0 0 ' + size + ' ' + (size * 0.62) + '">' + '<path d="' + arcPath(cx, cy, r, 180, zone1) + '" fill="none" stroke="var(--muted-2)" stroke-width="12"/>' + '<path d="' + arcPath(cx, cy, r, zone1, zone2) + '" fill="none" stroke="var(--red)" stroke-width="12"/>' + '<path d="' + arcPath(cx, cy, r, zone2, 360) + '" fill="none" stroke="var(--green)" stroke-width="12"/>' + '<line x1="' + cx + '" y1="' + cy + '" x2="' + needle.x + '" y2="' + needle.y + '" stroke="' + color + '" stroke-width="3" stroke-linecap="round"/>' + '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + color + '"/>' + '<text x="' + cx + '" y="' + (cy - r - 6) + '" text-anchor="middle" font-size="9" fill="var(--muted)" font-weight="700">80%</text>' + '<text x="' + (cx + r + 10) + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="9" fill="var(--muted)" font-weight="700">100%</text>' + '</svg>';
+            function groupPie(percent) {
+                const value = Number.isFinite(percent) ? Math.max(0, Math.min(percent, 100)) : 0;
+                return '<div class="group-pie" role="img" aria-label="Pencapaian ' + fmtPct(percent) + '" style="--pie-value:' + value + '%;"></div>';
             }
             function editableNum(value, editing, group, key) {
                 if (!editing)
@@ -55378,8 +55911,12 @@
                     [['all', 'Gabungan'], ['store', 'Per Toko'], ['channel', 'Per Channel']].map(function(option) {
                         return '<button class="pv-btn' + (state.salesAchvView === option[0] ? ' on' : '') + '" onclick="setSalesAchvView(\'' + option[0] + '\')">' + option[1] + '</button>';
                     }).join('') + '</span>';
+                const sortControl = '<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-mid);">Urutkan<select class="store-select" aria-label="Urutkan ERO berdasarkan pencapaian" onchange="setSalesAchvCardSort(this.value)" style="min-width:145px;padding:6px 24px 6px 8px;">' +
+                    '<option value="est"' + (state.salesAchvCardSort === 'est' ? ' selected' : '') + '>Pencapaian EST tertinggi</option>' +
+                    '<option value="value"' + (state.salesAchvCardSort !== 'est' ? ' selected' : '') + '>Nilai penjualan tertinggi</option>' +
+                    '</select></label>';
                 // Filter toko langsung tampil di sebelah tombol Top 10 (tanpa panel).
-                const filterHtml = '<div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' + channelFilterHtml + viewButtons + '<button class="achv-menu-btn' + (state.salesAchvTop10 ? ' open' : '') + '" onclick="toggleAchvTop10()" title="Tampilkan 10 ERO teratas; klik judul kolom (Total / AR / SOB / kategori) untuk mengganti peringkat">' + '<span>🏅</span><span>Top 10</span></button>' + '<span class="achv-store-ico' + (state.salesStoreFilter ? ' on' : '') + '" title="' + (state.salesStoreFilter ? 'Toko: ' + escapeHtml(state.salesStoreFilter) : 'Pilih toko') + '">Pilih Toko' + '<select class="achv-store-native" data-focuskey="salesStoreFilter" aria-label="Pilih toko" onchange="setSalesStoreFilter(this.value)">' + '<option value=""' + (state.salesStoreFilter === '' ? ' selected' : '') + '>Semua Toko</option>' + d.salesStoreOptions.map(x => '<option value="' + escapeHtml(x) + '"' + (state.salesStoreFilter === x ? ' selected' : '') + '>' + escapeHtml(x) + '</option>').join('') + '</select></span></div>';
+                const filterHtml = '<div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' + channelFilterHtml + sortControl + viewButtons + '<button class="achv-menu-btn' + (state.salesAchvTop10 ? ' open' : '') + '" onclick="toggleAchvTop10()" title="Tampilkan 10 ERO teratas; klik judul kolom (Total / AR / SOB / kategori) untuk mengganti peringkat">' + '<span>🏅</span><span>Top 10</span></button>' + '<span class="achv-store-ico' + (state.salesStoreFilter ? ' on' : '') + '" title="' + (state.salesStoreFilter ? 'Toko: ' + escapeHtml(state.salesStoreFilter) : 'Pilih toko') + '">Pilih Toko' + '<select class="achv-store-native" data-focuskey="salesStoreFilter" aria-label="Pilih toko" onchange="setSalesStoreFilter(this.value)">' + '<option value=""' + (state.salesStoreFilter === '' ? ' selected' : '') + '>Semua Toko</option>' + d.salesStoreOptions.map(x => '<option value="' + escapeHtml(x) + '"' + (state.salesStoreFilter === x ? ' selected' : '') + '>' + escapeHtml(x) + '</option>').join('') + '</select></span></div>';
 
                 const sobCols = ['🎧 AR AKSESORIS', '🛡️ BOLTECH', '🎧 SOB AKSESORIS', '🛡️ SOB BOLTECH'];
                 // Sel dua baris: persentase (bold, warna sesuai level) di atas, rasio pcs kategori/pcs Device di bawah - mengikuti gaya referensi.
@@ -55468,19 +56005,18 @@
                     const active = state.salesAchvSort && state.salesAchvSort.col === colKey;
                     return '<th style="cursor:pointer;user-select:none;font-size:' + fz(11) + ';white-space:nowrap;' + (active ? 'color:var(--blue);' : '') + '" onclick="setSalesAchvSort(\'' + colKey + '\')" title="Klik untuk urutkan berdasarkan ' + escapeHtml(label.replace(/<[^>]+>/g, '')) + ' (terbesar/terkecil)">' + label + sortArrow(colKey) + (extraHtml || '') + '</th>';
                 }
-                // Tombol pilihan blok detail (Target / MTD / GAP / Daily). Tidak ada yang dipilih = tabel lengkap seperti biasa.
+                // Rincian kategori dibuka melalui menu Detail, bukan deretan tombol.
                 const BLOCK_BTNS = [['all', 'Total Bisnis'], ['dev', 'Perangkat Seluler'], ['acc', 'Aksesori · AR & SOB'], ['rc', 'Kontrak Perbaikan · AR & SOB'], ['op-in', 'Indosat'], ['op-xl', 'XL Axiata'], ['op-tsel', 'Telkomsel'], ['op-vl', 'Vidio Lite'], ['op-ar', 'Operator · AR & SOB'], ['ce', 'Elektronik Konsumen (CE)'], ['lap', 'Laptop']];
                 const _bsel = state.salesAchvBlocks || [];
-                const blockBarHtml = (state.raw && d.salesAchvRows.length) ? '<div class="ero-blockbar" role="group" aria-label="Filter pencapaian ERO">' + '<span class="ero-blockbar-label">Rincian Target &middot; MTD &middot; GAP &middot; Harian</span>' + BLOCK_BTNS.map(function(b) {
-                    return '<button class="pv-btn' + (_bsel.indexOf(b[0]) >= 0 ? ' on' : '') + '" onclick="toggleAchvBlock(\'' + b[0] + '\')">' + b[1].replace(/&/g, '&amp;') + '</button>';
-                }).join('') + (_bsel.length ? '<button class="pv-btn" onclick="clearAchvBlocks()" title="Tampilkan semua rincian">Tampilkan Semua</button>' : '') + '</div>' : '';
+                const blockBarHtml = (state.raw && d.salesAchvRows.length) ? '<div class="ero-blockbar"><details class="ero-detail-menu"><summary><span aria-hidden="true">☰</span><span>Detail</span><span class="ero-detail-menu-count">' + (_bsel.length ? _bsel.length + ' dipilih' : 'pilih kategori') + '</span></summary><div class="ero-detail-options" role="group" aria-label="Pilih rincian pencapaian ERO">' + BLOCK_BTNS.map(function(b) {
+                    const active = _bsel.indexOf(b[0]) >= 0;
+                    return '<button type="button" class="ero-detail-option' + (active ? ' on' : '') + '" aria-pressed="' + active + '" onclick="toggleAchvBlock(\'' + b[0] + '\')"><span class="ero-detail-check" aria-hidden="true">' + (active ? '✓' : '') + '</span><span>' + escapeHtml(b[1]) + '</span></button>';
+                }).join('') + (_bsel.length ? '<button type="button" class="ero-detail-option ero-detail-reset" onclick="clearAchvBlocks()"><span class="ero-detail-check" aria-hidden="true">↺</span><span>Reset pilihan</span></button>' : '') + '</div></details></div>' : '';
                 let body;
                 if (!state.raw) {
-                    const cols = ['#', 'Nama Sales'].concat(d.categories.map(cat => (CATEGORY_ICON[cat] || '📦') + ' ' + (CATEGORY_LABEL[cat] || cat))).concat(['Total']).concat(sobCols);
-                    body = emptyStateTable(cols, state.adminAuthenticated ? 'Belum ada data sales (0) &ndash; upload master data untuk mengisi otomatis' : 'Belum ada data sales (0) &ndash; hubungi Admin untuk memuat master data');
+                    body = '<div class="ero-empty-state">' + (state.adminAuthenticated ? 'Belum ada data sales (0) &ndash; upload master data untuk mengisi otomatis.' : 'Belum ada data sales (0) &ndash; hubungi Admin untuk memuat master data.') + '</div>';
                 } else if (d.salesAchvRows.length === 0) {
-                    const cols = ['#', 'Nama Sales'].concat(d.categories.map(cat => (CATEGORY_ICON[cat] || '📦') + ' ' + (CATEGORY_LABEL[cat] || cat))).concat(['Total']).concat(sobCols);
-                    body = emptyStateTable(cols, 'Tidak ada data sales' + (state.salesStoreFilter ? ' untuk toko ' + escapeHtml(state.salesStoreFilter) : '') + ' pada rentang tanggal ini.');
+                    body = '<div class="ero-empty-state">Tidak ada data sales' + (state.salesStoreFilter ? ' untuk toko ' + escapeHtml(state.salesStoreFilter) : '') + ' pada rentang tanggal ini.</div>';
                 } else {
                     // Sel dua baris per kategori: omzet (Rp) di atas, qty (pcs) di bawah - supaya pencapaian by value & by qty sama-sama terlihat.
                     function catCell(v, q, gs) {
@@ -55591,10 +56127,20 @@
                             }
                             );
                         }
-                        return rowsIn;
+                        if (state.salesAchvCardSort === 'est') {
+                            const estPct = function(x) {
+                                const target = x.tgt && x.tgt.all;
+                                return target > 0 ? periodPct(target, x.total || 0, d).pct : -Infinity;
+                            };
+                            return rowsIn.slice().sort(function(a, b) {
+                                const diff = estPct(b) - estPct(a);
+                                return (isNaN(diff) ? 0 : diff) || (b.total || 0) - (a.total || 0) || String(a.name).localeCompare(String(b.name));
+                            });
+                        }
+                        return rowsIn.slice().sort(function(a, b) {
+                            return (b.total || 0) - (a.total || 0) || String(a.name).localeCompare(String(b.name));
+                        });
                     }
-                    const SIMPLE = false;
-                    // tampilan Ringkas dinonaktifkan: semua data harus langsung terlihat (tabel lengkap)
                     const CAT_COLORS = ['#4f8cff', '#ffb347', '#b36bff', '#2ec4b6', '#ff6b8b', '#8bc34a', '#9aa5b1'];
                     function catColor(i) {
                         return CAT_COLORS[i % CAT_COLORS.length];
@@ -55629,39 +56175,212 @@
                             return '<span style="width:' + pc.toFixed(2) + '%;background:' + catColor(i) + ';" title="' + escapeHtml((CATEGORY_LABEL[cat] || cat) + ': Rp ' + fmt(v) + ' (' + pf(pc) + '%)') + '"></span>';
                         }).join('') + '</div>';
                     }
-                    function eroDetail(x, colSpan) {
+                    function eroDetail(x) {
+                        const remainingDays = Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0);
+                        const money = value => 'Rp ' + fmt(value || 0);
+                        const gapMetrics = function(target, actual) {
+                            const t = Number(target) || 0;
+                            const v = Number(actual) || 0;
+                            if (!(t > 0))
+                                return '<div class="ero-gap-unavailable">Target belum tersedia; kebutuhan per hari tidak dapat dihitung.</div>';
+                            const shortfall = Math.max(t - v, 0);
+                            const daily = remainingDays > 0 ? Math.ceil(shortfall / remainingDays) : null;
+                            const shortfallClass = shortfall > 0 ? ' shortfall' : ' shortfall zero';
+                            return '<div class="ero-gap-stats"><div class="ero-gap-stat"><span>Target</span><strong>' + money(t) + '</strong></div>' +
+                                '<div class="ero-gap-stat' + shortfallClass + '"><span>Kurang</span><strong>' + money(shortfall) + '</strong></div>' +
+                                '<div class="ero-gap-stat daily"><span>Butuh / hari (' + remainingDays + ' hari tersisa)</span><strong>' + (daily === null ? '-' : money(daily)) + '</strong></div></div>';
+                        };
                         let h = '<div class="ero-detail">';
+                        h += '<div class="ero-dchip"><div class="ero-dlabel">🌐 Total Bisnis</div><div class="ero-dval">' + money(x.total) + '</div><div class="ero-dqty">' + fmt(x.totalQty) + ' pcs</div>' + gapMetrics(x.tgt && x.tgt.all, x.total) + '</div>';
                         d.categories.forEach(function(cat, i) {
-                            const v = x.cat[cat] || 0
-                              , q = x.catQty[cat] || 0;
-                            h += '<div class="ero-dchip' + ((v || q) ? '' : ' zero') + '"><div class="ero-dlabel"><i style="background:' + catColor(i) + '"></i>' + (CATEGORY_ICON[cat] || '📦') + ' ' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</div>' + '<div class="ero-dval">' + ((v || q) ? fmt(v) : '-') + '</div><div class="ero-dqty">' + ((v || q) ? fmt(q) + ' pcs' : '') + '</div>';
-                            if (cat === 'Operator' && (v || q)) {
-                                h += '<div class="ero-dsub">' + OPERATOR_BRANDS.filter(ob => (x.opBrand[ob] || 0) || (x.opBrandQty[ob] || 0)).map(ob => escapeHtml(opBrandDisp(ob)) + ': ' + fmt(x.opBrand[ob] || 0) + ' (' + fmt(x.opBrandQty[ob] || 0) + ')').join(' &middot; ') + '</div>';
+                            const v = (x.cat && x.cat[cat]) || 0;
+                            const q = (x.catQty && x.catQty[cat]) || 0;
+                            const target = x.tgt && x.tgt.cat && x.tgt.cat[cat];
+                            h += '<div class="ero-dchip' + ((v || q || target) ? '' : ' zero') + '"><div class="ero-dlabel"><i style="background:' + catColor(i) + '"></i>' + (CATEGORY_ICON[cat] || '📦') + ' ' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</div>' +
+                                '<div class="ero-dval">' + money(v) + '</div><div class="ero-dqty">' + fmt(q) + ' pcs</div>' + gapMetrics(target, v);
+                            if (cat === 'Operator') {
+                                const providers = [
+                                    ['Indosat', 'Indosat', x.opBrand && x.opBrand.Indosat, x.opBrandQty && x.opBrandQty.Indosat],
+                                    ['XL Axiata', 'XL Axiata', x.opBrand && x.opBrand['XL Axiata'], x.opBrandQty && x.opBrandQty['XL Axiata']],
+                                    ['Telkomsel', 'Telkomsel', x.opBrand && x.opBrand.Telkomsel, x.opBrandQty && x.opBrandQty.Telkomsel],
+                                    ['Vidio Lite', 'Operator Lainnya', x.vidioLiteVal, x.vidioLiteQty]
+                                ];
+                                h += '</div>' + providers.map(function(provider) {
+                                    const opTarget = x.tgt && x.tgt.op && x.tgt.op[provider[1]];
+                                    return '<div class="ero-dchip"><div class="ero-dlabel">📡 ' + escapeHtml(provider[0]) + '</div><div class="ero-dval">' + money(provider[2]) + '</div><div class="ero-dqty">' + fmt(provider[3] || 0) + ' pcs</div>' + gapMetrics(opTarget, provider[2]) + '</div>';
+                                }).join('');
+                            } else {
+                                h += '</div>';
                             }
-                            h += '</div>';
                         });
-                        h += '<div class="ero-dchip ero-dratio"><div class="ero-dlabel">Rasio AR / SOB</div>' + '<div class="ero-dsub">🎧 AR Aksesoris: ' + fmt(x.accQty10k) + ' / ' + fmt(x.deviceQty) + ' pcs unit</div>' + '<div class="ero-dsub">🛡️ AR Boltech: ' + fmt(x.rcQty) + ' / ' + fmt(x.arAccDenom) + ' pcs unit</div>' + '<div class="ero-dsub">🎧 SOB Aksesoris: Rp ' + fmt(x.accValAll) + '</div>' + '<div class="ero-dsub">🛡️ SOB Boltech: Rp ' + fmt(x.rcVal) + '</div></div>';
                         return h + '</div>';
                     }
-                    function buildSimple(rowsIn, t, compact, ctx) {
+                    function buildEroCards(rowsIn, t, compact, ctx) {
                         const ordered = orderRows(rowsIn);
-                        const keyOf = x => ctx + '|' + x.name;
+                        const selected = (state.salesAchvBlocks || []).filter(function(k, i, a) {
+                            return BLOCK_BTNS.some(function(b) {
+                                return b[0] === k;
+                            }) && a.indexOf(k) === i;
+                        });
+                        const sisaHari = Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0);
+                        const keyOf = x => (ctx || 'all') + '|' + x.name;
                         const allKeys = encodeURIComponent(ordered.map(keyOf).join('\u0001'));
                         const openCount = ordered.filter(x => state.salesAchvOpen && state.salesAchvOpen[keyOf(x)]).length;
                         const allOpen = ordered.length > 0 && openCount === ordered.length;
-                        const legend = '<div class="ero-legend">' + d.categories.map( (cat, i) => '<span><i style="background:' + catColor(i) + '"></i>' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</span>').join('') + '<button class="ero-expall" onclick="toggleAchvEroAll(' + (allOpen ? 'false' : 'true') + ',\'' + allKeys + '\')">' + (allOpen ? '▾ Tutup semua rincian' : '▸ Buka semua rincian') + '</button></div>';
-                        const NC = 8;
-                        let head = '<tr><th style="width:28px;">#</th>' + thSort('ERO', 'name') + thSort('Total', 'total', '<div style="font-size:' + fz(9.5) + ';font-weight:800;color:var(--muted-2);">Rp / Qty</div>') + '<th class="ero-th-comp">Komposisi kategori</th>' + thSort('🎧 AR ACC', 'arAcc') + thSort('🛡️ AR BOLTECH', 'arRC') + thSort('🎧 SOB ACC', 'sobAcc') + thSort('🛡️ SOB BOLTECH', 'sobRC') + '</tr>';
-                        let rows = '';
-                        ordered.forEach(function(x, i) {
-                            const k = keyOf(x)
-                              , open = !!(state.salesAchvOpen && state.salesAchvOpen[k]);
-                            rows += '<tr class="ero-row' + (open ? ' open' : '') + '" onclick="toggleAchvEro(\'' + encodeURIComponent(k).replace(/'/g, '%27') + '\')" title="Klik untuk ' + (open ? 'tutup' : 'lihat') + ' rincian per kategori">' + '<td class="ero-rank">' + (i + 1) + '</td>' + '<td class="ero-name"><span class="ero-caret">' + (open ? '▾' : '▸') + '</span>' + escapeHtml(x.name) + '</td>' + '<td class="ero-total"><div>' + fmt(x.total) + '</div><div class="ero-sub">' + fmt(x.totalQty) + ' pcs</div></td>' + '<td class="ero-comp">' + compBar(x) + '</td>' + '<td>' + pctPill(x.arAcc, 'acc', 'Qty Acc ' + fmt(x.accQty10k) + ' / ' + fmt(x.deviceQty) + ' pcs unit') + '</td>' + '<td>' + pctPill(x.arRC, 'rc', 'Qty RC ' + fmt(x.rcQty) + ' / ' + fmt(x.arAccDenom) + ' pcs unit') + '</td>' + '<td>' + pctPill(x.sobAcc, 'sobacc', 'Value Acc Rp ' + fmt(x.accValAll)) + '</td>' + '<td>' + pctPill(x.sobRC, 'sob', 'Value RC Rp ' + fmt(x.rcVal)) + '</td></tr>';
-                            if (open)
-                                rows += '<tr class="ero-expand"><td></td><td colspan="' + (NC - 1) + '">' + eroDetail(x) + '</td></tr>';
-                        });
-                        const foot = '<tr class="achv-total-row ero-foot"><td></td><td class="ero-name">TOTAL</td>' + '<td class="ero-total"><div>' + fmt(t.total) + '</div><div class="ero-sub">' + fmt(t.totalQty) + ' pcs</div></td>' + '<td class="ero-comp">' + compBar(t) + '</td>' + '<td>' + pctPill(t.arAcc, 'acc', 'Qty Acc ' + fmt(t.accQty10k) + ' / ' + fmt(t.deviceQty) + ' pcs unit') + '</td>' + '<td>' + pctPill(t.arRC, 'rc', 'Qty RC ' + fmt(t.rcQty) + ' / ' + fmt(t.arAccDenom) + ' pcs unit') + '</td>' + '<td>' + pctPill(t.sobAcc, 'sobacc', '') + '</td><td>' + pctPill(t.sobRC, 'sob', '') + '</td></tr>';
-                        return legend + '<div class="achv-table-wrap salesAchvTableWrap ero-simple' + (compact ? ' spg-compact' : '') + '"><table style="font-size:' + fz(12) + ';"><thead>' + head + '</thead><tbody>' + rows + '</tbody><tfoot>' + foot + '</tfoot></table></div>';
+                        const money = function(v) {
+                            return 'Rp ' + fmt(v || 0);
+                        };
+                        const stat = function(label, value, extraClass) {
+                            return '<div class="ero-metric-stat' + (extraClass ? ' ' + extraClass : '') + '"><span>' + label + '</span><strong>' + value + '</strong></div>';
+                        };
+                        const achievementColor = function(pct) {
+                            return pct >= 100 ? 'var(--green)' : pct >= 80 ? 'var(--yellow)' : 'var(--red)';
+                        };
+                        const percentCell = function(label, pct) {
+                            const color = pct === null || pct === undefined ? 'var(--muted-2)' : achievementColor(pct);
+                            return '<div class="ero-pct-cell"><span>' + label + '</span><strong style="color:' + color + ';">' + fmtPct(pct) + '</strong></div>';
+                        };
+                        const targetMetric = function(title, target, value, qty, showPct) {
+                            const tVal = Number(target) || 0;
+                            const vVal = Number(value) || 0;
+                            const hasTarget = tVal > 0;
+                            const pct = hasTarget ? vVal / tVal * 100 : null;
+                            const estValue = isProjectionMode() ? projectToMonthEnd(vVal, d.projectionDays, d.dim) : vVal;
+                            const estPct = hasTarget ? estValue / tVal * 100 : null;
+                            const gap = vVal - tVal;
+                            const daily = hasTarget && sisaHari > 0 ? Math.max(tVal - vVal, 0) / sisaHari : null;
+                            const gapText = !hasTarget ? '-' : '<span style="color:' + (gap < 0 ? 'var(--red)' : 'var(--green)') + ';">' + (gap < 0 ? '( ' + money(-gap) + ' )' : money(gap)) + '</span>';
+                            return '<section class="ero-metric-card"><div class="ero-metric-head"><span>' + escapeHtml(title) + '</span><strong>' + money(vVal) + '</strong></div><div class="ero-metric-stats">' +
+                                stat('Target', hasTarget ? money(tVal) : 'Belum tersedia') +
+                                stat('GAP', gapText) +
+                                (showPct ? stat('Pencapaian MTD', hasTarget ? '<span style="color:' + achievementColor(pct) + ';">' + fmtPct(pct) + '</span>' : '-', 'ero-percent') : '') +
+                                (showPct ? stat('Pencapaian EST', hasTarget ? '<span style="color:' + achievementColor(estPct) + ';">' + fmtPct(estPct) + '</span>' : '-', 'ero-percent') : '') +
+                                stat('Butuh / hari', daily === null ? '-' : money(daily)) +
+                                stat('Qty', fmt(qty || 0) + ' pcs') +
+                                '</div></section>';
+                        };
+                        const ratioMetric = function(label, pct, ratio, color) {
+                            return '<div class="ero-ratio-item"><span>' + escapeHtml(label) + '<br>' + ratio + '</span><strong style="color:' + color + ';">' + fmtPct(pct) + '</strong></div>';
+                        };
+                        const targetPctTile = function(title, target, value, extras) {
+                            const tVal = Number(target) || 0;
+                            const vVal = Number(value) || 0;
+                            const hasTarget = tVal > 0;
+                            const estValue = isProjectionMode() ? projectToMonthEnd(vVal, d.projectionDays, d.dim) : vVal;
+                            const mtdPct = hasTarget ? vVal / tVal * 100 : null;
+                            const estPct = hasTarget ? estValue / tVal * 100 : null;
+                            return '<div class="ero-pct-tile"><div class="ero-pct-title" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</div><div class="ero-pct-pair">' +
+                                percentCell('MTD', mtdPct) + percentCell('EST', estPct) +
+                                '</div>' + (extras ? '<div class="ero-pct-extra">' + extras + '</div>' : '') +
+                                (hasTarget ? '' : '<div class="ero-pct-extra"><span>MTD ' + money(vVal) + '</span><span>EST ' + money(estValue) + '</span></div><div class="ero-pct-no-target">Target belum tersedia</div>') + '</div>';
+                        };
+                        const ratioPct = function(label, pct, color) {
+                            return '<span><span>' + escapeHtml(label) + '</span> <strong style="color:' + color + ';">' + fmtPct(pct) + '</strong></span>';
+                        };
+                        const percentageOverview = function(x) {
+                            const targetCat = function(category) {
+                                return x.tgt && x.tgt.cat && x.tgt.cat[category] || 0;
+                            };
+                            const targetOp = function(operator) {
+                                return x.tgt && x.tgt.op && x.tgt.op[operator] || 0;
+                            };
+                            const arOp = x.deviceQty > 0 ? (x.opQ3 || 0) / x.deviceQty * 100 : null;
+                            const sobOp = x.deviceVal > 0 ? (x.opP || 0) / x.deviceVal * 100 : null;
+                            const items = [
+                                targetPctTile('Total Bisnis', x.tgt && x.tgt.all, x.total),
+                                targetPctTile('Perangkat Seluler', targetCat('Device'), x.cat && x.cat.Device),
+                                targetPctTile('Aksesori', targetCat('Accessories'), x.cat && x.cat.Accessories,
+                                    ratioPct('AR', x.arAcc, arColor('acc', x.arAcc)) + ratioPct('SOB', x.sobAcc, sobColor(x.sobAcc, 'acc'))),
+                                targetPctTile('Kontrak Perbaikan', targetCat('Repair Contract'), x.cat && x.cat['Repair Contract'],
+                                    ratioPct('AR', x.arRC, arColor('rc', x.arRC)) + ratioPct('SOB', x.sobRC, sobColor(x.sobRC, 'rc'))),
+                                targetPctTile('Indosat', targetOp('Indosat'), x.opBrand && x.opBrand.Indosat),
+                                targetPctTile('XL Axiata', targetOp('XL Axiata'), x.opBrand && x.opBrand['XL Axiata']),
+                                targetPctTile('Telkomsel', targetOp('Telkomsel'), x.opBrand && x.opBrand.Telkomsel),
+                                targetPctTile('Vidio Lite', targetOp('Operator Lainnya'), x.vidioLiteVal),
+                                '<div class="ero-pct-tile"><div class="ero-pct-title">Operator · AR &amp; SOB</div><div class="ero-pct-extra">' +
+                                    ratioPct('AR', arOp, arColor('rc', arOp)) + ratioPct('SOB', sobOp, sobColor(sobOp, 'rc')) +
+                                    '</div></div>',
+                                targetPctTile('Elektronik Konsumen (CE)', targetCat('CE'), x.cat && x.cat.CE),
+                                targetPctTile('Laptop', targetCat('Laptop'), x.cat && x.cat.Laptop)
+                            ];
+                            return '<div class="ero-pct-overview" aria-label="Persentase pencapaian MTD dan EST">' + items.join('') + '</div>';
+                        };
+                        const blockCard = function(x, key) {
+                            const cat = function(name) {
+                                return x.cat && x.cat[name] || 0;
+                            };
+                            const catQty = function(name) {
+                                return x.catQty && x.catQty[name] || 0;
+                            };
+                            const catTarget = function(name) {
+                                return x.tgt && x.tgt.cat && x.tgt.cat[name] || 0;
+                            };
+                            const opValue = function(name) {
+                                return x.opBrand && x.opBrand[name] || 0;
+                            };
+                            const opQty = function(name) {
+                                return x.opBrandQty && x.opBrandQty[name] || 0;
+                            };
+                            const opTarget = function(name) {
+                                return x.tgt && x.tgt.op && x.tgt.op[name] || 0;
+                            };
+                            if (key === 'all')
+                                return targetMetric('Total Bisnis', x.tgt && x.tgt.all, x.total, x.totalQty, true);
+                            if (key === 'dev')
+                                return targetMetric('Perangkat Seluler', catTarget('Device'), cat('Device'), catQty('Device'), true);
+                            if (key === 'acc')
+                                return targetMetric('Aksesori', catTarget('Accessories'), cat('Accessories'), x.accQty10k, true) +
+                                    '<div class="ero-ratio-grid">' +
+                                    ratioMetric('AR Aksesori', x.arAcc, fmt(x.accQty10k) + ' / ' + fmt(x.deviceQty) + ' pcs', arColor('acc', x.arAcc)) +
+                                    ratioMetric('SOB Aksesori', x.sobAcc, money(x.accValAll) + ' / total value', sobColor(x.sobAcc, 'acc')) +
+                                    '</div>';
+                            if (key === 'rc')
+                                return targetMetric('Kontrak Perbaikan', catTarget('Repair Contract'), cat('Repair Contract'), catQty('Repair Contract'), true) +
+                                    '<div class="ero-ratio-grid">' +
+                                    ratioMetric('AR Boltech', x.arRC, fmt(x.rcQty) + ' / ' + fmt(x.arAccDenom) + ' pcs', arColor('rc', x.arRC)) +
+                                    ratioMetric('SOB Boltech', x.sobRC, money(x.rcVal) + ' / value perangkat', sobColor(x.sobRC, 'rc')) +
+                                    '</div>';
+                            if (key === 'op-in')
+                                return targetMetric('Indosat', opTarget('Indosat'), opValue('Indosat'), opQty('Indosat'), true);
+                            if (key === 'op-xl')
+                                return targetMetric('XL Axiata', opTarget('XL Axiata'), opValue('XL Axiata'), opQty('XL Axiata'), true);
+                            if (key === 'op-tsel')
+                                return targetMetric('Telkomsel', opTarget('Telkomsel'), opValue('Telkomsel'), opQty('Telkomsel'), true);
+                            if (key === 'op-vl')
+                                return targetMetric('Vidio Lite', opTarget('Operator Lainnya'), x.vidioLiteVal, x.vidioLiteQty, true);
+                            if (key === 'op-ar') {
+                                const arOp = x.deviceQty > 0 ? (x.opQ3 || 0) / x.deviceQty * 100 : null;
+                                const sobOp = x.deviceVal > 0 ? (x.opP || 0) / x.deviceVal * 100 : null;
+                                return '<section class="ero-metric-card"><div class="ero-metric-head"><span>Operator · AR &amp; SOB</span><strong>' + money(x.opP || 0) + '</strong></div><div class="ero-ratio-grid">' +
+                                    ratioMetric('AR Operator', arOp, fmt(x.opQ3 || 0) + ' / ' + fmt(x.deviceQty) + ' pcs', arColor('rc', arOp)) +
+                                    ratioMetric('SOB Operator', sobOp, money(x.opP || 0) + ' / value perangkat', sobColor(sobOp, 'rc')) +
+                                    '</div></section>';
+                            }
+                            if (key === 'ce')
+                                return targetMetric('Elektronik Konsumen (CE)', catTarget('CE'), cat('CE'), catQty('CE'), true);
+                            if (key === 'lap')
+                                return targetMetric('Laptop', catTarget('Laptop'), cat('Laptop'), catQty('Laptop'), true);
+                            return '';
+                        };
+                        const overview = '<div class="ero-overview"><div><div class="ero-overview-title">' + (state.salesAchvTop10 ? 'Ringkasan · seluruh ERO' : 'Ringkasan · ' + escapeHtml(ctx || 'Semua ERO')) + '</div><div style="color:var(--muted);font-size:10px;margin-top:3px;">' + ordered.length + ' ERO ditampilkan</div></div><div class="ero-overview-stats"><div class="ero-overview-stat"><span>Total Bisnis</span><strong>' + money(t.total) + '</strong></div><div class="ero-overview-stat"><span>Qty Terjual</span><strong>' + fmt(t.totalQty) + ' pcs</strong></div></div></div>';
+                        const expandAll = ordered.length ? '<button class="ero-expand-all" onclick="toggleAchvEroAll(' + (allOpen ? 'false' : 'true') + ',\'' + allKeys + '\')">' + (allOpen ? 'Tutup semua rincian tipe' : 'Lihat semua rincian tipe') + '</button>' : '';
+                        const cards = ordered.map(function(x, i) {
+                            const k = keyOf(x);
+                            const open = !!(state.salesAchvOpen && state.salesAchvOpen[k]);
+                            const encodedKey = encodeURIComponent(k).replace(/'/g, '%27');
+                            const metrics = selected.map(function(block) {
+                                return blockCard(x, block);
+                            }).join('');
+                            const storeNames = Array.isArray(x.storeNames) ? x.storeNames.filter(Boolean) : [];
+                            const storeLabel = storeNames.length ? ' - (' + storeNames.join(', ') + ')' : '';
+                            const openButton = '<button class="ero-person-toggle" aria-expanded="' + (open ? 'true' : 'false') + '" onclick="toggleAchvEro(\'' + encodedKey + '\')" title="' + (open ? 'Tutup' : 'Lihat') + ' rincian tipe yang dijual"><span class="ero-person-rank">' + String(i + 1).padStart(2, '0') + '</span><span class="ero-person-name" title="' + escapeHtml(x.name + storeLabel) + '"><span class="ero-person-name-main">' + escapeHtml(x.name) + '</span>' + (storeLabel ? '<span class="ero-person-store">' + escapeHtml(storeLabel) + '</span>' : '') + '</span><span class="ero-person-caret">›</span></button>';
+                            const total = '<div class="ero-person-total"><span>Total Bisnis</span><strong>' + money(x.total) + '</strong><small>' + fmt(x.totalQty) + ' pcs</small></div>';
+                            const detail = open ? '<div class="ero-person-types">' + eroDetail(x) + '</div>' : '';
+                            return '<article class="ero-person-card"><div class="ero-person-head">' + openButton + total + '</div>' + percentageOverview(x) + (metrics ? '<div class="ero-metric-grid">' + metrics + '</div>' : '') + detail + '</article>';
+                        }).join('');
+                        const emptyHint = selected.length ? '' : '<div class="ero-empty-state">Pilih kategori dari menu <b>☰ Detail</b> untuk melihat target, MTD, GAP, dan kebutuhan harian.</div>';
+                        const emptyRows = '<div class="ero-empty-state">Tidak ada data ERO pada rentang tanggal ini.</div>';
+                        return overview + expandAll + (cards || emptyRows) + emptyHint;
                     }
                     // Sel Target (di sebelah MTD): satu angka target (Rp) per kolom; "-" bila belum ada target.
                     function tgtOnly(v, gs, bold) {
@@ -55670,9 +56389,8 @@
                             return '<td' + gc + ' style="color:var(--muted-2);">-</td>';
                         return '<td' + gc + ' style="color:var(--blue);font-weight:' + (bold ? 800 : 700) + ';">' + fmt(v) + '</td>';
                     }
-                    function buildTable(rowsIn, t, compact, ctx) {
-                        if (SIMPLE)
-                            return buildSimple(rowsIn, t, compact, ctx || 'all');
+                    function buildEroView(rowsIn, t, compact, ctx) {
+                        return buildEroCards(rowsIn, t, compact, ctx || 'all');
                         let rows = '';
                         const sc = spgPivot ? {
                             arAcc: spgScale(rowsIn.map(r => r.arAcc)),
@@ -55990,14 +56708,14 @@
                     const noteHtml = '<div class="empty-note x-note">Menampilkan omzet (Rp) dan qty (pcs) per kategori tiap sales (belum ada target individual per sales di file Master Data). Kolom <b>Target</b> di sebelah tiap MTD: target ERO = target tiap toko dibagi rata sesuai jumlah ERO di sheet Jumlah ero per toko (Handphone = total target brand toko; Accessories, Repair Contract, CE &amp; Laptop = target kategori toko; Indosat / XL / Telkomsel = Target Operator per toko; Total = target All Bisnis toko). Vidio Lite belum punya target. AR Aksesoris = Qty Accessories (hanya transaksi dengan value &gt; Rp10.000) &divide; Qty Device. Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE). SOB Aksesoris = value Accessories (semua transaksi) &divide; value semua kategori (hijau &ge;6% = target tercapai, merah &lt;6%). SOB Boltech = value Repair Contract &divide; value Device. Baris paling bawah adalah pencapaian gabungan seluruh sales (toko keseluruhan, mengikuti filter toko yang aktif).</div>';
                     if (state.salesAchvView === 'channel' && !state.salesStoreFilter) {
                         body = d.salesAchvByChannel.map(function(group) {
-                            return '<div class="spg-store-block"><div class="spg-store-head pv"><span>📡 ' + escapeHtml(group.channel) + '</span>' + '<span class="spg-store-meta">' + group.rows.length + ' sales &middot; Rp ' + fmt(group.totals.total) + '</span></div>' + buildTable(group.rows, group.totals, true, group.channel) + '</div>';
+                            return '<div class="spg-store-block"><div class="spg-store-head pv"><span>📡 ' + escapeHtml(group.channel) + '</span>' + '<span class="spg-store-meta">' + group.rows.length + ' sales &middot; Rp ' + fmt(group.totals.total) + '</span></div>' + buildEroView(group.rows, group.totals, true, group.channel) + '</div>';
                         }).join('') + noteHtml;
                     } else if (state.salesAchvView === 'store' && !state.salesStoreFilter) {
                         body = d.salesAchvByStore.map(function(g) {
-                            return '<div class="spg-store-block"><div class="spg-store-head pv"><span>🏬 ' + escapeHtml(g.store) + '</span>' + '<span class="spg-store-meta">' + g.rows.length + ' sales &middot; Rp ' + fmt(g.totals.total) + '</span></div>' + buildTable(g.rows, g.totals, true, g.store) + '</div>';
+                            return '<div class="spg-store-block"><div class="spg-store-head pv"><span>🏬 ' + escapeHtml(g.store) + '</span>' + '<span class="spg-store-meta">' + g.rows.length + ' sales &middot; Rp ' + fmt(g.totals.total) + '</span></div>' + buildEroView(g.rows, g.totals, true, g.store) + '</div>';
                         }).join('') + noteHtml;
                     } else {
-                        body = buildTable(d.salesAchvRows, d.salesAchvTotals, false, 'all') + noteHtml;
+                        body = buildEroView(d.salesAchvRows, d.salesAchvTotals, false, 'all') + noteHtml;
                     }
                 }
 
@@ -56207,9 +56925,14 @@
                                 deviceQty: 0,
                                 ceQty: 0,
                                 accQty10k: 0,
-                                rcQty: 0
+                                rcQty: 0,
+                                storeNames: new Set()
                             };
                         const m = bySalesCatMap[name];
+                        const storeRecord = salesAchvStoreByRef[r[1]];
+                        const storeName = String(storeRecord ? storeRecord.site_desc : r[1] || '').trim();
+                        if (storeName)
+                            m.storeNames.add(storeName);
                         m.total += r[5];
                         m.allVal += r[5];
                         // value semua kategori (penyebut SOB Aksesoris)
@@ -56292,6 +57015,9 @@
                     // - SOB Aksesoris = value Accessories / value semua kategori
                     // - SOB Repair Contract = value Repair Contract / value Device
                     Object.values(bySalesCatMap).forEach(x => {
+                        x.storeNames = [...x.storeNames].sort(function(a, b) {
+                            return a.localeCompare(b);
+                        });
                         x.arAccDenom = x.deviceQty + x.ceQty;
                         x.arAcc = x.deviceQty > 0 ? (x.accQty10k / x.deviceQty) * 100 : null;
                         x.arAccDev = x.deviceQty > 0 ? (x.accQty10k / x.deviceQty) * 100 : null;
@@ -57082,6 +57808,34 @@
                 return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, '<span style="color:var(--green);">' + title + '</span>') + collapsibleBody(key, body) + '</div>';
             }
 
+            function renderGroupPies(d) {
+                let groupHtml = '';
+                if (state.catMetric === 'qty') {
+                    const groupQty = {
+                        device: 0,
+                        acc: 0,
+                        vas: 0
+                    };
+                    (d.filtered || []).forEach(r => {
+                        const group = GROUP_MAP[r[2]];
+                        if (group)
+                            groupQty[group] += r[4] || 0;
+                    });
+                    const totalQty = groupQty.device + groupQty.acc + groupQty.vas;
+                    ['device', 'acc', 'vas'].forEach(group => {
+                        const share = totalQty > 0 ? groupQty[group] / totalQty * 100 : null;
+                        groupHtml += '<div class="group-item">' + groupPie(share) + '<div class="g-lbl">' + GROUP_LABEL[group] + '</div>' + '<div class="g-val">' + fmtPct(share) + '</div>' + '<div class="g-tgt">Qty ' + fmt(groupQty[group]) + '</div></div>';
+                    });
+                } else {
+                    ['device', 'acc', 'vas'].forEach(group => {
+                        const target = getEffectiveTargets().category['_group_' + group] || 0;
+                        const { pct, hasTarget } = periodPct(target, d.byGroup[group], d);
+                        groupHtml += '<div class="group-item">' + groupPie(pct) + '<div class="g-lbl">' + GROUP_LABEL[group] + '</div>' + '<div class="g-val">' + fmtPct(hasTarget ? pct : null) + '</div>' + '<div class="g-tgt">Tgt ' + editableNum(target, canEditTargets(), 'category', '_group_' + group) + '</div></div>';
+                    });
+                }
+                return '<div class="group-pie-row" aria-label="Pencapaian DEVICE, ACC, dan VAS">' + groupHtml + '</div>';
+            }
+
             function renderCategoryCard(d) {
                 let cards = '';
                 d.categories.forEach(cat => {
@@ -57103,14 +57857,6 @@
                     const t = getEffectiveTargets().category[cat] || 0;
                     const {compareValue} = periodPct(t, d.byCategory[cat].omzet, d);
                     rows += '<tr class="cat-row-click' + (state.catDetailKey === cat ? ' cat-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))toggleCategoryDetail(\'' + escapeHtml(cat).replace(/'/g, '&#39;') + '\')" title="Klik untuk lihat pencapaian by Store &amp; by ERO"><td style="text-align:left;">' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</td>' + '<td style="text-align:center;color:var(--green);font-weight:800;">' + editableNum(t, canEditTargets(), 'category', cat) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(d.byCategory[cat].omzet) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(compareValue) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + ((isProjectionMode() ? d.projectionDays : d.distinctDays) > 0 ? fmt(d.byCategory[cat].omzet / (isProjectionMode() ? d.projectionDays : d.distinctDays)) : '-') + '</td>' + '<td style="text-align:center;white-space:nowrap;">' + trendPctSpan(growthCalc(d, d.byCategory[cat], d.growth && d.growth.cat[cat]).val) + '</td></tr>';
-                }
-                );
-
-                let groupHtml = '';
-                ['device', 'acc', 'vas'].forEach(g => {
-                    const t = getEffectiveTargets().category['_group_' + g] || 0;
-                    const {pct, hasTarget} = periodPct(t, d.byGroup[g], d);
-                    groupHtml += '<div class="group-item">' + gaugeSVG(pct, 80) + '<div class="g-lbl">' + GROUP_LABEL[g] + '</div>' + '<div class="g-val">' + fmtPct(hasTarget ? pct : null) + '</div>' + '<div class="g-tgt">Tgt ' + editableNum(t, canEditTargets(), 'category', '_group_' + g) + '</div>' + '</div>';
                 }
                 );
 
@@ -57164,28 +57910,10 @@
                         return a + (d.byCategory[c].omzet || 0);
                     }, 0)) + '</td><td style="text-align:center;white-space:nowrap;">' + trendPctSpan(growthCalc(d, _gTotCur, _gTotPrev).qty) + '</td></tr>';
                     theadHtml = '<tr><th>Kategori</th><th>Qty</th><th>Kontribusi Qty</th><th>Value (MTD)</th><th title="Pertumbuhan / penurunan Qty dibanding bulan lalu">Growth Qty vs Bln Lalu</th></tr>';
-                    const gQty = {
-                        device: 0,
-                        acc: 0,
-                        vas: 0
-                    };
-                    (d.filtered || []).forEach(r => {
-                        const g = GROUP_MAP[r[2]];
-                        if (g)
-                            gQty[g] += (r[4] || 0);
-                    }
-                    );
-                    const gTot = gQty.device + gQty.acc + gQty.vas;
-                    groupHtml = '';
-                    ['device', 'acc', 'vas'].forEach(g => {
-                        const sh = gTot > 0 ? gQty[g] / gTot * 100 : null;
-                        groupHtml += '<div class="group-item">' + gaugeSVG(sh === null ? 0 : Math.max(0, sh), 80) + '<div class="g-lbl">' + GROUP_LABEL[g] + '</div>' + '<div class="g-val">' + fmtPct(sh) + '</div>' + '<div class="g-tgt">Qty ' + fmt(gQty[g]) + '</div>' + '</div>';
-                    }
-                    );
                 }
                 const key = 'category';
                 const collapsed = !!state.collapsed[key];
-                const body = '<div class="cat-grid">' + cards + '</div>' + '<table class="cat-main-tbl"><thead>' + theadHtml + '</thead><tbody>' + rows + '</tbody></table>' + growthCaption(d) + '<div class="group-row">' + groupHtml + '</div>' + renderCategoryDetail(d) + renderCategoryPivot(d) + renderCategoryTop(d) + renderCategoryOperator(d);
+                const body = '<div class="cat-grid">' + cards + '</div>' + '<table class="cat-main-tbl"><thead>' + theadHtml + '</thead><tbody>' + rows + '</tbody></table>' + growthCaption(d) + renderCategoryDetail(d) + renderCategoryPivot(d) + renderCategoryTop(d) + renderCategoryOperator(d);
                 return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, 'PENCAPAIAN BY KATEGORI', renderStoreFilter(d) + catMetricToggle()) + collapsibleBody(key, body) + '</div>';
             }
 
@@ -59338,7 +60066,7 @@
                         };
                     }))) + '"></div>';
                 }
-                return '<div class="card' + (collapsed ? ' collapsed' : '') + '" style="margin-bottom:10px;">' + sectionTitleWithToggle(key, 'Daily Sales (Value &amp; Jumlah Transaksi)') + collapsibleBody(key, body) + '</div>';
+                return '<div class="card' + (collapsed ? ' collapsed' : '') + '" style="margin-bottom:10px;">' + sectionTitleWithToggle(key, 'Daily Sales (Value &amp; Jumlah Transaksi)') + collapsibleBody(key, body + renderGroupPies(d)) + '</div>';
             }
 
             // Rincian "Tipe Terjual" untuk satu brand - tabel gelap: TIPE TERJUAL | QTY | VALUE, diurutkan
@@ -62487,13 +63215,18 @@
                         val: r.omzet || 0,
                         est: pp.compareValue || 0,
                         hasT: pp.hasTarget,
+                        sortPct: pp.hasTarget ? pp.pct : null,
                         pct: pp.hasTarget ? r.omzet / target * 100 : null,
                         gap: gap,
                         daily: sisa > 0 ? gap / sisa : null
                     };
                 });
                 rows.sort(function(a, b) {
-                    return (b.target - a.target) || (b.val - a.val);
+                    if (a.sortPct === null && b.sortPct !== null)
+                        return 1;
+                    if (b.sortPct === null && a.sortPct !== null)
+                        return -1;
+                    return ((b.sortPct || 0) - (a.sortPct || 0)) || (b.est - a.est) || (b.val - a.val) || a.label.localeCompare(b.label, 'id');
                 });
                 const sum = function(k) {
                     return rows.reduce(function(x, r) {
@@ -63055,13 +63788,30 @@
             function renderBrandRow(d) {
                 const hasItemNameColumn = !!(state.raw && state.raw.hasItemNameColumn);
                 let cards = '';
-                d.brandCards.forEach(b => {
+                const brandItems = d.brandCards.map(b => {
                     const t = getEffectiveTargets().brand[b.key] || 0;
                     const row = d.byBrand[b.key] || {
                         qty: 0,
                         omzet: 0
                     };
-                    const {pct, compareValue, hasTarget} = periodPct(t, row.omzet, d);
+                    return {
+                        brand: b,
+                        target: t,
+                        row: row,
+                        progress: periodPct(t, row.omzet, d)
+                    };
+                });
+                brandItems.sort((a, b) => {
+                    const aPct = a.progress.hasTarget && Number.isFinite(a.progress.pct) ? a.progress.pct : null;
+                    const bPct = b.progress.hasTarget && Number.isFinite(b.progress.pct) ? b.progress.pct : null;
+                    if (aPct === null && bPct !== null)
+                        return 1;
+                    if (bPct === null && aPct !== null)
+                        return -1;
+                    return ((bPct || 0) - (aPct || 0)) || (b.progress.compareValue - a.progress.compareValue) || a.brand.label.localeCompare(b.brand.label, 'id');
+                });
+                brandItems.forEach(({ brand: b, target: t, row, progress }) => {
+                    const {pct, compareValue, hasTarget} = progress;
                     const isOpen = state.brandDetailKey === b.key;
                     const periodLabel = periodCompareLabel();
                     const pctLabel = fmtPct(hasTarget ? pct : null);
