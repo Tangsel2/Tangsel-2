@@ -39256,7 +39256,7 @@
                 table-layout: auto;
             }
 
-            /* PERFORMANCE STORE: penyajian sama dengan popup "Pencapaian by Store" di PENCAPAIAN BY BRAND (grid, header 2 baris, data rata tengah, nama toko rata kiri). Hanya tabel utama (child langsung) - tabel rincian kategori di dalamnya tidak terpengaruh. */
+            /* PERFORMANCE STORE keeps its grouped headers while presenting rows without spreadsheet gridlines. */
             table.store-perf-tbl {
                 border-collapse: collapse;
                 width: 100%;
@@ -42307,6 +42307,86 @@
             body.theme-reference tbody tr.store-row-click:hover td,
             body.theme-reference tbody tr:hover td {
                 background-image: linear-gradient(rgba(69,150,255,.10),rgba(69,150,255,.10));
+            }
+
+            .achv-table-wrap.store-perf {
+                overflow-x: auto;
+                border-radius: 10px;
+            }
+
+            .store-perf-tbl {
+                border-collapse: separate !important;
+                border-spacing: 0 5px !important;
+                min-width: 1050px;
+            }
+
+            .store-perf-tbl > thead > tr > th {
+                border: 0 !important;
+                background: var(--card) !important;
+                color: var(--muted) !important;
+                padding: 9px 10px !important;
+                font-size: 9px;
+                letter-spacing: .07em;
+                text-transform: uppercase;
+            }
+
+            .store-perf-tbl > tbody > tr.store-row-click > td {
+                border: 0 !important;
+                background-color: var(--sub) !important;
+                background-image: none !important;
+                padding: 8px 10px !important;
+            }
+
+            .store-perf-tbl > tbody > tr.store-row-click:hover > td {
+                background-color: color-mix(in srgb, var(--sub) 86%, var(--green) 14%) !important;
+            }
+
+            .store-perf-tbl > tbody > tr.store-row-click.store-row-active > td {
+                background-color: color-mix(in srgb, var(--sub) 82%, var(--green) 18%) !important;
+            }
+
+            .store-perf-tbl > tbody > tr.store-row-click > td:first-child,
+            .store-perf-tbl > tfoot > tr > td:first-child {
+                border-radius: 8px 0 0 8px;
+            }
+
+            .store-perf-tbl > tbody > tr.store-row-click > td:last-child,
+            .store-perf-tbl > tfoot > tr > td:last-child {
+                border-radius: 0 8px 8px 0;
+            }
+
+            .store-perf-tbl > tbody > tr.area-hdr > td {
+                border: 0 !important;
+                background: transparent !important;
+                background-image: none !important;
+                color: var(--text-mid) !important;
+                padding: 10px 8px 3px !important;
+                font-size: 9px;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+            }
+
+            .store-perf-tbl > tbody > tr.store-cat-detail-row > td {
+                border: 0 !important;
+                background: transparent !important;
+                padding: 2px 0 8px !important;
+            }
+
+            .store-perf-tbl > tfoot > tr > td:not([colspan]) {
+                border: 0 !important;
+                border-top: 0 !important;
+                background: var(--sub) !important;
+                color: var(--text-strong) !important;
+                padding: 10px 10px !important;
+            }
+
+            .store-perf-tbl > tfoot > tr > td.sp-fs:not([colspan]) {
+                background: var(--sub) !important;
+            }
+
+            .store-perf-tbl > tfoot > tr > td.cat-nm:not([colspan]) {
+                color: var(--green) !important;
+                letter-spacing: .04em;
             }
         </style>
     </head>
