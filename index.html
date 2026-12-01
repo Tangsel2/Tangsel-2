@@ -37121,20 +37121,20 @@
 
             .collapse-btn {
                 flex-shrink: 0;
-                width: 22px;
-                height: 22px;
+                min-width: 74px;
+                height: 28px;
                 border-radius: 6px;
                 border: 1px solid var(--green);
                 background: var(--sub);
                 color: var(--green);
                 font-weight: 900;
-                font-size: 14px;
+                font-size: 10px;
                 line-height: 1;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                padding: 0;
+                padding: 4px 8px;
             }
 
             .collapse-btn:hover {
@@ -37203,15 +37203,16 @@
             }
 
             select.store-select {
-                background: var(--sub) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="%237C8394" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5l4.5 4.5 4.5-4.5"/></svg>') no-repeat right 8px center/12px;
-                background-size: 12px;
+                background: var(--sub);
                 color: var(--text-strong);
                 border: 1px solid var(--divider);
                 border-radius: 6px;
-                padding: 5px 24px 5px 8px;
+                padding: 5px 8px;
                 font-family: inherit;
                 font-size: 11.5px;
                 max-width: 220px;
+                -webkit-appearance: menulist;
+                appearance: auto;
             }
 
             .achv-menu-wrap {
@@ -37840,13 +37841,15 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                width: 34px;
+                min-width: 82px;
                 height: 30px;
                 box-sizing: border-box;
                 border: 1px solid var(--green);
                 border-radius: 8px;
                 background: var(--sub);
-                font-size: 14px;
+                padding: 0 8px;
+                font-size: 10px;
+                font-weight: 800;
                 line-height: 1;
                 cursor: pointer;
             }
@@ -39082,12 +39085,11 @@
             }
 
             .cat-detail table.pivot-tbl tr.pv-ero td:first-child {
-                padding-left: 22px !important;
+                padding-left: 8px !important;
             }
 
             .cat-detail table.pivot-tbl tr.pv-ero td:first-child::before {
-                content: '\25B8  ';
-                color: var(--muted);
+                content: none;
             }
 
             .cat-detail table.pivot-tbl tr.pv-total td:not([style*="background"]) {
@@ -54222,6 +54224,104 @@
                 );
             }
 
+            const UI_ICON_TEXT = /[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D\u2190-\u21FF\u2300-\u23FF\u25A0-\u25FF\u2B00-\u2BFF]/gu;
+            const UI_ICON_ONLY = /^[^\p{L}\p{N}]+$/u;
+            function cleanUiIconText(value) {
+                return String(value || '').replace(UI_ICON_TEXT, '').replace(/[\uFE0E\uFE0F\u200D]/g, '').trim();
+            }
+            function uiIconButtonLabel(control) {
+                const hint = cleanUiIconText(control.getAttribute('aria-label') || control.getAttribute('title'));
+                if (/^(?:tema|ganti ke mode)/i.test(hint))
+                    return 'Tema';
+                const action = hint.match(/^(tutup|close|batal|kembali|back|hapus|delete|edit|unduh|download|simpan|save|tampilkan|show|sembunyikan|hide|pilih|select|filter|urutkan|sort|lihat|view|buka|open|bagikan|share|menu|cetak|print|tambah|add)/i);
+                if (action) {
+                    const labels = {
+                        close: 'Tutup', back: 'Kembali', delete: 'Hapus', download: 'Unduh',
+                        save: 'Simpan', show: 'Tampilkan', hide: 'Sembunyikan', select: 'Pilih',
+                        sort: 'Urutkan', view: 'Lihat', open: 'Buka', share: 'Bagikan', print: 'Cetak',
+                        tambah: 'Tambah', add: 'Tambah'
+                    };
+                    return labels[action[1].toLowerCase()] || action[1];
+                }
+                if (hint)
+                    return hint.split(/[.!?]/)[0].slice(0, 30);
+                return control.tagName === 'A' ? 'Hapus' : 'Menu';
+            }
+            function cleanUiTextNode(textNode) {
+                if (!textNode || textNode.nodeType !== Node.TEXT_NODE || !textNode.nodeValue || (textNode.parentElement && textNode.parentElement.closest('script,style,textarea,input')))
+                    return;
+                const cleaned = textNode.nodeValue.replace(UI_ICON_TEXT, '').replace(/[\uFE0E\uFE0F\u200D]/g, '');
+                if (cleaned !== textNode.nodeValue)
+                    textNode.nodeValue = cleaned;
+            }
+            function normalizeUiControl(control) {
+                if (control.querySelector('input,select,textarea'))
+                    return;
+                const label = cleanUiIconText(control.textContent);
+                if (!label || UI_ICON_ONLY.test(label))
+                    control.textContent = uiIconButtonLabel(control);
+            }
+            function removeUiIcons(root) {
+                const scope = root && root.nodeType === Node.ELEMENT_NODE ? root : root && root.parentElement;
+                if (!scope || scope.closest('script,style,textarea,input'))
+                    return;
+                const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+                    acceptNode(node) {
+                        return node.parentElement && node.parentElement.closest('script,style,textarea,input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                    }
+                });
+                let textNode;
+                while (textNode = walker.nextNode())
+                    cleanUiTextNode(textNode);
+                const iconNodes = [];
+                if (scope.matches('svg.cat-svg,.cat-item > .icon,.ero-dlabel > i'))
+                    iconNodes.push(scope);
+                iconNodes.push(...scope.querySelectorAll('svg.cat-svg,.cat-item > .icon,.ero-dlabel > i'));
+                iconNodes.forEach(node => node.remove());
+                const attributeNodes = [];
+                if (scope.matches('[title],[aria-label],[alt],[placeholder],[value]'))
+                    attributeNodes.push(scope);
+                attributeNodes.push(...scope.querySelectorAll('[title],[aria-label],[alt],[placeholder],[value]'));
+                attributeNodes.forEach(node => {
+                    ['title', 'aria-label', 'alt', 'placeholder', 'value'].forEach(name => {
+                        if (!node.hasAttribute(name))
+                            return;
+                        const original = node.getAttribute(name);
+                        const cleaned = cleanUiIconText(original);
+                        if (cleaned !== original) {
+                            node.setAttribute(name, cleaned);
+                            if (node instanceof HTMLInputElement && ['button', 'submit'].includes(node.type))
+                                node.value = cleaned;
+                        }
+                    });
+                });
+                [...scope.querySelectorAll('span')].reverse().forEach(node => {
+                    if (!node.textContent.trim() && !node.children.length)
+                        node.remove();
+                });
+                const controls = [];
+                if (scope.matches('button,a,[role="button"]'))
+                    controls.push(scope);
+                controls.push(...scope.querySelectorAll('button,a,[role="button"]'));
+                controls.forEach(normalizeUiControl);
+            }
+            removeUiIcons(document.body);
+            const uiIconObserver = new MutationObserver(records => {
+                records.forEach(record => {
+                    if (record.type === 'characterData') {
+                        const parent = record.target.parentElement;
+                        const control = parent && parent.closest('button,a,[role="button"]');
+                        cleanUiTextNode(record.target);
+                        if (parent && parent.matches('span') && !parent.textContent.trim() && !parent.children.length)
+                            parent.remove();
+                        if (control)
+                            normalizeUiControl(control);
+                    }
+                    record.addedNodes.forEach(node => removeUiIcons(node));
+                });
+            });
+            uiIconObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+
             function render() {
                 const active = document.activeElement;
                 let focusKey = null
@@ -54745,7 +54845,7 @@
                         return '<button class="pv-btn' + (state.salesAchvView === option[0] ? ' on' : '') + '" onclick="setSalesAchvView(\'' + option[0] + '\')">' + option[1] + '</button>';
                     }).join('') + '</span>';
                 // Filter toko langsung tampil di sebelah tombol Top 10 (tanpa panel).
-                const filterHtml = '<div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' + channelFilterHtml + viewButtons + '<button class="achv-menu-btn' + (state.salesAchvTop10 ? ' open' : '') + '" onclick="toggleAchvTop10()" title="Tampilkan 10 ERO teratas; klik judul kolom (Total / AR / SOB / kategori) untuk mengganti peringkat">' + '<span>🏅</span><span>Top 10</span></button>' + '<span class="achv-store-ico' + (state.salesStoreFilter ? ' on' : '') + '" title="' + (state.salesStoreFilter ? 'Toko: ' + escapeHtml(state.salesStoreFilter) : 'Pilih toko') + '">🏬' + '<select class="achv-store-native" data-focuskey="salesStoreFilter" aria-label="Pilih toko" onchange="setSalesStoreFilter(this.value)">' + '<option value=""' + (state.salesStoreFilter === '' ? ' selected' : '') + '>Semua Toko</option>' + d.salesStoreOptions.map(x => '<option value="' + escapeHtml(x) + '"' + (state.salesStoreFilter === x ? ' selected' : '') + '>' + escapeHtml(x) + '</option>').join('') + '</select></span></div>';
+                const filterHtml = '<div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">' + channelFilterHtml + viewButtons + '<button class="achv-menu-btn' + (state.salesAchvTop10 ? ' open' : '') + '" onclick="toggleAchvTop10()" title="Tampilkan 10 ERO teratas; klik judul kolom (Total / AR / SOB / kategori) untuk mengganti peringkat">' + '<span>🏅</span><span>Top 10</span></button>' + '<span class="achv-store-ico' + (state.salesStoreFilter ? ' on' : '') + '" title="' + (state.salesStoreFilter ? 'Toko: ' + escapeHtml(state.salesStoreFilter) : 'Pilih toko') + '">Pilih Toko' + '<select class="achv-store-native" data-focuskey="salesStoreFilter" aria-label="Pilih toko" onchange="setSalesStoreFilter(this.value)">' + '<option value=""' + (state.salesStoreFilter === '' ? ' selected' : '') + '>Semua Toko</option>' + d.salesStoreOptions.map(x => '<option value="' + escapeHtml(x) + '"' + (state.salesStoreFilter === x ? ' selected' : '') + '>' + escapeHtml(x) + '</option>').join('') + '</select></span></div>';
 
                 const sobCols = ['🎧 AR AKSESORIS', '🛡️ BOLTECH', '🎧 SOB AKSESORIS', '🛡️ SOB BOLTECH'];
                 // Sel dua baris: persentase (bold, warna sesuai level) di atas, rasio pcs kategori/pcs Device di bawah - mengikuti gaya referensi.
@@ -62770,7 +62870,7 @@
             // Header section dengan judul di kiri + tombol +/- di kanan untuk sembunyikan/tampilkan isi card.
             function sectionTitleWithToggle(key, titleHtml, extraRightHtml, hideCam, extraClass) {
                 const collapsed = !!state.collapsed[key];
-                return '<div class="section-title' + (extraClass ? ' ' + extraClass : '') + '">' + '<span class="section-title-left">' + titleHtml + '</span>' + '<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px;">' + (extraRightHtml || '') + ((collapsed || hideCam) ? '' : '<button class="slide-download-btn" onclick="downloadCardAsImage(this)" title="Download slide ini sebagai gambar (PNG)">📷</button>') + '<button class="collapse-btn" onclick="toggleSection(\'' + key + '\')" title="' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '">' + (collapsed ? '+' : '&minus;') + '</button>' + '</span>' + '</div>';
+                return '<div class="section-title' + (extraClass ? ' ' + extraClass : '') + '">' + '<span class="section-title-left">' + titleHtml + '</span>' + '<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px;">' + (extraRightHtml || '') + ((collapsed || hideCam) ? '' : '<button class="slide-download-btn" onclick="downloadCardAsImage(this)" title="Download slide ini sebagai gambar (PNG)">📷</button>') + '<button class="collapse-btn" onclick="toggleSection(\'' + key + '\')" title="' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '">' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '</button>' + '</span>' + '</div>';
             }
             // Bungkus body card: kalau section sedang di-collapse, body tidak dirender sama sekali.
             function collapsibleBody(key, bodyHtml) {
@@ -62901,7 +63001,7 @@
                             escapeHtml(image.name) + '</div>' + (dateLabel ? '<div class="promo-image-name">Periode: ' + dateLabel + '</div>' : '') +
                             '<div class="promo-image-actions"><button onclick="setPromoImageHighlight(\'' + image.id + '\')">' + (image.highlight ? '★ Highlight' : '☆ Jadikan') + '</button><button onclick="downloadPromoImage(\'' + image.id + '\')">Unduh</button><button class="delete" onclick="deletePromoImage(\'' + image.id + '\')">Hapus</button></div></div>';
                     }).join('');
-                    return '<div class="promo-folder"><div class="promo-folder-header' + (isHighlight ? ' highlight' : '') + '"><button type="button" onclick="togglePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')" style="border:0;background:transparent;color:var(--blue);padding:0;">' + (open ? '▾' : '▸') + '</button><span class="promo-folder-name" onclick="togglePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">' + escapeHtml(folder) + '<span class="promo-folder-count">' + images.length + ' gambar' + folderPeriod + '</span></span><button type="button" class="btn" onclick="setPromoFolderHighlight(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">' + (isHighlight ? '★ Highlight Aktif' : '☆ Jadikan Highlight') + '</button><button type="button" class="btn" onclick="downloadAllPromoImages(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">↓</button><button type="button" class="btn" title="Hapus seluruh folder" onclick="deletePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">🗑 Hapus</button></div>' +
+                    return '<div class="promo-folder"><div class="promo-folder-header' + (isHighlight ? ' highlight' : '') + '"><button type="button" onclick="togglePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')" style="border:0;background:transparent;color:var(--blue);padding:0;">' + (open ? 'Tutup' : 'Buka') + '</button><span class="promo-folder-name" onclick="togglePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">' + escapeHtml(folder) + '<span class="promo-folder-count">' + images.length + ' gambar' + folderPeriod + '</span></span><button type="button" class="btn" onclick="setPromoFolderHighlight(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">' + (isHighlight ? '★ Highlight Aktif' : '☆ Jadikan Highlight') + '</button><button type="button" class="btn" onclick="downloadAllPromoImages(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">Unduh Semua</button><button type="button" class="btn" title="Hapus seluruh folder" onclick="deletePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">🗑 Hapus</button></div>' +
                         (open ? '<div class="promo-folder-body"><div class="promo-image-grid">' + cards + '</div></div>' : '') + '</div>';
                 }).join('');
                 const activePromosNow = activePromos();
