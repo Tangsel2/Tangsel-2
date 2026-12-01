@@ -152,7 +152,7 @@
 
   function applySavedPayload(payload) {
     if (!payload || typeof payload !== "object") return;
-    if (payload.theme === "dark" || payload.theme === "soft") state.theme = payload.theme;
+    if (payload.theme === "dark" || payload.theme === "soft" || payload.theme === "reference") state.theme = payload.theme;
     if (payload.activeMonthKey && state.rawFull &&
         state.rawFull.monthKeysList.some((item) => item.key === payload.activeMonthKey)) {
       state.activeMonthKey = payload.activeMonthKey;
@@ -197,7 +197,7 @@
       }
     }
     const hasSharedTheme = data.payload &&
-      (data.payload.theme === "dark" || data.payload.theme === "soft");
+      (data.payload.theme === "dark" || data.payload.theme === "soft" || data.payload.theme === "reference");
     applySavedPayload(data.payload);
     render();
     startPromoBannerRotation();

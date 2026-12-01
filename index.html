@@ -42118,6 +42118,81 @@
             .admin-login-error { margin-top: 12px; color: var(--red); font-size: 12px; font-weight: 800; }
             .admin-login-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
             .promo-readonly { min-width: 0; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+
+            body.theme-reference {
+                color-scheme: dark;
+                --bg: #0a1222;
+                --card: #111d32;
+                --border: #1e2d46;
+                --sub: #14223a;
+                --track: #243650;
+                --track2: #2d4f85;
+                --divider: #263750;
+                --green: #22c78a;
+                --red: #f16b75;
+                --red-soft: #f7a0a8;
+                --yellow: #e5b735;
+                --yellow-soft: #f0d26c;
+                --blue: #4596ff;
+                --text: #eaf1ff;
+                --text-strong: #f5f8ff;
+                --text-mid: #b9c8df;
+                --muted: #8192ad;
+                --muted-2: #647692;
+                --shadow: 0 6px 18px rgba(0,0,0,.22);
+                --green-rgb: 34,199,138;
+                --red-rgb: 241,107,117;
+                --yellow-rgb: 229,183,53;
+                --blue-rgb: 69,150,255;
+                --radius: 9px;
+                font-family: Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important;
+                background-color: var(--bg) !important;
+                background-image: none !important;
+            }
+
+            body.theme-reference #app { background: transparent; }
+            body.theme-reference .card {
+                border-radius: 9px;
+                box-shadow: var(--shadow);
+            }
+            body.theme-reference .card:hover { box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+            body.theme-reference .section-title {
+                margin-bottom: 13px;
+                font-size: 13px;
+                letter-spacing: 0;
+                text-transform: none;
+            }
+            body.theme-reference .brand-card,
+            body.theme-reference .brand-card-active {
+                border-color: var(--border);
+                border-radius: 7px;
+                background: var(--sub);
+                box-shadow: none;
+            }
+            body.theme-reference .brand-store-btn,
+            body.theme-reference .pv-btn,
+            body.theme-reference .btn,
+            body.theme-reference .store-select,
+            body.theme-reference .field-label input,
+            body.theme-reference .field-label select {
+                border-color: var(--border);
+                border-radius: 6px;
+            }
+            body.theme-reference .brand-store-btn,
+            body.theme-reference .pv-btn,
+            body.theme-reference .field-label input,
+            body.theme-reference .field-label select {
+                background-color: var(--sub);
+                color: var(--text);
+            }
+            body.theme-reference th {
+                background-color: var(--sub);
+                color: var(--muted);
+            }
+            body.theme-reference tbody tr.store-row-click:hover td,
+            body.theme-reference tbody tr:hover td {
+                background-image: linear-gradient(rgba(69,150,255,.10),rgba(69,150,255,.10));
+            }
         </style>
     </head>
     <body>
@@ -48741,13 +48816,14 @@
             function loadThemeFromStorage() {
                 try {
                     const raw = localStorage.getItem(THEME_STORAGE_KEY);
-                    return raw === 'dark' ? 'dark' : 'soft';
+                    return raw === 'dark' || raw === 'reference' ? raw : 'soft';
                 } catch (e) {
                     return 'soft';
                 }
             }
             function applyThemeToBody() {
                 document.body.classList.toggle('theme-soft', state.theme === 'soft');
+                document.body.classList.toggle('theme-reference', state.theme === 'reference');
                 const prefs = state.displaySettings;
                 document.documentElement.style.setProperty('--blue', prefs.accent);
                 document.documentElement.style.setProperty('--green', prefs.accent);
@@ -48762,7 +48838,7 @@
             function setTheme(theme) {
                 if (!requireAdmin())
                     return;
-                state.theme = theme === 'soft' ? 'soft' : 'dark';
+                state.theme = ['soft', 'dark', 'reference'].indexOf(theme) >= 0 ? theme : 'dark';
                 try {
                     localStorage.setItem(THEME_STORAGE_KEY, state.theme);
                 } catch (e) {}
@@ -56292,7 +56368,7 @@
                 const prefs = state.displaySettings;
                 return '<section class="display-settings"><div class="display-settings-heading"><div><strong>⚙ Tampilan</strong><small>Sesuaikan gaya dashboard dan materi promo</small></div><button class="btn" type="button" onclick="toggleDisplaySettings()">Tutup</button></div>' +
                     '<div class="display-settings-grid">' +
-                    '<label class="promo-field">Tema<select onchange="setTheme(this.value)"><option value="soft"' + (state.theme === 'soft' ? ' selected' : '') + '>Biru terang</option><option value="dark"' + (state.theme === 'dark' ? ' selected' : '') + '>Gelap</option></select></label>' +
+                    '<label class="promo-field">Tema<select onchange="setTheme(this.value)"><option value="soft"' + (state.theme === 'soft' ? ' selected' : '') + '>Biru terang</option><option value="dark"' + (state.theme === 'dark' ? ' selected' : '') + '>Gelap</option><option value="reference"' + (state.theme === 'reference' ? ' selected' : '') + '>Navy (Referensi)</option></select></label>' +
                     '<label class="promo-field">Font<select onchange="updateDisplaySetting(\'font\',this.value)"><option value="Manrope"' + (prefs.font === 'Manrope' ? ' selected' : '') + '>Manrope</option><option value="Arial, sans-serif"' + (prefs.font === 'Arial, sans-serif' ? ' selected' : '') + '>Arial</option><option value="Georgia, serif"' + (prefs.font === 'Georgia, serif' ? ' selected' : '') + '>Georgia</option><option value="system-ui, sans-serif"' + (prefs.font === 'system-ui, sans-serif' ? ' selected' : '') + '>System</option></select></label>' +
                     '<label class="promo-field">Warna aksen<input type="color" value="' + escapeHtml(prefs.accent) + '" onchange="updateDisplaySetting(\'accent\',this.value)"></label>' +
                     '<label class="promo-field">Warna teks<input type="color" value="' + escapeHtml(prefs.text) + '" onchange="updateDisplaySetting(\'text\',this.value)"></label>' +
