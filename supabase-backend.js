@@ -56,6 +56,7 @@
     return {
       version: 1,
       activeMonthKey: state.activeMonthKey,
+      theme: state.theme,
       targets: state.targets,
       promos: state.promos,
       promoSpeed: state.promoSpeed,
@@ -151,6 +152,7 @@
 
   function applySavedPayload(payload) {
     if (!payload || typeof payload !== "object") return;
+    if (payload.theme === "dark" || payload.theme === "soft") state.theme = payload.theme;
     if (payload.activeMonthKey && state.rawFull &&
         state.rawFull.monthKeysList.some((item) => item.key === payload.activeMonthKey)) {
       state.activeMonthKey = payload.activeMonthKey;
@@ -164,8 +166,8 @@
     if (Array.isArray(payload.promoImages)) state.promoImages = payload.promoImages;
     if (payload.displaySettings && typeof payload.displaySettings === "object") {
       state.displaySettings = Object.assign({}, state.displaySettings, payload.displaySettings);
-      applyThemeToBody();
     }
+    applyThemeToBody();
   }
 
   async function loadSharedState() {
@@ -194,9 +196,14 @@
         throw new Error("File payment tersimpan, tetapi kolom payment yang diperlukan tidak ditemukan.");
       }
     }
+    const hasSharedTheme = data.payload &&
+      (data.payload.theme === "dark" || data.payload.theme === "soft");
     applySavedPayload(data.payload);
     render();
     startPromoBannerRotation();
+    if (state.adminAuthenticated && !hasSharedTheme) {
+      window.ts2ScheduleDashboardSave();
+    }
   }
 
   async function refreshPublicState() {

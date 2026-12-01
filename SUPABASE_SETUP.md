@@ -33,8 +33,8 @@ The dashboard data is intentionally public because the user view does not requir
 ## Data behavior
 
 - Master Data and optional separate payment workbooks are stored in Supabase Storage.
-- Targets, promo information, promo images, and display settings are stored in the `dashboard_state` row.
+- Targets, promo information, promo images, display settings, and the selected theme are stored in the `dashboard_state` row.
 - Public visitors can read the dashboard and download the stored workbooks and promo images.
-- Promo changes saved by an Admin are checked by open user pages every five seconds; selecting a promo opens its linked image folder.
+- Admin setting changes saved to the shared dashboard state are checked by open user pages every five seconds, including theme changes; selecting a promo opens its linked image folder.
 - Only an authenticated user registered in `dashboard_admins` can replace the data or edit settings.
 - The previous browser-only Admin password is no longer used.

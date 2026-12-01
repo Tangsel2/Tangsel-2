@@ -48735,9 +48735,8 @@
                 } catch (e) {}
             }
 
-            /* ============ THEME PERSISTENCE (localStorage) ============ */
-            // Dua tema tersedia: 'dark' (bawaan, sekarang) dan 'soft' (lebih lembut, latar terang).
-            // Pilihan disimpan di browser supaya tetap dipakai walau halaman dibuka ulang.
+            /* ============ THEME PERSISTENCE ============ */
+            // Browser storage is a local cache; Supabase shares the selected theme with public visitors.
             const THEME_STORAGE_KEY = 'dashboardDailySalesTheme_v1';
             function loadThemeFromStorage() {
                 try {
@@ -48768,6 +48767,8 @@
                     localStorage.setItem(THEME_STORAGE_KEY, state.theme);
                 } catch (e) {}
                 applyThemeToBody();
+                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
+                    window.ts2ScheduleDashboardSave();
                 render();
             }
             function updateDisplaySetting(key, value) {
