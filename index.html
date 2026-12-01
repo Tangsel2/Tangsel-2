@@ -36605,10 +36605,26 @@
             }
             .promo-nav {
                 display: flex;
+                flex-wrap: wrap;
+                align-items: center;
                 gap: 8px;
                 margin: 0 0 14px;
             }
             .promo-nav .btn { min-height: 38px; }
+            .promo-nav .language-switch {
+                min-width: 104px;
+                min-height: 38px;
+                padding: 0 9px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: var(--card);
+                color: var(--text-mid);
+                font-size: 11px;
+                font-weight: 800;
+                cursor: pointer;
+                appearance: auto;
+                -webkit-appearance: menulist;
+            }
             .promo-nav .btn.active {
                 background: var(--green);
                 border-color: var(--green);
@@ -37108,6 +37124,7 @@
                 color: var(--green);
                 margin-bottom: 10px;
                 display: flex;
+                flex-wrap: wrap;
                 align-items: center;
                 gap: 6px;
                 justify-content: space-between;
@@ -37115,8 +37132,21 @@
 
             .section-title-left {
                 display: flex;
+                flex: 1 1 180px;
+                min-width: 0;
                 align-items: center;
                 gap: 6px;
+            }
+
+            .section-title-actions {
+                display: flex;
+                flex: 0 1 auto;
+                min-width: 0;
+                align-items: center;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+                gap: 8px;
+                row-gap: 6px;
             }
 
             .collapse-btn {
@@ -39719,9 +39749,14 @@
                 border: 1px solid var(--border);
                 color: var(--text-mid);
                 border-radius: 6px;
-                width: 26px;
+                width: auto;
+                min-width: 32px;
+                max-width: 100%;
                 height: 26px;
+                padding: 0 7px;
                 font-size: 13px;
+                white-space: nowrap;
+                flex: 0 0 auto;
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
@@ -49184,6 +49219,26 @@
                 state.page = 'dashboard';
                 render();
             }
+            const UI_LANGUAGE_STORAGE_KEY = 'tangsel-dashboard-language';
+            let uiLanguage = 'id';
+            try {
+                uiLanguage = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'id';
+            } catch (error) {
+                console.warn('Gagal membaca preferensi bahasa:', error);
+            }
+            function setUiLanguage(language) {
+                const nextLanguage = language === 'en' ? 'en' : 'id';
+                if (nextLanguage === uiLanguage)
+                    return;
+                uiLanguage = nextLanguage;
+                try {
+                    localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, uiLanguage);
+                } catch (error) {
+                    console.warn('Gagal menyimpan preferensi bahasa:', error);
+                }
+                document.documentElement.lang = uiLanguage;
+                render();
+            }
             function renderNavigation() {
                 const account = state.adminAuthenticated
                     ? '<span style="font-size:11px;font-weight:800;color:var(--green);padding:0 6px;">ADMIN</span><button class="btn" onclick="logoutAdmin()">Keluar Admin</button>'
@@ -49191,7 +49246,8 @@
                 const displaySettings = state.adminAuthenticated
                     ? '<button class="btn' + (state.displaySettingsOpen ? ' active' : '') + '" onclick="toggleDisplaySettings()">⚙ Tampilan</button>'
                     : '';
-                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + displaySettings + account + '</div>';
+                const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
+                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + displaySettings + languageControl + account + '</div>';
             }
             function renderAdminLoginModal() {
                 if (!state.adminLoginOpen)
@@ -54262,6 +54318,8 @@
                 return String(value || '').replace(UI_ICON_TEXT, '').replace(/[\uFE0E\uFE0F\u200D]/g, '').trim();
             }
             function uiIconButtonLabel(control) {
+                if (control.classList.contains('cmp-btn'))
+                    return 'Banding';
                 const hint = cleanUiIconText(control.getAttribute('aria-label') || control.getAttribute('title'));
                 if (/^(?:tema|ganti ke mode)/i.test(hint))
                     return 'Tema';
@@ -54278,6 +54336,366 @@
                 if (hint)
                     return hint.split(/[.!?]/)[0].slice(0, 30);
                 return control.tagName === 'A' ? 'Hapus' : 'Menu';
+            }
+            const UI_TRANSLATIONS_EN = {
+                'Bahasa / Language': 'Language',
+                'Promo Berjalan': 'Active Promotions',
+                'PROMO BERJALAN': 'ACTIVE PROMOTIONS',
+                'Daftar Promo': 'Promotion List',
+                'Tampilan': 'Display Settings',
+                'Keluar Admin': 'Log out Admin',
+                'Semua Channel': 'All Channels',
+                'Semua Toko': 'All Stores',
+                'Semua channel': 'All channels',
+                'Semua toko': 'All stores',
+                'Semua area': 'All areas',
+                'Semua kategori': 'All categories',
+                'Semua data': 'All data',
+                'Pilih bulan': 'Select month',
+                'Pilih channel': 'Select channel',
+                'Bulan': 'Month',
+                'Dari': 'From',
+                'Sampai': 'To',
+                'Tema': 'Theme',
+                'NAMA': 'NAME',
+                'OMZET (MTD)': 'SALES (MTD)',
+                'Nama Sales': 'Salesperson',
+                'Pilih Toko': 'Select Store',
+                'Pilih toko': 'Select Store',
+                'Highlight Promo': 'Featured Promotion',
+                'Selamat datang di Dashboard Tangsel 2': 'Welcome to Dashboard Tangsel 2',
+                'Filter channel Performance Store': 'Filter channel by store performance',
+                'Filter channel pencapaian ERO': 'Filter channel by ERO achievement',
+                'Isi / Edit Target': 'Edit Targets',
+                'Selesai Isi Target': 'Finish Editing Targets',
+                'Banding': 'Compare',
+                'Unduh': 'Download',
+                'Tampilkan': 'Show',
+                'Sembunyikan': 'Hide',
+                'Tutup': 'Close',
+                'Pilih': 'Select',
+                'Hapus': 'Delete',
+                'Tambah': 'Add',
+                'Tambah Promo': 'Add Promotion',
+                'Nama promo': 'Promotion name',
+                'Folder foto promo': 'Promotion photo folder',
+                'Buat Promo': 'Create Promotion',
+                'Batal': 'Cancel',
+                'Simpan': 'Save',
+                'Masuk': 'Sign In',
+                'Masuk Admin': 'Admin Login',
+                'Email Admin': 'Admin Email',
+                'Password': 'Password',
+                'Konfirmasi': 'Confirm',
+                'Daily Sales (Value & Jumlah Transaksi)': 'Daily Sales (Value & Transaction Count)',
+                'Kategori': 'Category',
+                '‹ Hari Sebelumnya': '‹ Previous Day',
+                'Hari Berikutnya ›': 'Next Day ›',
+                'Sisa Hari': 'Days Left',
+                'Butuh/Hari': 'Required per Day',
+                'AVG/Hari': 'Average per Day',
+                'Deviasi': 'Variance',
+                'Qty Terjual': 'Qty Sold',
+                'Penjualan terbesar:': 'Top sales:',
+                'Penjualan Terbesar': 'Top Sales',
+                'Penjualan Tertinggi': 'Highest Sales',
+                'Value Penjualan': 'Sales Value',
+                'vs Rata-rata Harian': 'vs Daily Average',
+                'Rata-rata / POS': 'Average / POS',
+                'Jumlah POS': 'POS Count',
+                'Toko Aktif': 'Active Stores',
+                'Harian': 'Daily',
+                'Klik batang / titik pada grafik untuk lihat detail tanggal lain': 'Click a bar or chart point to view details for another date',
+                'Klik baris jenis pembayaran untuk membuka detail metode dan toko-nya (klik lagi untuk menutup).': 'Click a payment type row to view payment method and store details (click again to close).',
+                'Dashboard tersambung ke Supabase. Data dashboard dapat dibaca publik.': 'Dashboard connected to Supabase. Dashboard data is publicly viewable.',
+                'Belum ada data pada filter ini': 'No data for this filter',
+                'Data payment belum tersedia. Hubungi Admin.': 'Payment data is unavailable. Contact Admin.',
+                'Atur folder highlight melalui menu Promo Berjalan': 'Manage featured folders in Active Promotions',
+                'Bulan Ini': 'This Month',
+                'Hari Ini': 'Today',
+                'Minggu Ini': 'This Week',
+                'Rentang Ini': 'This Range',
+                'Total Bisnis': 'Total Business',
+                'Perangkat Seluler': 'Mobile Devices',
+                'Aksesori · AR & SOB': 'Accessories · AR & SOB',
+                'Kontrak Perbaikan · AR & SOB': 'Repair Contract · AR & SOB',
+                'Elektronik Konsumen (CE)': 'Consumer Electronics (CE)',
+                'PENCAPAIAN BY KATEGORI': 'CATEGORY ACHIEVEMENT',
+                'PENCAPAIAN BY BRAND': 'BRAND ACHIEVEMENT',
+                'PENCAPAIAN ALL KATEGORI ERO': 'ALL CATEGORY ACHIEVEMENT BY ERO',
+                'PENCAPAIAN BY SALES LEADER': 'SALES LEADER ACHIEVEMENT',
+                'PERFORMANCE STORE': 'STORE PERFORMANCE',
+                'TOP 10 BY STORE': 'TOP 10 STORES',
+                'TOP 10 BY ERO': 'TOP 10 BY ERO',
+                'Pencapaian by Store': 'Achievement by Store',
+                'Pencapaian per Store': 'Achievement per Store',
+                'Pencapaian by ERO': 'Achievement by ERO',
+                'Kontribusi VAS': 'VAS Contribution',
+                'Growth vs Bln Lalu': 'Growth vs Last Month',
+                'vs Bln Lalu': 'vs Last Month',
+                'Jumlah Transaksi': 'Transaction Count',
+                'Jenis Pembayaran': 'Payment Method',
+                'Total Stok': 'Total Stock',
+                'Stok': 'Stock',
+                'Galeri Promo': 'Promotion Gallery',
+                'Promo Highlight': 'Featured Promotion',
+                'Nama Promo': 'Promotion Name',
+                'Deskripsi': 'Description',
+                'Tanggal Mulai': 'Start Date',
+                'Tanggal Selesai': 'End Date',
+                'Tanggal mulai': 'Start date',
+                'Tanggal berakhir': 'End date',
+                'Sedang berjalan': 'Currently active',
+                'Belum/sudah berakhir': 'Not started/ended',
+                'Tidak ditampilkan': 'Not featured',
+                'Highlight Aktif': 'Featured',
+                'Jadikan Highlight': 'Feature',
+                'Jadikan': 'Feature',
+                'Folder Highlight': 'Featured Folder',
+                'Tutup folder': 'Close folder',
+                'Preview Promo Highlight': 'Featured Promotion Preview',
+                'Belum ada promo.': 'No promotions yet.',
+                'Belum ada promo highlight': 'No featured promotion',
+                'yang sedang berjalan.': 'currently active.',
+                'Belum ada gambar highlight.': 'No featured images yet.',
+                'Belum ada gambar pada folder promo ini.': 'No images in this promotion folder yet.',
+                'Belum ada folder baru dipilih.': 'No new folder selected.',
+                'Pilih folder yang sudah diunggah': 'Select an uploaded folder',
+                'Tampilkan sebagai promo highlight': 'Feature this promotion',
+                'Masukkan foto folder ini ke folder Highlight': 'Add this folder’s images to Featured',
+                'Kecepatan rotasi highlight': 'Featured promotion rotation speed',
+                'Cepat · 3 detik': 'Fast · 3 seconds',
+                'Normal · 5 detik': 'Normal · 5 seconds',
+                'Lambat · 8 detik': 'Slow · 8 seconds',
+                'Sangat lambat · 12 detik': 'Very slow · 12 seconds',
+                'Format PNG atau JPEG': 'PNG or JPEG format',
+                'Unggah Folder Foto untuk Promo Ini': 'Upload a photo folder for this promotion',
+                'Unggah Folder Gambar Promo': 'Upload Promotion Image Folder',
+                'Tuliskan informasi atau keuntungan promo': 'Enter promotion details or benefits',
+                'Contoh: Promo Gadget Akhir Bulan': 'Example: End-of-Month Gadget Promotion',
+                'Nikmati penawaran spesial pada periode promo yang berjalan.': 'Enjoy special offers during this promotion.',
+                'Sedang membaca folder gambar...': 'Reading image folder...',
+                'Biru terang': 'Light blue',
+                'Warna aksen': 'Accent color',
+                'Warna teks': 'Text color',
+                'Hapus foto latar': 'Remove background image',
+                'Foto background': 'Background image',
+                'Sesuaikan gaya dashboard dan materi promo': 'Customize the dashboard style and promotional content',
+                'Tuliskan pesan berjalan': 'Enter scrolling text',
+                'Kecepatan running text': 'Scrolling text speed',
+                'Cepat · 12 detik': 'Fast · 12 seconds',
+                'Normal · 24 detik': 'Normal · 24 seconds',
+                'Lambat · 36 detik': 'Slow · 36 seconds',
+                'Sangat lambat · 50 detik': 'Very slow · 50 seconds',
+                'Data Stock belum tersedia. Hubungi Admin.': 'Stock data is unavailable. Contact Admin.',
+                'Buka': 'Open',
+                'Edit': 'Edit',
+                'Periode': 'Period',
+                'Unduh Semua': 'Download All',
+                'Gabungan': 'Combined',
+                'Per Toko': 'By Store',
+                'Per Channel': 'By Channel',
+                'Value Device': 'Device Value',
+                'Qty Device': 'Device Qty',
+                'Handphone': 'Mobile Phone',
+                'KATEGORI': 'CATEGORY',
+                'STORE NAME': 'STORE NAME',
+                'STORE': 'STORE',
+                'TARGET': 'TARGET',
+                'GAP TARGET': 'TARGET GAP',
+                'DAILY SALES': 'DAILY SALES',
+                'Value (Rp)': 'Value (IDR)',
+                'Rata² / POS': 'Average / POS',
+                'Rata-rata': 'Average',
+                'AKTUAL': 'ACTUAL',
+                'QTY': 'QTY',
+                'Qty': 'Qty',
+                'Value': 'Value',
+                'Target': 'Target',
+                'Area': 'Area',
+                'Toko': 'Store',
+                'Channel': 'Channel',
+                'Bahasa': 'Language',
+                'Unduh Template Excel': 'Download Excel Template',
+                'Bagikan File': 'Share File',
+                'Share File': 'Share File',
+                'Belum ada folder yang diunggah.': 'No folders have been uploaded.',
+                'Tidak ada data': 'No data available',
+                'Tidak ada hasil': 'No results found',
+                'Tidak ada transaksi': 'No transactions',
+                'Belum tersedia': 'Not available yet',
+                'Belum ada data': 'No data available'
+            };
+            const UI_TRANSLATION_PHRASES_EN = [
+                ['Belum ada bulan lain di data', 'No other month of data is available'],
+                ['Growth vs bulan lalu belum tersedia', 'Growth vs last month is unavailable'],
+                ['Target hanya bisa diedit saat rentang dalam 1 bulan', 'Targets can only be edited when the range is within a single month'],
+                ['Download slide ini sebagai gambar (PNG)', 'Download this slide as an image (PNG)'],
+                ['Klik nama toko untuk fokus seluruh dashboard ke toko itu saja.', 'Click a store name to view the entire dashboard for that store.'],
+                ['Klik nama/baris toko untuk fokus seluruh dashboard ke toko itu saja.', 'Click a store name or row to view the entire dashboard for that store.'],
+                ['Klik nama ERO untuk melihat top 10 penjualan ERO tersebut.', 'Click an ERO name to view its top 10 sales.'],
+                ['Klik untuk lihat pencapaian by Store & by ERO', 'Click to view achievement by store and ERO'],
+                ['Klik batang / titik pada grafik untuk lihat detail tanggal lain', 'Click a bar or chart point to view details for another date'],
+                ['Penjualan Terbesar', 'Top Sales'],
+                ['tanpa kategori lain', 'excluding other categories'],
+                ['Rincian Target', 'Target Details'],
+                ['Semua toko (', 'All stores ('],
+                ['tidak ada transactions', 'no transactions'],
+                ['Pilih channel (bisa lebih dari satu)', 'Select channels (you can select more than one)'],
+                ['Tampilkan Tabel Target per Brand', 'Show the Brand Target Table'],
+                ['Top 15 brand berdasarkan Value (omzet). Klik lagi untuk kembali ke tampilan semula', 'Top 15 brands by value (sales). Click again to return to the default view'],
+                ['Top 15 brand berdasarkan Qty terjual', 'Top 15 brands by quantity sold'],
+                ['Klik nama/baris toko', 'Click a store name or row'],
+                ['Klik nama toko', 'Click a store name'],
+                ['Klik nama ERO', 'Click an ERO name'],
+                ['untuk fokus seluruh dashboard', 'to filter the entire dashboard'],
+                ['untuk melihat', 'to view'],
+                ['Klik lagi untuk membatalkan filter', 'Click again to clear the filter'],
+                ['Klik lagi untuk menutup', 'Click again to close'],
+                ['Belum ada master data', 'No master data is available'],
+                ['Belum ada data ROFO (', 'No ROFO data ('],
+                ['Belum ada data sales (', 'No sales data ('],
+                [') – hubungi Admin untuk memuat master data', ') – contact Admin to load master data'],
+                ['menampilkan dashboard kosong', 'showing an empty dashboard'],
+                ['ke toko itu saja', 'for that store'],
+                ['jumlah semua toko yang tampil sesuai filter channel', 'number of stores shown for the selected channel filter'],
+                ['sisa hari', 'remaining days'],
+                ['Senin,', 'Monday,'],
+                ['Selasa,', 'Tuesday,'],
+                ['Rabu,', 'Wednesday,'],
+                ['Kamis,', 'Thursday,'],
+                ['Jumat,', 'Friday,'],
+                ['Sabtu,', 'Saturday,'],
+                ['Minggu,', 'Sunday,'],
+                ['Januari', 'January'],
+                ['Februari', 'February'],
+                ['Maret', 'March'],
+                ['Mei', 'May'],
+                ['Juni', 'June'],
+                ['Juli', 'July'],
+                ['Agustus', 'August'],
+                ['Oktober', 'October'],
+                ['Desember', 'December'],
+                [' Des ', ' Dec '],
+                [' Agu ', ' Aug '],
+                [' Okt ', ' Oct '],
+                [' Mei ', ' May '],
+                ['Tgt ', 'Target '],
+                ['Baris TOTAL', 'TOTAL row'],
+                ['Klik header', 'Click a column header'],
+                ['untuk mengurutkan dari terbesar ke terkecil', 'to sort from highest to lowest'],
+                ['klik lagi untuk sebaliknya', 'click again to reverse the sort'],
+                ['Menampilkan omzet', 'Showing revenue'],
+                ['per kategori tiap sales', 'by category for each salesperson'],
+                ['belum ada target individual per sales di file Master Data', 'no individual target per salesperson in the Master Data file'],
+                ['Vidio Lite belum punya target', 'Vidio Lite does not have a target yet'],
+                ['target tiap toko dibagi rata sesuai jumlah ERO di sheet', 'each store target divided evenly by the number of EROs listed in the sheet'],
+                ['Handphone =', 'Mobile phone ='],
+                ['Jumlah ero', 'number of EROs'],
+                ['AR Aksesoris', 'Accessories AR'],
+                ['SOB Aksesoris', 'Accessories SOB'],
+                ['Qty Repair Contract', 'Repair Contract Qty'],
+                ['Qty Device', 'Device Qty'],
+                ['Qty CE', 'CE Qty'],
+                ['value Accessories', 'Accessories value'],
+                ['value Device', 'Device value'],
+                ['target brand toko', 'store brand target'],
+                ['target kategori toko', 'store category target'],
+                ['per toko', 'per store'],
+                ['target All Bisnis toko', 'store All Business target'],
+                ['hanya transactions dengan value', 'only transactions with value'],
+                ['semua transactions', 'all transactions'],
+                ['value semua kategori', 'value across all categories'],
+                ['target tercapai', 'target achieved'],
+                ['hijau', 'green'],
+                ['kuning', 'yellow'],
+                ['merah', 'red'],
+                ['seluruh sales', 'all sales'],
+                ['mengikuti filter toko yang aktif', 'following the active store filter'],
+                ['PROMO BERJALAN', 'ACTIVE PROMOTIONS'],
+                ['Sedang berjalan', 'Currently active'],
+                ['Belum/sudah berakhir', 'Not started/ended'],
+                ['Tidak ditampilkan', 'Not featured'],
+                ['Daftar Promo', 'Promotion List'],
+                ['Folder terkait:', 'Linked folder:'],
+                ['Folder:', 'Folder:'],
+                ['gambar siap ditautkan', 'images ready to be linked'],
+                ['gambar', 'images'],
+                ['Periode:', 'Period:'],
+                ['Klik untuk pratinjau penuh', 'Click to preview at full size'],
+                ['Folder Highlight', 'Featured Folder'],
+                ['Bulan aktif:', 'Active month:'],
+                ['Rentang:', 'Date range:'],
+                ['Data dari ', 'Data from '],
+                [' transaksi', ' transactions'],
+                ['tidak ada transaksi ', 'no transactions '],
+                [' di Master Data', ' in Master Data']
+            ];
+            const uiTextOriginals = new WeakMap();
+            const uiAttributeOriginals = new WeakMap();
+            function translateUiText(value) {
+                if (uiLanguage !== 'en' || !value)
+                    return value;
+                const trimmed = value.trim();
+                if (Object.prototype.hasOwnProperty.call(UI_TRANSLATIONS_EN, trimmed)) {
+                    const start = value.indexOf(trimmed);
+                    return value.slice(0, start) + UI_TRANSLATIONS_EN[trimmed] + value.slice(start + trimmed.length);
+                }
+                const dateAdjustedValue = value.replace(/^(\s*)Per (?=\d)/, '$1As of ');
+                return UI_TRANSLATION_PHRASES_EN.reduce((text, entry) => text.includes(entry[0]) ? text.split(entry[0]).join(entry[1]) : text, dateAdjustedValue);
+            }
+            function translateUiTextNode(node) {
+                const current = node.nodeValue || '';
+                let original = uiTextOriginals.get(node);
+                if (original === undefined || current !== translateUiText(original)) {
+                    original = current;
+                    uiTextOriginals.set(node, original);
+                }
+                const translated = translateUiText(original);
+                if (current !== translated)
+                    node.nodeValue = translated;
+            }
+            function applyUiTranslations(root) {
+                const scope = root && root.nodeType === Node.ELEMENT_NODE ? root : root && root.parentElement;
+                if (!scope || scope.closest('script,style'))
+                    return;
+                const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+                    acceptNode(node) {
+                        return node.parentElement && node.parentElement.closest('script,style,textarea,input,[contenteditable="true"],.promo-item-name,.promo-image-name,#promo-stage-title,#promo-stage-description') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                    }
+                });
+                let textNode;
+                while (textNode = walker.nextNode())
+                    translateUiTextNode(textNode);
+                const attributeNodes = [];
+                if (scope.matches('[title],[aria-label],[placeholder],[value]'))
+                    attributeNodes.push(scope);
+                attributeNodes.push(...scope.querySelectorAll('[title],[aria-label],[placeholder],[value]'));
+                attributeNodes.forEach(node => {
+                    ['title', 'aria-label', 'placeholder', 'value'].forEach(name => {
+                        if (!node.hasAttribute(name) || (name === 'value' && !(node instanceof HTMLInputElement && ['button', 'submit'].includes(node.type))))
+                            return;
+                        if (name === 'title' && (node.tagName === 'IMG' || node.closest('.promo-item-name,.promo-image-name,#promo-stage-title,#promo-stage-description')))
+                            return;
+                        const current = node.getAttribute(name);
+                        let originals = uiAttributeOriginals.get(node);
+                        if (!originals) {
+                            originals = new Map();
+                            uiAttributeOriginals.set(node, originals);
+                        }
+                        let original = originals.get(name);
+                        if (original === undefined || current !== translateUiText(original)) {
+                            original = current;
+                            originals.set(name, original);
+                        }
+                        const translated = translateUiText(original);
+                        if (current !== translated) {
+                            node.setAttribute(name, translated);
+                            if (name === 'value' && node instanceof HTMLInputElement)
+                                node.value = translated;
+                        }
+                    });
+                });
             }
             function cleanUiTextNode(textNode) {
                 if (!textNode || textNode.nodeType !== Node.TEXT_NODE || !textNode.nodeValue || (textNode.parentElement && textNode.parentElement.closest('script,style,textarea,input')))
@@ -54336,6 +54754,7 @@
                     controls.push(scope);
                 controls.push(...scope.querySelectorAll('button,a,[role="button"]'));
                 controls.forEach(normalizeUiControl);
+                applyUiTranslations(scope);
             }
             removeUiIcons(document.body);
             const uiIconObserver = new MutationObserver(records => {
@@ -54379,6 +54798,7 @@
                     }
                 }
                 document.body.classList.toggle('user-view', !state.adminAuthenticated);
+                document.documentElement.lang = uiLanguage;
                 document.getElementById('app').innerHTML = buildAppHTML() + renderAdminLoginModal();
                 try {
                     applyCompare();
@@ -54388,6 +54808,7 @@
                 try {
                     enhancePctPills();
                 } catch (e) {}
+                applyUiTranslations(document.getElementById('app'));
                 if (focusKey) {
                     const el = document.querySelector('[data-focuskey="' + CSS.escape(focusKey) + '"]');
                     if (el) {
@@ -62900,7 +63321,7 @@
             // Header section dengan judul di kiri + tombol +/- di kanan untuk sembunyikan/tampilkan isi card.
             function sectionTitleWithToggle(key, titleHtml, extraRightHtml, hideCam, extraClass) {
                 const collapsed = !!state.collapsed[key];
-                return '<div class="section-title' + (extraClass ? ' ' + extraClass : '') + '">' + '<span class="section-title-left">' + titleHtml + '</span>' + '<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px;">' + (extraRightHtml || '') + ((collapsed || hideCam) ? '' : '<button class="slide-download-btn" onclick="downloadCardAsImage(this)" title="Download slide ini sebagai gambar (PNG)">📷</button>') + '<button class="collapse-btn" onclick="toggleSection(\'' + key + '\')" title="' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '">' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '</button>' + '</span>' + '</div>';
+                return '<div class="section-title' + (extraClass ? ' ' + extraClass : '') + '">' + '<span class="section-title-left">' + titleHtml + '</span>' + '<span class="section-title-actions">' + (extraRightHtml || '') + ((collapsed || hideCam) ? '' : '<button class="slide-download-btn" onclick="downloadCardAsImage(this)" title="Download slide ini sebagai gambar (PNG)">📷</button>') + '<button class="collapse-btn" onclick="toggleSection(\'' + key + '\')" title="' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '">' + (collapsed ? 'Tampilkan' : 'Sembunyikan') + '</button>' + '</span>' + '</div>';
             }
             // Bungkus body card: kalau section sedang di-collapse, body tidak dirender sama sekali.
             function collapsibleBody(key, bodyHtml) {
