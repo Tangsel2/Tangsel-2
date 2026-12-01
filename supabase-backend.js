@@ -7,6 +7,8 @@
   let supabaseClient = null;
   let masterFilePath = null;
   let paymentFilePath = null;
+  let masterFileVersion = null;
+  let paymentFileVersion = null;
   let saveTimer = null;
   let publicRefreshTimer = null;
   let lastSharedUpdatedAt = null;
@@ -56,6 +58,8 @@
     return {
       version: 1,
       activeMonthKey: state.activeMonthKey,
+      masterFileVersion,
+      paymentFileVersion,
       theme: state.theme,
       targets: state.targets,
       promos: state.promos,
@@ -119,10 +123,15 @@
     if (error) throw error;
   };
 
-  async function downloadWorkbook(path) {
-    const { data, error } = await requireClient().storage.from(BUCKET).download(path);
-    if (error) throw error;
-    const bytes = new Uint8Array(await data.arrayBuffer());
+  async function downloadWorkbook(path, version) {
+    const { data } = requireClient().storage.from(BUCKET).getPublicUrl(path);
+    const url = new URL(data.publicUrl);
+    url.searchParams.set("v", version || String(Date.now()));
+    const response = await fetch(url.toString(), { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error("Gagal mengunduh file dari Supabase (HTTP " + response.status + ").");
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer());
     return XLSX.read(fixZip64Local(bytes), { type: "array" });
   }
 
@@ -183,15 +192,16 @@
       return;
     }
 
-    lastSharedUpdatedAt = data.updated_at || null;
     masterFilePath = data.master_file_path;
     paymentFilePath = data.payment_file_path;
+    masterFileVersion = (data.payload && data.payload.masterFileVersion) || data.updated_at || null;
+    paymentFileVersion = (data.payload && data.payload.paymentFileVersion) || data.updated_at || null;
     if (masterFilePath) {
-      const workbook = await downloadWorkbook(masterFilePath);
+      const workbook = await downloadWorkbook(masterFilePath, masterFileVersion);
       applyMasterWorkbook(workbook, masterFilePath);
     }
     if (paymentFilePath && !payS.fromMaster) {
-      const workbook = await downloadWorkbook(paymentFilePath);
+      const workbook = await downloadWorkbook(paymentFilePath, paymentFileVersion);
       if (!payTryWb(workbook, paymentFilePath)) {
         throw new Error("File payment tersimpan, tetapi kolom payment yang diperlukan tidak ditemukan.");
       }
@@ -200,6 +210,7 @@
       (data.payload.theme === "dark" || data.payload.theme === "soft" || data.payload.theme === "reference");
     applySavedPayload(data.payload);
     render();
+    lastSharedUpdatedAt = data.updated_at || null;
     startPromoBannerRotation();
     if (state.adminAuthenticated && !hasSharedTheme) {
       window.ts2ScheduleDashboardSave();
@@ -209,28 +220,58 @@
   async function refreshPublicState() {
     if (state.adminAuthenticated || document.visibilityState === "hidden") return;
     const client = requireClient();
-    const { data: version, error: versionError } = await client
-      .from("dashboard_state")
-      .select("updated_at")
-      .eq("id", STATE_ROW_ID)
-      .maybeSingle();
-    if (versionError) throw versionError;
-    if (!version || version.updated_at === lastSharedUpdatedAt) return;
-
     const { data, error } = await client
       .from("dashboard_state")
-      .select("payload,updated_at")
+      .select("master_file_path,payment_file_path,payload,updated_at")
       .eq("id", STATE_ROW_ID)
       .maybeSingle();
     if (error) throw error;
     if (!data || data.updated_at === lastSharedUpdatedAt) return;
 
-    applySavedPayload(data.payload);
+    const payload = data.payload || {};
+    const nextMasterFileVersion = payload.masterFileVersion || data.updated_at || null;
+    const masterFileChanged = data.master_file_path !== masterFilePath ||
+      nextMasterFileVersion !== masterFileVersion;
+    if (masterFileChanged) {
+      if (data.master_file_path) {
+        const workbook = await downloadWorkbook(data.master_file_path, nextMasterFileVersion);
+        applyMasterWorkbook(workbook, data.master_file_path);
+      } else if (masterFilePath) {
+        state.raw = BAKED_RAW;
+        state.rawFull = BAKED_RAW;
+        state.selectedArea = "";
+        state.selectedChains = [];
+        state.activeMonthKey = BAKED_ACTIVE_MONTH;
+        state.dateFrom = BAKED_RANGE.from;
+        state.dateTo = BAKED_RANGE.to;
+        state.storeFilter = "";
+        state.selectedStore = "";
+        state.salesStoreFilter = "";
+      }
+      masterFilePath = data.master_file_path;
+      masterFileVersion = nextMasterFileVersion;
+    }
+
+    const nextPaymentFileVersion = payload.paymentFileVersion || data.updated_at || null;
+    const paymentFileChanged = data.payment_file_path !== paymentFilePath ||
+      nextPaymentFileVersion !== paymentFileVersion;
+    if (paymentFileChanged) {
+      if (data.payment_file_path && !payS.fromMaster) {
+        const workbook = await downloadWorkbook(data.payment_file_path, nextPaymentFileVersion);
+        if (!payTryWb(workbook, data.payment_file_path)) {
+          throw new Error("File payment tersimpan, tetapi kolom payment yang diperlukan tidak ditemukan.");
+        }
+      }
+      paymentFilePath = data.payment_file_path;
+      paymentFileVersion = nextPaymentFileVersion;
+    }
+
+    applySavedPayload(payload);
     lastSharedUpdatedAt = data.updated_at || null;
     render();
     startPromoBannerRotation();
     startPromoRotation();
-    showStatus("Promo diperbarui otomatis.", false);
+    showStatus("Data dashboard diperbarui otomatis.", false);
   }
 
   function startPublicStateRefresh() {
@@ -240,14 +281,14 @@
         await refreshPublicState();
         if (publicRefreshError) {
           publicRefreshError = "";
-          showStatus("Pembaruan promo kembali tersambung.", false);
+          showStatus("Pembaruan dashboard kembali tersambung.", false);
         }
       } catch (error) {
         const message = error.message || String(error);
         if (message !== publicRefreshError) {
           publicRefreshError = message;
-          console.error("Gagal memperbarui promo dari Supabase:", error);
-          showStatus("Gagal memperbarui promo dari Supabase: " + message, true);
+          console.error("Gagal memperbarui dashboard dari Supabase:", error);
+          showStatus("Gagal memperbarui dashboard dari Supabase: " + message, true);
         }
       }
     }, 5000);
@@ -261,10 +302,12 @@
     const path = "master/master.xlsx";
     const { error } = await client.storage.from(BUCKET).upload(path, file, {
       upsert: true,
+      cacheControl: "0",
       contentType: file.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     });
     if (error) throw error;
     masterFilePath = path;
+    masterFileVersion = new Date().toISOString();
     const stalePaymentPath = payS.fromMaster ? paymentFilePath : null;
     if (payS.fromMaster) paymentFilePath = null;
     await persistSnapshot();
@@ -285,10 +328,12 @@
     const path = "payment/payment.xlsx";
     const { error } = await client.storage.from(BUCKET).upload(path, file, {
       upsert: true,
+      cacheControl: "0",
       contentType: file.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     });
     if (error) throw error;
     paymentFilePath = path;
+    paymentFileVersion = new Date().toISOString();
     await persistSnapshot();
   };
 
@@ -300,6 +345,7 @@
         if (error) throw error;
       }
       masterFilePath = null;
+      masterFileVersion = new Date().toISOString();
       await persistSnapshot();
     } catch (error) {
       console.error("Gagal menghapus master data dari Supabase:", error);
