@@ -50494,6 +50494,8 @@
                 // true = tampilkan baris ERO di bawah tiap toko
                 catDetailStore: null,
                 // site_code toko yang diklik di popup rincian kategori (null = belum pilih toko) -> menampilkan pencapaian by ERO toko itu
+                catDetailChannel: '',
+                // Filter channel lokal pada rincian pencapaian by Store.
                 catDetailView: 'store',
                 // tampilan popup rincian kategori: 'store' (by Store/ERO) | 'type' (barang terjual by Tipe)
                 opSel: null,
@@ -52110,6 +52112,7 @@
                 state.catSimMode = 'ar';
                 state.catDetailKey = (state.catDetailKey === cat) ? null : cat;
                 state.catDetailStore = null;
+                state.catDetailChannel = '';
                 state.catDetailView = 'store';
                 state.catTypeQ = '';
                 render();
@@ -53345,6 +53348,12 @@
                 state.catEroSel = null;
                 state.catStoreSub = 'ero';
                 state.catTypeQ = '';
+                render();
+            }
+            function setCatDetailChannel(channel) {
+                state.catDetailChannel = String(channel || '').trim().toUpperCase();
+                state.catDetailStore = null;
+                state.catEroSel = null;
                 render();
             }
             // Rincian invoice borongan (>=3 unit Device dalam satu invoice) yang di-take out pada tombol 🚫 Repair Contract, untuk satu toko.
@@ -58059,6 +58068,10 @@
                 }
                 );
                 const hideErablue = (cat === 'Accessories' || cat === 'Repair Contract' || cat === 'Operator' || cat === 'Laptop' || cat === 'CE');
+                const eligibleStores = stores.filter(s => !(hideErablue && chainOfStore(s.site_desc) === 'ERABLUE'));
+                const availableChannels = [...new Set(eligibleStores.map(s => chainOfStore(s.site_desc)))].sort((a, b) => a.localeCompare(b, 'id'));
+                const selectedChannel = availableChannels.includes(state.catDetailChannel) ? state.catDetailChannel : '';
+                const visibleStores = eligibleStores.filter(s => !selectedChannel || chainOfStore(s.site_desc) === selectedChannel);
                 const agg = {};
                 // site_code -> {omzet, qty}
                 stores.forEach(s => {
@@ -58080,8 +58093,8 @@
                     agg[s.site_code].qty += r[4];
                 }
                 );
-                const totalOmzet = Object.values(agg).reduce( (a, x) => a + x.omzet, 0);
-                const totalQty = Object.values(agg).reduce( (a, x) => a + x.qty, 0);
+                const totalOmzet = visibleStores.reduce((sum, s) => sum + agg[s.site_code].omzet, 0);
+                const totalQty = visibleStores.reduce((sum, s) => sum + agg[s.site_code].qty, 0);
                 const catStoreT = tg.catStore || {};
                 function mk(name, omzet, qty, storeTarget, achvKey) {
                     const ovKey = achvKey + '|' + cat;
@@ -58097,14 +58110,16 @@
                         share: totalOmzet > 0 ? omzet / totalOmzet * 100 : null,
                         target: t,
                         pct: pp.pct,
-                        hasTarget: hasTarget && pp.hasTarget,
+                        hasTarget: pp.hasTarget,
                         pTarget: pp.target,
                         estVal: pp.compareValue,
                         estQty: isProjectionMode() ? Math.round(qty * (d.projectionDays > 0 ? d.dim / d.projectionDays : 0)) : qty
                     };
                 }
                 // Toko channel ERABLUE tidak ditampilkan di popup Accessories, Repair Contract & Operator (AR/SOB tidak berlaku untuk ERABLUE).
-                const storeRows = stores.filter(s => !(hideErablue && chainOfStore(s.site_desc) === 'ERABLUE')).map(s => mk(s.site_desc, agg[s.site_code].omzet, agg[s.site_code].qty, tg.store[s.site_code] || 0, s.site_code)).sort( (a, b) => b.omzet - a.omzet);
+                const storeRows = visibleStores.map(s => mk(s.site_desc, agg[s.site_code].omzet, agg[s.site_code].qty, tg.store[s.site_code] || 0, s.site_code)).sort( (a, b) => b.omzet - a.omzet);
+                const channelFilter = '<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-mid);">📡 Channel<select class="store-select" aria-label="Filter channel pencapaian kategori" onchange="setCatDetailChannel(this.value)" style="min-width:120px;padding:6px 24px 6px 8px;"><option value=""' + (!selectedChannel ? ' selected' : '') + '>Semua Channel</option>' +
+                    availableChannels.map(channel => '<option value="' + escapeHtml(channel) + '"' + (selectedChannel === channel ? ' selected' : '') + '>' + escapeHtml(channel) + '</option>').join('') + '</select></label>';
                 // BY ERO = per sales (SPG) dari TOKO yang diklik di tabel By Store.
                 // Untuk Accessories & Repair Contract semua sales ditampilkan (AR/SOB tetap relevan walau omzet kategori 0).
                 const needArSob = (cat === 'Accessories' || cat === 'Repair Contract');
@@ -58829,7 +58844,7 @@
                 }
                 const eroHtml = selStore ? '<div class="cat-ero-box" style="margin:4px 0 0 10px;padding:6px 0 2px 10px;border-left:3px solid var(--green);border-top:0;">' + subTabs + (subBulk ? renderRcBulkInvoices(d, selStore) : subTop ? renderStoreTop10(d, selStore) : subType ? renderCategoryTypeView(d, cat, selStore) : (cat === 'Accessories' || cat === 'Operator') ? eroPivotHtml() : (cat === 'Repair Contract') ? rcEroPivotHtml() : eroRows.length ? tbl(eroRows, 'Nama Sales', false, {}, (d.catAchvByStore || {})[selStore.site_code], true, false, selTotalOmzet, selTotalQty) : '<div class="cat-hint">Belum ada data sales untuk toko ini di rentang tanggal terpilih.</div>') + '</div>' : '';
                 return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Pencapaian ' + escapeHtml(label) + ' &ndash; by Store' + (selStore ? ' &rsaquo; by ERO' : '') + (cat === 'Repair Contract' && state.catRcTakeOut ? ' <span style="color:var(--yellow);font-size:.8em;">&middot; tanpa invoice borongan (&ge;3 HP)</span>' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.rcSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcSim()" title="Simulasi: Qty & Value Repair Contract yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)">\uD83C\uDFAF Simulasi AR</span>' : '') + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.catRcTakeOut ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcTakeOut()" title="Take out borongan: unit Device & CE pada invoice berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR Repair Contract (RC tetap dihitung)' + (state.catRcTakeOut ? ' (AKTIF - klik untuk matikan)' : '') + '">🚫</span>' : '') + ((cat === 'Accessories' || cat === 'Operator') ? '<span class="x" style="border:1px solid var(--border);' + (state.catSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleCatSim()" title="' + (cat === 'Operator' ? 'Simulasi: Qty & Value Operator yang dibutuhkan untuk mencapai Target Value (bisa pilih By Store / By TSH)' : 'Simulasi: Qty & Value Accessories yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)') + '">\uD83C\uDFAF Simulasi ' + (cat === 'Operator' ? 'Value' : 'AR') + '</span>' : '') + (cat === 'Operator' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatOperator()" title="Racing Operator (XL / Indosat / Telkomsel) per toko">🏁 Racing</span>' : '') + (RACING_CAT_KEY[cat] && state.raw && state.raw.racing ? '<span class="x" style="border:1px solid var(--border);" onclick="openRacing(\'' + RACING_CAT_KEY[cat] + '\',\'' + cat + '\')" title="Pencapaian racing by Store">🏁 Racing</span>' : '') + (cat === 'Accessories' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatTop()" title="Top 15 barang Accessories paling banyak terjual">🏅 Top 15</span>' : '') + (hasCatPivot(cat) ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatPivot(\'' + catPivotModeOf(cat) + '\',null,\'' + cat + '\')" title="Tampilkan sebagai tabel pivot Store + ERO">📊 By ERO</span>' : '') + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (cat === 'Repair Contract' && state.rcSimOn ? rcSimHtml(d) : '') + ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn ? catSimHtml(d, cat, storeRows) : '') + ((cat === 'Repair Contract' && state.rcSimOn) || ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn) ? '' : (function() {
-                    return '<h4>🏬 BY STORE</h4>' + '<div class="pv-ctl">' + (cat === 'Operator' ? '<span style="font-size:11px;color:var(--muted);">Vidio Lite:</span><button class="pv-btn' + (state.vlMode !== 'adj' ? ' on' : '') + '" onclick="setVlMode(\'real\')" title="Qty Vidio Lite / Qty Device (semua unit Device, Tablet ikut)">Real</button><button class="pv-btn' + (state.vlMode === 'adj' ? ' on' : '') + '" onclick="setVlMode(\'adj\')" title="Tablet di-take out; 1 invoice berisi lebih dari 1 Device tetap dihitung 1">Tanpa Tablet &amp; 1 invoice = 1</button>' : '') + ((state.locked || cat === 'Accessories' || cat === 'Operator' || cat === 'Repair Contract') ? '' : '<button class="pv-btn' + (state.editing ? ' on' : '') + '" onclick="toggleEditing()">' + (state.editing ? '✓ Selesai Isi Target' : '✎ Isi / Edit Target per Toko') + '</button>') + (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--yellow);">Target hanya bisa diedit saat rentang dalam 1 bulan</span>' : '') + (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && !isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--muted);">Kosongkan kolom untuk kembali ke perkiraan otomatis</span>' : '') + '</div>' + ((cat === 'Accessories' || cat === 'Repair Contract' || cat === 'Operator') ? tblStorePivotAcc(storeRows) : tblStoreNew(storeRows.slice().sort( (a, b) => String(a.name).localeCompare(String(b.name), 'id')))) + (selStore ? '' : eroHtml);
+                    return '<h4>🏬 BY STORE</h4>' + '<div class="pv-ctl">' + channelFilter + (cat === 'Operator' ? '<span style="font-size:11px;color:var(--muted);">Vidio Lite:</span><button class="pv-btn' + (state.vlMode !== 'adj' ? ' on' : '') + '" onclick="setVlMode(\'real\')" title="Qty Vidio Lite / Qty Device (semua unit Device, Tablet ikut)">Real</button><button class="pv-btn' + (state.vlMode === 'adj' ? ' on' : '') + '" onclick="setVlMode(\'adj\')" title="Tablet di-take out; 1 invoice berisi lebih dari 1 Device tetap dihitung 1">Tanpa Tablet &amp; 1 invoice = 1</button>' : '') + ((state.locked || cat === 'Accessories' || cat === 'Operator' || cat === 'Repair Contract') ? '' : '<button class="pv-btn' + (state.editing ? ' on' : '') + '" onclick="toggleEditing()">' + (state.editing ? '✓ Selesai Isi Target' : '✎ Isi / Edit Target per Toko') + '</button>') + (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--yellow);">Target hanya bisa diedit saat rentang dalam 1 bulan</span>' : '') + (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && !isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--muted);">Kosongkan kolom untuk kembali ke perkiraan otomatis</span>' : '') + '</div>' + ((cat === 'Accessories' || cat === 'Repair Contract' || cat === 'Operator') ? tblStorePivotAcc(storeRows) : tblStoreNew(storeRows.slice().sort( (a, b) => String(a.name).localeCompare(String(b.name), 'id')))) + (selStore ? '' : eroHtml);
                 }
                 )()) + '</div></div>';
             }
