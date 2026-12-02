@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>Tangsel 2 | PPT Publik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=public-ppt-v2">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="page-shell">
+ <header class="topbar">
+  <a class="brand" href="../"><span class="brand-mark">T2</span><span>Tangsel <b>2</b></span></a>
+  <a class="back-link" href="../">Kembali ke Dashboard</a>
+ </header>
+ <main>
+  <section class="intro">
+   <span class="eyebrow">PRESENTASI TERPISAH DARI REPORT YEARS</span>
+   <h1>PPT Publik</h1>
+   <p>Presentasi yang dipublikasikan dapat dilihat dan diunduh oleh semua pengunjung.</p>
+  </section>
+  <section class="panel upload-panel" aria-labelledby="uploadTitle">
+   <div class="panel-heading"><span class="panel-icon">⇧</span><div><h2 id="uploadTitle">Unggah Presentasi</h2><p id="adminStatus" role="status">Memeriksa akses Admin...</p></div></div>
+   <form id="uploadForm" hidden>
+    <label class="field-label" for="pptTitle">Judul presentasi</label>
+    <input id="pptTitle" class="text-input" type="text" maxlength="160" placeholder="Contoh: Presentasi Kinerja 2026" required>
+    <label class="file-picker" for="pptFile"><span class="file-plus">＋</span><b>Pilih file PowerPoint</b><small id="fileName">Format .ppt atau .pptx</small><input id="pptFile" type="file" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required></label>
+    <button class="primary-button" id="uploadButton" type="submit">Unggah & Publikasikan</button>
+    <div class="upload-message" id="uploadMessage" role="status"></div>
+   </form>
+  </section>
+  <section class="gallery-section" aria-labelledby="galleryTitle">
+   <div class="section-heading"><div><h2 id="galleryTitle">Daftar Presentasi</h2><p>Pratinjau PowerPoint dibuka melalui Microsoft Office Online.</p></div></div>
+   <div class="gallery" id="pptGallery" aria-live="polite"><div class="empty-state">Memuat presentasi...</div></div>
+  </section>
+ </main>
+ <footer>Tangsel 2 · Presentasi Publik</footer>
+</div>
+<script src="../supabase-config.js"></script>
+<script src="app.js?v=public-ppt-v2"></script>
+</body>
+</html>

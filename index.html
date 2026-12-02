@@ -49885,7 +49885,8 @@
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
                 const reportsLink = '<a class="btn" href="report-years/" style="text-decoration:none">Report Years</a>';
-                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + reportsLink + displaySettings + languageControl + account + '</div>';
+                const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
+                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + reportsLink + pptLink + displaySettings + languageControl + account + '</div>';
             }
             function renderAdminLoginModal() {
                 if (!state.adminLoginOpen)

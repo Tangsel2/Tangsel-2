@@ -4,7 +4,7 @@ This dashboard keeps the existing no-login, read-only user view. Admins sign in 
 
 ## Important visibility warning
 
-The dashboard data is intentionally public because the user view does not require login. The `dashboard-files` bucket is public too, so uploaded Master Data and payment workbooks can be downloaded by anyone. Do not use this setup for confidential or personal data. For restricted data, change the dashboard to require user authentication before enabling this backend.
+The dashboard data is intentionally public because the user view does not require login. The `dashboard-files` bucket is public too, so uploaded Master Data, payment workbooks, and PPT files can be downloaded by anyone. Do not use this setup for confidential or personal data. For restricted data, change the dashboard to require user authentication before enabling this backend.
 
 ## Create the Supabase project
 
@@ -32,7 +32,8 @@ The dashboard data is intentionally public because the user view does not requir
 
 ## Data behavior
 
-- Master Data and optional separate payment workbooks are stored in Supabase Storage.
+- Master Data, optional payment workbooks, and public presentations are stored in Supabase Storage.
+- The standalone **PPT Publik** page stores `.ppt`/`.pptx` files and its JSON catalog under `public-ppt/` in the public `dashboard-files` bucket, separate from Report Years data. Visitors can preview presentations with Microsoft Office Online or download them.
 - Targets, promo information, promo images, display settings, and the selected theme (light, dark, or Navy reference) are stored in the `dashboard_state` row.
 - Public visitors can read the dashboard and download the stored workbooks and promo images.
 - Admin setting changes saved to the shared dashboard state are checked by open user pages every five seconds, including theme changes; selecting a promo opens its linked image folder.
