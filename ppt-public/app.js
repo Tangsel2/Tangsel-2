@@ -41,9 +41,59 @@ function renderPresentations(presentations) {
     return `<article class="ppt-card">
       <div class="card-heading"><span class="ppt-icon">▣</span><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.file_name)}${dateLabel ? ` · ${dateLabel}` : ""}</p></div></div>
       <details class="preview"><summary>▶ Lihat presentasi</summary><iframe title="Pratinjau ${escapeHtml(item.title)}" src="${escapeHtml(viewerUrl.toString())}" loading="lazy" allowfullscreen></iframe></details>
-      <div class="card-actions"><a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener">Unduh file PPT</a><a href="${escapeHtml(viewerUrl.toString())}" target="_blank" rel="noopener">Buka pratinjau</a></div>
+      <div class="card-actions"><a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener">Unduh file PPT</a><a href="${escapeHtml(viewerUrl.toString())}" target="_blank" rel="noopener">Buka pratinjau</a>${adminUser ? `<button class="delete-button" type="button" data-delete-ppt="${escapeHtml(item.id)}" aria-label="Hapus ${escapeHtml(item.title)}">Hapus</button>` : ""}</div>
     </article>`;
   }).join("");
+}
+
+async function deletePresentation(presentationId, button) {
+  const message = $("uploadMessage");
+  if (!supabaseClient || !adminUser) {
+    message.textContent = "Sesi Admin diperlukan untuk menghapus presentasi.";
+    message.className = "upload-message error";
+    return;
+  }
+  if (!window.confirm("Hapus presentasi ini? File dan tautan publiknya akan dihapus permanen.")) return;
+
+  button.disabled = true;
+  button.textContent = "Menghapus...";
+  try {
+    const presentations = await readCatalog();
+    const presentation = presentations.find(item => item.id === presentationId);
+    if (!presentation) {
+      await loadPresentations();
+      throw new Error("Presentasi tidak ditemukan di katalog.");
+    }
+
+    await writeCatalog(presentations.filter(item => item.id !== presentationId));
+    const { error: deleteError } = await supabaseClient.storage.from(BUCKET).remove([presentation.storage_path]);
+    if (deleteError) {
+      try {
+        await writeCatalog(presentations);
+      } catch (restoreError) {
+        throw new Error(`File gagal dihapus: ${messageOf(deleteError)}. Katalog gagal dipulihkan: ${messageOf(restoreError)}`);
+      }
+      throw deleteError;
+    }
+
+    try {
+      await loadPresentations();
+    } catch (loadError) {
+      console.error("Presentasi terhapus, tetapi daftar gagal diperbarui:", loadError);
+      message.textContent = "Presentasi sudah dihapus, tetapi daftar gagal diperbarui: " + messageOf(loadError);
+      message.className = "upload-message error";
+      return;
+    }
+    message.textContent = "Presentasi berhasil dihapus.";
+    message.className = "upload-message";
+  } catch (error) {
+    console.error("Gagal menghapus presentasi:", error);
+    message.textContent = "Gagal menghapus presentasi: " + messageOf(error);
+    message.className = "upload-message error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Hapus";
+  }
 }
 
 async function loadPresentations() {
@@ -211,6 +261,10 @@ $("pptFile").addEventListener("change", event => {
   $("fileName").textContent = event.target.files[0]?.name || "Format .ppt atau .pptx";
   $("uploadMessage").textContent = "";
   $("uploadMessage").className = "upload-message";
+});
+$("pptGallery").addEventListener("click", event => {
+  const button = event.target.closest("[data-delete-ppt]");
+  if (button) deletePresentation(button.dataset.deletePpt, button);
 });
 
 initialize();
