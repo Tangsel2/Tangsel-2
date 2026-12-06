@@ -43267,6 +43267,79 @@
                 color: var(--green) !important;
                 letter-spacing: .04em;
             }
+
+            .racing-detail .achv-table-wrap,
+            .racing-detail .pivot-wrap {
+                border: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            .racing-detail .cat-ero-box {
+                border: 0 !important;
+                padding-left: 0 !important;
+            }
+
+            .racing-detail table {
+                width: 100%;
+                border: 0 !important;
+                border-collapse: separate !important;
+                border-spacing: 0 8px;
+                background: transparent !important;
+            }
+
+            .racing-detail table th,
+            .racing-detail table td {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+            .racing-detail table thead th {
+                padding: 7px 9px;
+                background: transparent !important;
+                color: var(--muted) !important;
+                font-size: 9px;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+            }
+
+            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td {
+                padding: 10px 9px;
+                background: var(--sub);
+            }
+
+            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:first-child,
+            .racing-detail table tfoot td:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+
+            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:last-child,
+            .racing-detail table tfoot td:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+
+            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row):hover td {
+                background: color-mix(in srgb, var(--sub) 84%, var(--green) 16%);
+            }
+
+            .racing-detail table tbody tr.area-hdr td {
+                padding: 12px 8px 4px;
+                background: transparent !important;
+                color: var(--text-mid) !important;
+                font-size: 9px;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+            }
+
+            .racing-detail table tbody tr.ero-expand-row td {
+                background: transparent !important;
+            }
+
+            .racing-detail table tfoot td {
+                padding: 11px 9px;
+                background: var(--sub) !important;
+                font-weight: 800;
+            }
         </style>
     </head>
     <body>
@@ -63715,7 +63788,7 @@
                 const inner = samOnly ? (tabsHtml + samSummitHtml) : tabsHtml + info + hint + qtyHint + (item.group === 'brand' ? racingBrandTable(d, c) : (item.group === 'boltech' ? racingBoltechTable(d, c) : '<div class="achv-table-wrap"><table>' + head + '<tbody>' + body + '</tbody>' + foot + '</table></div>'));
                 if (opts.embed)
                     return inner;
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeRacing()">' + '<div class="cat-detail" style="max-width:min(1300px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Pencapaian Racing ' + escapeHtml(item.label) + ' &ndash; by Store</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + back + '<span class="x cap-hide" onclick="closeRacing()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (samOnly ? '' : '<h4>🏬 BY STORE</h4>') + inner + '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeRacing()">' + '<div class="cat-detail racing-detail" style="max-width:min(1300px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Pencapaian Racing ' + escapeHtml(item.label) + ' &ndash; by Store</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + back + '<span class="x cap-hide" onclick="closeRacing()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (samOnly ? '' : '<h4>🏬 BY STORE</h4>') + inner + '</div></div>';
             }
 
             // Tabel "Target, Pencapaian & Estimasi per Brand Device" untuk TOKO YANG DIPILIH (state.selectedStore).
