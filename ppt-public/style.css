@@ -3,6 +3,8 @@
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#102b54 0%,#061329 48%,#040d1d 100%);color:var(--text);font:14px Inter,Arial,sans-serif}
 .page-shell{max-width:1180px;min-height:100vh;margin:auto;padding:22px 26px;display:flex;flex-direction:column}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #17477e}
+.header-actions{display:flex;align-items:center;gap:12px}
+.language-switch{border:1px solid #24517f;border-radius:8px;background:#0a1d3b;color:#f3f7ff;padding:7px 9px;font:inherit;font-size:11px}
 .brand{display:flex;align-items:center;gap:10px;color:white;font-size:19px;font-weight:800;text-decoration:none}
 .brand b{color:#08a9ff}
 .brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#087aff;font-size:13px}

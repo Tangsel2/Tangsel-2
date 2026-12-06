@@ -37196,13 +37196,6 @@
                 color: var(--green);
             }
 
-            .developer-credit {
-                color: var(--muted);
-                font-size: 10px;
-                letter-spacing: .04em;
-                margin-top: 1px;
-            }
-
             .header-sub {
                 font-size: 12px;
                 color: var(--muted);
@@ -38873,8 +38866,7 @@
                 background: linear-gradient(145deg, var(--sub), var(--card));
             }
 
-            .cat-store-summary-item span,
-            .cat-store-metric span {
+            .cat-store-summary-item span,.cat-store-metric span {
                 display: block;
                 color: var(--muted);
                 font-size: 9px;
@@ -38949,7 +38941,7 @@
             }
 
             .cat-store-card:hover {
-                border-color: var(--blue);
+                border-color: color-mix(in srgb, var(--blue) 65%, var(--border));
                 box-shadow: 0 8px 22px rgba(0,0,0,.2);
                 transform: translateY(-1px);
             }
@@ -39119,7 +39111,7 @@
                 justify-content: space-between;
                 margin-top: 10px;
                 padding-top: 8px;
-                border-top: 1px solid var(--border);
+                border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
                 color: var(--blue);
                 font-size: 9px;
                 font-weight: 800;
@@ -39276,53 +39268,35 @@
                 font-variant-numeric: tabular-nums;
             }
 
-            /* Rincian kategori ditampilkan sebagai kolom tanpa garis kisi. */
+            /* Garis tabel (grid) seperti tabel Operator/Pivot - berlaku di rincian semua kategori (by Store & by ERO) */
             .cat-detail table:not(.pivot-tbl) {
-                border: 0;
-                border-collapse: separate;
-                border-spacing: 0 7px;
+                border-collapse: collapse;
                 width: 100%;
             }
 
-            .cat-detail table:not(.pivot-tbl) th,
-            .cat-detail table:not(.pivot-tbl) td {
-                border: 0 !important;
-                box-shadow: none !important;
-            }
-
             .cat-detail table:not(.pivot-tbl) th {
-                padding: 7px 9px;
-                background: transparent;
-                color: var(--muted);
-                font-size: 9px;
-                letter-spacing: .05em;
-                text-transform: uppercase;
-            }
-
-            .cat-detail table:not(.pivot-tbl) tbody tr:not(.ero-expand-row) td:not([style*="background"]) {
-                padding: 8px 9px;
+                border: 1px solid rgba(150,150,150,.75);
+                padding: 5px 7px;
                 background: var(--sub);
             }
 
-            .cat-detail table:not(.pivot-tbl) tfoot td:not([style*="background"]) {
-                padding: 8px 9px;
+            .cat-detail table:not(.pivot-tbl) tbody td {
+                border: 1px solid rgba(150,150,150,.5);
+                padding: 4px 7px;
+            }
+
+            .cat-detail table:not(.pivot-tbl) tfoot td {
+                border: 1px solid rgba(150,150,150,.75);
+                border-top: 1.5px solid rgba(150,150,150,.95);
+                padding: 5px 7px;
                 background: var(--sub);
-                font-weight: 800;
             }
 
             .cat-detail table:not(.pivot-tbl) tr.ero-expand-row>td {
-                background: transparent !important;
+                border-left: 0;
+                border-right: 0;
+                border-top: 0;
                 padding: 0 0 8px 0;
-            }
-
-            .cat-detail table:not(.pivot-tbl) tbody tr:not(.ero-expand-row) td:first-child,
-            .cat-detail table:not(.pivot-tbl) tfoot td:first-child {
-                border-radius: 9px 0 0 9px;
-            }
-
-            .cat-detail table:not(.pivot-tbl) tbody tr:not(.ero-expand-row) td:last-child,
-            .cat-detail table:not(.pivot-tbl) tfoot td:last-child {
-                border-radius: 0 9px 9px 0;
             }
 
             .cat-detail table:not(.pivot-tbl) th.cat-nm,.cat-detail table:not(.pivot-tbl) td.cat-nm {
@@ -40886,7 +40860,7 @@
                 max-height: 50px;
                 min-height: 24px;
                 display: grid;
-                grid-template-columns: 54px minmax(0,1fr) 78px;
+                grid-template-columns: 54px minmax(0,1fr) 46px;
                 align-items: center;
                 gap: 8px;
                 font-size: 11px;
@@ -40914,30 +40888,14 @@
             }
 
             .wk-val {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-end;
-                gap: 1px;
                 font-weight: 800;
                 color: var(--text-strong);
                 white-space: nowrap;
             }
 
-            .wk-prev,
-            .wk-delta {
-                font-size: 7.5px;
-                line-height: 1.1;
-            }
-
-            .wk-prev {
-                color: var(--muted);
-                font-weight: 700;
-            }
-
             .wk-foot {
                 display: flex;
                 justify-content: space-between;
-                flex-wrap: wrap;
                 gap: 8px;
                 border-top: 1px solid var(--border);
                 margin-top: 8px;
@@ -40949,30 +40907,6 @@
             .wk-foot b {
                 color: var(--text-strong);
                 font-weight: 800;
-            }
-
-            .week-detail-summary {
-                display: grid;
-                grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-                gap: 8px;
-                margin: 10px 0;
-            }
-
-            .week-detail-tabs {
-                margin: 8px 0;
-            }
-
-            .week-detail-overlay .cat-detail tbody td {
-                padding-top: 6px;
-                padding-bottom: 6px;
-                border-bottom: 0;
-            }
-
-            @media (max-width: 720px) {
-                .wk-row {
-                    grid-template-columns: 48px minmax(0,1fr) 72px;
-                    gap: 6px;
-                }
             }
 
             /* Daily detail: statistik dibuat horizontal (grid) */
@@ -41683,7 +41617,8 @@
             }
         </style>
         <style id="pv-hp-theme">
-            /* Tema "Handphone" untuk popup rincian Accessories / Repair Contract / Operator: kolom pivot tanpa garis. */
+            /* Tema "Handphone" untuk popup rincian Accessories / Repair Contract / Operator (kolom pivot tetap):
+   latar gelap mengikuti variabel tema, header var(--sub), border abu-abu transparan, teks terang. */
             .cat-detail table.pivot-tbl.pv-hp {
                 background: transparent !important;
                 color: var(--text) !important;
@@ -43323,223 +43258,6 @@
             .store-perf-tbl > tfoot > tr > td.cat-nm:not([colspan]) {
                 color: var(--green) !important;
                 letter-spacing: .04em;
-            }
-
-            .racing-detail .achv-table-wrap,
-            .racing-detail .pivot-wrap {
-                border: 0 !important;
-                background: transparent !important;
-                box-shadow: none !important;
-            }
-
-            .racing-detail .cat-ero-box {
-                border: 0 !important;
-                padding-left: 0 !important;
-            }
-
-            .racing-detail table {
-                width: 100%;
-                border: 0 !important;
-                border-collapse: separate !important;
-                border-spacing: 0 8px;
-                background: transparent !important;
-            }
-
-            .racing-detail table th,
-            .racing-detail table td {
-                border: 0 !important;
-                box-shadow: none !important;
-            }
-
-            .racing-detail table thead th {
-                padding: 7px 9px;
-                background: transparent !important;
-                color: var(--muted) !important;
-                font-size: 9px;
-                letter-spacing: .05em;
-                text-transform: uppercase;
-            }
-
-            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td {
-                padding: 10px 9px;
-                background: var(--sub);
-            }
-
-            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:first-child,
-            .racing-detail table tfoot td:first-child {
-                border-radius: 10px 0 0 10px;
-            }
-
-            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:last-child,
-            .racing-detail table tfoot td:last-child {
-                border-radius: 0 10px 10px 0;
-            }
-
-            .racing-detail table tbody tr:not(.area-hdr):not(.ero-expand-row):hover td {
-                background: color-mix(in srgb, var(--sub) 84%, var(--green) 16%);
-            }
-
-            .racing-detail table tbody tr.area-hdr td {
-                padding: 12px 8px 4px;
-                background: transparent !important;
-                color: var(--text-mid) !important;
-                font-size: 9px;
-                letter-spacing: .08em;
-                text-transform: uppercase;
-            }
-
-            .racing-detail table tbody tr.ero-expand-row td {
-                background: transparent !important;
-            }
-
-            .racing-detail table tfoot td {
-                padding: 11px 9px;
-                background: var(--sub) !important;
-                font-weight: 800;
-            }
-
-            .racing-operator-detail .pivot-wrap {
-                border: 0 !important;
-                background: transparent !important;
-                box-shadow: none !important;
-            }
-
-            .racing-operator-detail .cat-ero-box {
-                border: 0 !important;
-                padding-left: 0 !important;
-            }
-
-            .racing-operator-detail table {
-                width: 100%;
-                border: 0 !important;
-                border-collapse: separate !important;
-                border-spacing: 0 8px;
-                background: transparent !important;
-            }
-
-            .racing-operator-detail table th,
-            .racing-operator-detail table td {
-                border: 0 !important;
-                box-shadow: none !important;
-            }
-
-            .racing-operator-detail table thead th:not([style*="background"]) {
-                padding: 7px 9px;
-                background: transparent !important;
-                color: var(--muted) !important;
-                font-size: 9px;
-                letter-spacing: .05em;
-                text-transform: uppercase;
-            }
-
-            .racing-operator-detail table.op-tbl th {
-                padding: 7px 6px;
-            }
-
-            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:not([style*="background"]) {
-                padding: 8px;
-                background: var(--sub);
-            }
-
-            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:first-child,
-            .racing-operator-detail table tfoot td:first-child {
-                border-radius: 10px 0 0 10px;
-            }
-
-            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:last-child,
-            .racing-operator-detail table tfoot td:last-child {
-                border-radius: 0 10px 10px 0;
-            }
-
-            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row):hover td:not([style*="background"]) {
-                background: color-mix(in srgb, var(--sub) 84%, var(--green) 16%);
-            }
-
-            .racing-operator-detail table tbody tr.area-hdr td,
-            .racing-operator-detail table tbody tr.ero-expand-row td {
-                background: transparent !important;
-            }
-
-            .racing-operator-detail table tfoot td:not([style*="background"]) {
-                padding: 8px;
-                background: var(--sub);
-                font-weight: 800;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp {
-                border-collapse: separate !important;
-                border-spacing: 0 8px !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp th:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp th[style*="background"],
-            .cat-detail table.pivot-tbl.pv-hp tbody td,
-            .cat-detail table.pivot-tbl.pv-hp tfoot td {
-                border: 0 !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp th:not([style*="background"]) {
-                padding: 7px 9px !important;
-                background: transparent !important;
-                color: var(--muted) !important;
-                font-size: 9px;
-                letter-spacing: .05em;
-                text-transform: uppercase;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tbody td:not([style*="background"]) {
-                padding: 8px;
-                background: var(--sub) !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-ero td:not([style*="background"]) {
-                background: var(--sub) !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-store td:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp tfoot td:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-total td:not([style*="background"]) {
-                padding: 8px;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tbody tr:not(.area-hdr):not(.ero-expand-row) td:first-child,
-            .cat-detail table.pivot-tbl.pv-hp tfoot td:first-child {
-                border-radius: 10px 0 0 10px;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tbody tr:not(.area-hdr):not(.ero-expand-row) td:last-child,
-            .cat-detail table.pivot-tbl.pv-hp tfoot td:last-child {
-                border-radius: 0 10px 10px 0;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-store td:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-tsh td:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp tfoot td:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-total td:not([style*="background"]) {
-                border-top: 0 !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.pv-tsh td:first-child {
-                border-left: 0 !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tbody tr.ero-expand-row > td {
-                background: transparent !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table {
-                border-collapse: separate !important;
-                border-spacing: 0 6px !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table th:not([style*="background"]),
-            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table th[style*="background"],
-            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table td {
-                border: 0 !important;
-            }
-
-            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table tbody td:not([style*="background"]) {
-                background: var(--sub) !important;
             }
         </style>
     </head>
@@ -50482,7 +50200,7 @@
                     ? '<button class="btn' + (state.displaySettingsOpen ? ' active' : '') + '" onclick="toggleDisplaySettings()">⚙ Tampilan</button>'
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
-                const reportsLink = '<a class="btn" href="report-years/" style="text-decoration:none">Report Years</a>';
+                const reportsLink = '<a class="btn" href="Report%20years/" style="text-decoration:none">Report Years</a>';
                 const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
                 return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + reportsLink + pptLink + displaySettings + languageControl + account + '</div>';
             }
@@ -51045,8 +50763,6 @@
                 periodMenuOpen: false,
                 weekSel: null,
                 // minggu yang diklik di slide Weekly Revenue: {mon, from, to, prevFrom, prevTo} - null = tidak ada
-                weekDetail: null,
-                weekDetailView: 'category',
                 dailySelectedDate: null,
                 // tanggal yang sedang dipilih/diklik di chart Daily Sales (null = otomatis pilih hari dgn value terbesar)
                 vlInvOpen: false,
@@ -51647,13 +51363,11 @@
                     INDOSAT: 'Indosat',
                     XL: 'XL Axiata',
                     'XL AXIATA': 'XL Axiata',
-                    TELKOMSEL: 'Telkomsel',
-                    BOLTECH: 'Boltech'
+                    TELKOMSEL: 'Telkomsel'
                 };
                 let headerIdx = -1
                   , storeCol = -1
-                  , providerCols = {}
-                  , boltechQtyCol = -1;
+                  , providerCols = {};
                 for (let i = 0; i < Math.min(rows.length, 20); i++) {
                     const header = rows[i] || [];
                     const normalized = header.map(v => String(v == null ? '' : v).trim().toUpperCase());
@@ -51663,63 +51377,36 @@
                         if (providerAliases[v])
                             providers[providerAliases[v]] = col;
                     });
-                    const hasAllOperatorTargets = ['Indosat', 'XL Axiata', 'Telkomsel'].every(k => providers[k] !== undefined);
-                    if (store !== -1 && (hasAllOperatorTargets || providers.Boltech !== undefined)) {
+                    if (store !== -1 && ['Indosat', 'XL Axiata', 'Telkomsel'].every(k => providers[k] !== undefined)) {
                         headerIdx = i;
                         storeCol = store;
                         providerCols = providers;
-                        if (providers.Boltech !== undefined) {
-                            const subheader = rows[i + 1] || [];
-                            boltechQtyCol = subheader.findIndex((value, col) =>
-                                col > providers.Boltech && /^QTY(?:\s*\(|$)/i.test(String(value == null ? '' : value).trim())
-                            );
-                        }
                         break;
                     }
                 }
                 if (headerIdx === -1)
-                    throw new Error("Header TOKO dan target Operator/BOLTECH tidak ditemukan pada sheet Target Operator.");
+                    throw new Error("Header TOKO, INDOSAT, XL, dan TELKOMSEL tidak ditemukan pada sheet Target Operator.");
                 const targets = {};
-                const numericCell = (row, col) => {
-                    if (col < 0 || row[col] == null || row[col] === '')
-                        return null;
-                    const amount = Number(row[col]);
-                    return Number.isFinite(amount) ? amount : null;
-                };
                 for (let i = headerIdx + 1; i < rows.length; i++) {
                     const row = rows[i] || [];
                     const rawStore = row[storeCol];
                     if (rawStore == null || String(rawStore).trim() === '')
                         continue;
                     const storeLabel = String(rawStore).trim();
-                    if (/^TARGET AREA\b/i.test(storeLabel)) {
-                        const areaTarget = {};
-                        Object.keys(providerCols).forEach(function(provider) {
-                            const amount = numericCell(row, providerCols[provider]);
-                            if (amount !== null)
-                                areaTarget[provider] = amount;
-                        });
-                        const boltechQty = numericCell(row, boltechQtyCol);
-                        if (boltechQty !== null)
-                            areaTarget.BoltechQty = boltechQty;
-                        if (Object.keys(areaTarget).length)
-                            targets.__area = areaTarget;
-                        continue;
-                    }
-                    if (/^(GRAND TOTAL|TOTAL)\b/i.test(storeLabel))
+                    if (/^(TARGET AREA|GRAND TOTAL|TOTAL)\b/i.test(storeLabel))
                         continue;
                     const store = canonStoreName(storeLabel);
                     if (!store)
                         continue;
                     const storeTargets = targets[store] || (targets[store] = {});
                     Object.keys(providerCols).forEach(function(provider) {
-                        const amount = numericCell(row, providerCols[provider]);
-                        if (amount !== null)
+                        const value = row[providerCols[provider]];
+                        if (value == null || value === '')
+                            return;
+                        const amount = Number(value);
+                        if (Number.isFinite(amount))
                             storeTargets[provider] = (storeTargets[provider] || 0) + amount;
                     });
-                    const boltechQty = numericCell(row, boltechQtyCol);
-                    if (boltechQty !== null)
-                        storeTargets.BoltechQty = (storeTargets.BoltechQty || 0) + boltechQty;
                 }
                 return targets;
             }
@@ -51793,7 +51480,7 @@
                 // bulan, bukan satu target tunggal yang dipaksa berlaku untuk semua bulan. Sheet lama tanpa
                 // nama bulan (cuma "Target") tetap didukung sebagai target default/fallback.
                 const racingSheetName = sheetNames.find(n => /racing/i.test(n));
-                const operatorTargetSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'target operator') || sheetNames.find(n => n.trim().toLowerCase() === 'operator');
+                const operatorTargetSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'target operator');
                 const brandTargetSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'target brand');
                 const targetSheetNames = sheetNames.filter(n => n.toLowerCase().includes('target') && !/racing/i.test(n) && n !== operatorTargetSheetName && n !== brandTargetSheetName);
                 const stockSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'stock') || sheetNames.find(n => /stock/i.test(n) && !/target/i.test(n));
@@ -52743,7 +52430,6 @@
                 state.catDetailStore = null;
                 state.catDetailChannel = '';
                 state.catDetailView = 'store';
-                state.catStoreSub = 'ero';
                 state.catTypeQ = '';
                 render();
             }
@@ -52772,10 +52458,7 @@
                 render();
             }
             function setCatDetailView(v) {
-                state.catDetailView = (v === 'brand' || v === 'type') ? v : 'store';
-                state.catDetailStore = null;
-                state.catEroSel = null;
-                state.catStoreSub = 'ero';
+                state.catDetailView = (v === 'type') ? 'type' : 'store';
                 state.catTypeQ = '';
                 render();
             }
@@ -53501,7 +53184,7 @@
                     const avg = rq > 0 ? rv / rq : avgAll;
                     const need = Math.ceil(f * dq - 1e-9)
                       , add = Math.max(0, need - rq);
-                    // Target: 1) manual (diisi di tabel ini) 2) Template TS2, sheet Target Operator kolom BOLTECH (fallback Target Racing) 3) target kategori Repair Contract per toko dari dashboard
+                    // Target: 1) manual (diisi di tabel ini) 2) sheet Target Racing Boltech 3) target kategori Repair Contract per toko dari dashboard
                     let tv = r.tv
                       , src = tv > 0 ? 'racing' : '';
                     if (!(tv > 0)) {
@@ -53700,7 +53383,7 @@
                 }
                 const sim = 'background:#7a5a00;color:#fff;';
                 const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">TSH / Store</th><th rowspan="2" style="' + th + '">TARGET<br>VALUE</th><th colspan="2" style="' + th + '">Device + CE</th><th colspan="2" style="' + th + '">Repair Contract</th><th colspan="2" style="' + th + '">' + lbl + '</th><th rowspan="2" style="' + th + '">GAP</th><th rowspan="2" style="' + th + '">%</th>' + '<th rowspan="2" style="' + th + '">AR<br>Boltech</th><th rowspan="2" style="' + th + '">' + (VMODE ? 'Value<br>dibutuhkan' : 'RC<br>dibutuhkan') + '</th><th colspan="' + (VMODE ? 4 : 3) + '" style="' + sim + '">SIMULASI ' + (VMODE ? 'ACHIEVEMENT ' + pf(PCT) + '%' : pf(T) + '% AR') + '</th></tr>' + '<tr><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">QTY</th><th style="' + th + '">VALUE</th>' + '<th style="' + sim + '">Tambah<br>Qty RC</th><th style="' + sim + '">Tambah Value<br>(Rp)</th>' + (VMODE ? '<th style="' + sim + '">% Achv<br>hasil</th>' : '') + '<th style="' + sim + '">AR hasil<br>simulasi</th></tr></thead>';
-                return '<div class="cat-ero-box" style="margin:6px 0 10px;padding:8px 10px;border-left:3px solid var(--yellow);text-align:left;white-space:normal;">' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;"><b>🎯 Simulasi Repair Contract</b>' + '<button class="pv-btn' + (VMODE ? '' : ' on') + '" onclick="setRcSimMode(\'ar\')">🛡️ Target by AR</button><button class="pv-btn' + (VMODE ? ' on' : '') + '" onclick="setRcSimMode(\'val\')">TARGET BY VALUE</button>' + (VMODE ? '<label style="font-size:11px;">Target Achievement <input type="number" min="0" max="1000" step="1" value="' + PCT + '" style="width:64px;" onchange="setRcSimPct(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimPct(this.value)"> %</label>' : '<label style="font-size:11px;">Target AR <input type="number" min="0" max="500" step="0.5" value="' + T + '" style="width:64px;" onchange="setRcSimTarget(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimTarget(this.value)"> %</label>') + '</div>' + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 8px;">' + (VMODE ? kpi('Target Value', 'Rp ' + num(tot.tv), 'dikejar ' + pf(PCT) + '% = Rp ' + num(tot.tv * PCT / 100)) + kpi('Value RC MTD', 'Rp ' + num(tot.rv), tot.tv > 0 ? fmtPct(tot.rv / tot.tv * 100) + ' dari target' : 'belum ada target') + kpi('Kekurangan (tiap toko)', 'Rp ' + num(tot.addV), '≈ ' + num(tot.addQ) + ' qty RC', true) : kpi('AR sekarang', fmtPct(tot.ar), num(tot.rq) + ' RC / ' + num(tot.dq) + ' unit Device+CE') + kpi('Target AR ' + pf(T) + '% (gabungan)', num(needAgg) + ' RC', tot.dq > 0 ? 'tambah ' + num(addAgg) + ' qty ≈ Rp ' + num(addAgg * avgAll) : '-') + kpi('Kekurangan (tiap toko)', '+' + num(tot.add) + ' qty', '≈ Rp ' + num(tot.val), true)) + '</div>' + '<div class="pivot-wrap"><table class="pivot-tbl pv-hp">' + head + '<tbody>' + body + '</tbody><tfoot><tr class="pv-total"><td style="text-align:left;font-weight:800;">GRAND TOTAL</td>' + cells(tot, true) + '</tr></tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Dikelompokkan per Area / TSH. <b>TARGET VALUE</b> tampil dari data asli dulu (Template TS2, sheet Target Operator kolom BOLTECH (fallback Target Racing); bila kosong memakai target kategori Repair Contract per toko di dashboard) dan bisa diubah langsung di kolomnya (sel kuning = diisi manual; kosongkan sel untuk kembali ke data asli). Device + CE (Qty, Value Device) dan Repair Contract (Qty, Value) sama dengan Tabel Pivot. TARGET, ' + lbl + ', GAP &amp; % sama dengan tombol 🏁 Racing Boltech (target = Template TS2 sheet Target Operator kolom BOLTECH (fallback Target Racing), value = total_nett_amount_with_tax, periode &amp; toko racing; toko channel Erablue / Operator / JB tidak ikut). <b>% Achievement:</b> Value dibutuhkan = Target Value &times; % yang dikejar; Tambah Value = Value dibutuhkan &minus; <b>Value Repair Contract MTD</b> (kolom Value Repair Contract di tabel ini, jadi Value MTD + Tambah Value = Value dibutuhkan); Tambah Qty = Tambah Value &divide; rata-rata harga RC toko (dibulatkan ke atas); AR hasil = (RC sekarang + Tambah Qty) &divide; Device+CE (perkiraan). Toko tanpa target tidak dihitung. <b>Target by AR:</b> RC dibutuhkan = target AR &times; (Qty Device + Qty CE), dibulatkan ke atas. Tambah Qty = dibutuhkan &minus; RC sekarang (toko yang sudah di atas target = 0). Tambah Value = Tambah Qty &times; rata-rata harga RC toko itu (Value RC &divide; Qty RC; toko tanpa RC memakai rata-rata semua toko). Baris area = jumlah toko di area itu.</div></div>';
+                return '<div class="cat-ero-box" style="margin:6px 0 10px;padding:8px 10px;border-left:3px solid var(--yellow);text-align:left;white-space:normal;">' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;"><b>🎯 Simulasi Repair Contract</b>' + '<button class="pv-btn' + (VMODE ? '' : ' on') + '" onclick="setRcSimMode(\'ar\')">🛡️ Target by AR</button><button class="pv-btn' + (VMODE ? ' on' : '') + '" onclick="setRcSimMode(\'val\')">TARGET BY VALUE</button>' + (VMODE ? '<label style="font-size:11px;">Target Achievement <input type="number" min="0" max="1000" step="1" value="' + PCT + '" style="width:64px;" onchange="setRcSimPct(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimPct(this.value)"> %</label>' : '<label style="font-size:11px;">Target AR <input type="number" min="0" max="500" step="0.5" value="' + T + '" style="width:64px;" onchange="setRcSimTarget(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimTarget(this.value)"> %</label>') + '</div>' + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 8px;">' + (VMODE ? kpi('Target Value', 'Rp ' + num(tot.tv), 'dikejar ' + pf(PCT) + '% = Rp ' + num(tot.tv * PCT / 100)) + kpi('Value RC MTD', 'Rp ' + num(tot.rv), tot.tv > 0 ? fmtPct(tot.rv / tot.tv * 100) + ' dari target' : 'belum ada target') + kpi('Kekurangan (tiap toko)', 'Rp ' + num(tot.addV), '≈ ' + num(tot.addQ) + ' qty RC', true) : kpi('AR sekarang', fmtPct(tot.ar), num(tot.rq) + ' RC / ' + num(tot.dq) + ' unit Device+CE') + kpi('Target AR ' + pf(T) + '% (gabungan)', num(needAgg) + ' RC', tot.dq > 0 ? 'tambah ' + num(addAgg) + ' qty ≈ Rp ' + num(addAgg * avgAll) : '-') + kpi('Kekurangan (tiap toko)', '+' + num(tot.add) + ' qty', '≈ Rp ' + num(tot.val), true)) + '</div>' + '<div class="pivot-wrap"><table class="pivot-tbl pv-hp">' + head + '<tbody>' + body + '</tbody><tfoot><tr class="pv-total"><td style="text-align:left;font-weight:800;">GRAND TOTAL</td>' + cells(tot, true) + '</tr></tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Dikelompokkan per Area / TSH. <b>TARGET VALUE</b> tampil dari data asli dulu (sheet Target Racing Boltech; bila kosong memakai target kategori Repair Contract per toko di dashboard) dan bisa diubah langsung di kolomnya (sel kuning = diisi manual; kosongkan sel untuk kembali ke data asli). Device + CE (Qty, Value Device) dan Repair Contract (Qty, Value) sama dengan Tabel Pivot. TARGET, ' + lbl + ', GAP &amp; % sama dengan tombol 🏁 Racing Boltech (target = sheet Target Racing, value = total_nett_amount_with_tax, periode &amp; toko racing; toko channel Erablue / Operator / JB tidak ikut). <b>% Achievement:</b> Value dibutuhkan = Target Value &times; % yang dikejar; Tambah Value = Value dibutuhkan &minus; <b>Value Repair Contract MTD</b> (kolom Value Repair Contract di tabel ini, jadi Value MTD + Tambah Value = Value dibutuhkan); Tambah Qty = Tambah Value &divide; rata-rata harga RC toko (dibulatkan ke atas); AR hasil = (RC sekarang + Tambah Qty) &divide; Device+CE (perkiraan). Toko tanpa target tidak dihitung. <b>Target by AR:</b> RC dibutuhkan = target AR &times; (Qty Device + Qty CE), dibulatkan ke atas. Tambah Qty = dibutuhkan &minus; RC sekarang (toko yang sudah di atas target = 0). Tambah Value = Tambah Qty &times; rata-rata harga RC toko itu (Value RC &divide; Qty RC; toko tanpa RC memakai rata-rata semua toko). Baris area = jumlah toko di area itu.</div></div>';
             }
             function closeCatOperator() {
                 state.opSel = null;
@@ -54062,7 +53745,7 @@
             }
             function setCatStoreSub(v) {
                 state.catEroSel = null;
-                state.catStoreSub = (v === 'brand' || v === 'type' || v === 'top' || v === 'bulk') ? v : 'ero';
+                state.catStoreSub = (v === 'type') ? 'type' : (v === 'top') ? 'top' : (v === 'bulk') ? 'bulk' : 'ero';
                 state.catTypeQ = '';
                 render();
             }
@@ -56199,172 +55882,21 @@
                 syncActiveMonthToRange();
                 render();
             }
-            function openWeekDetail(mon, from, to, week) {
-                state.weekDetail = {
-                    mon: mon,
-                    from: from,
-                    to: to,
-                    week: week
-                };
-                state.weekDetailView = 'category';
-                render();
-            }
-            function closeWeekDetail() {
-                state.weekDetail = null;
-                render();
-            }
-            function setWeekDetailView(view) {
-                state.weekDetailView = (view === 'store' || view === 'ero') ? view : 'category';
-                render();
-            }
-            function filterWeekFromDetail(mon) {
-                state.weekDetail = null;
-                if (state.weekSel && state.weekSel.mon === mon) {
-                    render();
-                    return;
-                }
-                selectWeek(mon);
-            }
-            function weeklyDetailRows(detail, view) {
-                const raw = state.raw;
-                const records = (raw && raw.records) || [];
-                const storeNames = {};
-                (raw && raw.stores || []).forEach(function(store) {
-                    storeNames[store.site_code] = store.site_desc;
-                    storeNames[store.site_desc] = store.site_desc;
-                });
-                const prevFrom = addDaysISO(detail.from, -7);
-                const prevTo = addDaysISO(detail.to, -7);
-                const map = {};
-                records.forEach(function(record) {
-                    if (state.selectedStore && record[1] !== state.selectedStore)
-                        return;
-                    const isCurrent = record[0] >= detail.from && record[0] <= detail.to;
-                    const isPrevious = record[0] >= prevFrom && record[0] <= prevTo;
-                    if (!isCurrent && !isPrevious)
-                        return;
-                    const storeCode = String(record[1] == null ? '' : record[1]);
-                    const storeName = storeNames[storeCode] || storeCode || 'Toko tidak diketahui';
-                    const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
-                    let key;
-                    let label;
-                    if (view === 'category') {
-                        const category = String(record[2] == null ? '' : record[2]);
-                        key = category || 'Lainnya';
-                        label = CATEGORY_LABEL[category] || category || 'Lainnya';
-                    } else if (view === 'store') {
-                        key = storeCode || storeName;
-                        label = storeName;
-                    } else {
-                        key = storeCode + '\u0001' + eroName;
-                        label = eroName;
-                    }
-                    const row = map[key] || (map[key] = {
-                        key: key,
-                        label: label,
-                        store: storeName,
-                        current: 0,
-                        previous: 0,
-                        currentQty: 0,
-                        previousQty: 0
-                    });
-                    if (isCurrent) {
-                        row.current += Number(record[5]) || 0;
-                        row.currentQty += Number(record[4]) || 0;
-                    } else {
-                        row.previous += Number(record[5]) || 0;
-                        row.previousQty += Number(record[4]) || 0;
-                    }
-                });
-                return Object.keys(map).map(function(key) {
-                    return map[key];
-                }).sort(function(a, b) {
-                    return b.current - a.current || b.previous - a.previous;
-                });
-            }
-            function renderWeeklyDetail() {
-                const detail = state.weekDetail;
-                if (!detail)
-                    return '';
-                const view = state.weekDetailView || 'category';
-                const prevFrom = addDaysISO(detail.from, -7);
-                const prevTo = addDaysISO(detail.to, -7);
-                const rows = weeklyDetailRows(detail, view);
-                const current = rows.reduce(function(sum, row) {
-                    return sum + row.current;
-                }, 0);
-                const previous = rows.reduce(function(sum, row) {
-                    return sum + row.previous;
-                }, 0);
-                const change = current - previous;
-                const growth = previous > 0 ? change / previous * 100 : null;
-                const changeLabel = change < 0 ? 'Kurang Rp ' + fmt(Math.abs(change)) : change > 0 ? 'Lebih Rp ' + fmt(change) : 'Sama';
-                const changeColor = change < 0 ? 'var(--red)' : 'var(--green)';
-                const growthLabel = growth === null ? (current > 0 ? 'Baru' : '-') : (growth >= 0 ? '+' : '') + fmtPct(growth);
-                const tabs = [
-                    ['category', '🏷️ By Category'],
-                    ['store', '🏬 By Store'],
-                    ['ero', '👤 By ERO']
-                ].map(function(tab) {
-                    return '<button class="pv-btn' + (view === tab[0] ? ' on' : '') + '" onclick="setWeekDetailView(\'' + tab[0] + '\')">' + tab[1] + '</button>';
-                }).join('');
-                const labelHead = view === 'category' ? 'Category' : view === 'store' ? 'Store' : 'ERO';
-                const body = rows.map(function(row) {
-                    const delta = row.current - row.previous;
-                    const rowGrowth = row.previous > 0 ? delta / row.previous * 100 : null;
-                    const deltaLabel = delta < 0 ? 'Kurang Rp ' + fmt(Math.abs(delta)) : delta > 0 ? 'Lebih Rp ' + fmt(delta) : 'Sama';
-                    const cells = view === 'ero'
-                        ? '<td>' + escapeHtml(row.store) + '</td><td class="cat-nm">' + escapeHtml(row.label) + '</td>'
-                        : '<td class="cat-nm">' + escapeHtml(row.label) + '</td>';
-                    return '<tr>' + cells +
-                        '<td style="text-align:right;">Rp ' + fmt(row.current) + '</td>' +
-                        '<td style="text-align:right;">Rp ' + fmt(row.previous) + '</td>' +
-                        '<td style="text-align:right;color:' + (delta < 0 ? 'var(--red)' : 'var(--green)') + ';">' + deltaLabel + '</td>' +
-                        '<td style="text-align:right;color:' + (rowGrowth === null ? 'var(--muted)' : rowGrowth >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (rowGrowth === null ? (row.current > 0 ? 'Baru' : '-') : (rowGrowth >= 0 ? '+' : '') + fmtPct(rowGrowth)) + '</td></tr>';
-                }).join('');
-                const title = detail.week || ('Week ' + String(isoWeek(detail.mon)).padStart(2, '0'));
-                return '<div class="cat-overlay week-detail-overlay" onclick="if(event.target===this)closeWeekDetail()">' +
-                    '<div class="cat-detail" style="max-width:min(1100px,98vw);">' +
-                    '<div class="cat-detail-title"><span>📊 Weekly Revenue &rsaquo; ' + escapeHtml(title) + '</span><span style="display:flex;gap:6px;align-items:center;"><button class="pv-btn cap-hide" onclick="filterWeekFromDetail(\'' + detail.mon + '\')">Filter dashboard ke minggu ini</button><span class="x" onclick="closeWeekDetail()" title="Tutup">✕ Tutup</span></span></div>' +
-                    '<div class="week-detail-summary">' +
-                    '<div class="kv-tile"><span class="k">Minggu ini · ' + fmtDMY(detail.from) + ' – ' + fmtDMY(detail.to) + '</span><span class="v">' + fmt(current) + '</span></div>' +
-                    '<div class="kv-tile"><span class="k">Minggu sebelumnya · ' + fmtDMY(prevFrom) + ' – ' + fmtDMY(prevTo) + '</span><span class="v">' + fmt(previous) + '</span></div>' +
-                    '<div class="kv-tile"><span class="k">' + (change < 0 ? 'Kekurangan vs minggu sebelumnya' : 'Kenaikan vs minggu sebelumnya') + '</span><span class="v" style="color:' + changeColor + ';">' + changeLabel + '</span></div>' +
-                    '<div class="kv-tile"><span class="k">Growth vs minggu sebelumnya</span><span class="v" style="color:' + (growth === null ? 'var(--muted)' : growth >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + growthLabel + '</span></div>' +
-                    '</div>' +
-                    '<div class="pv-ctl week-detail-tabs" role="group" aria-label="Rincian weekly revenue">' + tabs + '</div>' +
-                    (rows.length ? '<div class="achv-table-wrap"><table><thead><tr>' + (view === 'ero' ? '<th>Store</th><th class="cat-nm">ERO</th>' : '<th class="cat-nm">' + labelHead + '</th>') + '<th>Minggu ini</th><th>Minggu sebelumnya</th><th>Selisih</th><th>Growth</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<div class="empty-note">Tidak ada transaksi di minggu ini maupun minggu sebelumnya.</div>') +
-                    '<div class="cat-note">Perbandingan memakai tanggal yang sama pada minggu sebelumnya (rentang digeser 7 hari ke belakang). Selisih negatif ditampilkan sebagai kekurangan.</div>' +
-                    '</div></div>';
-            }
             function weeklyChartSVG(byWeek) {
                 if (!byWeek.length)
                     return '<div class="empty-state-small">Belum ada data pada filter ini</div>';
                 const max = Math.max(1, ...byWeek.map(w => w.omzet));
                 const total = byWeek.reduce( (a, w) => a + w.omzet, 0);
-                const previousTotal = byWeek.reduce( (a, w) => a + w.prevOmzet, 0);
-                const deltaTotal = total - previousTotal;
-                const growthTotal = previousTotal > 0 ? deltaTotal / previousTotal * 100 : null;
                 const best = byWeek.reduce( (a, w) => w.omzet > a.omzet ? w : a, byWeek[0]);
                 const selMon = state.weekSel ? state.weekSel.mon : null;
                 let rows = '';
                 byWeek.forEach( (w, i) => {
                     const isSel = selMon === w.mon;
                     const color = isSel ? 'var(--blue)' : (i === byWeek.length - 1 ? 'var(--green)' : 'var(--muted-2)');
-                    const delta = w.omzet - w.prevOmzet;
-                    const growth = w.prevOmzet > 0 ? delta / w.prevOmzet * 100 : null;
-                    const deltaLabel = delta < 0 ? 'Kurang ' + fmtJuta(Math.abs(delta)) : delta > 0 ? 'Lebih ' + fmtJuta(delta) : 'Sama';
-                    const growthLabel = growth === null ? (w.omzet > 0 ? 'Baru' : '-') : (growth >= 0 ? '+' : '') + pf(growth) + '%';
-                    rows += '<div class="wk-row" role="button" tabindex="0" onclick="openWeekDetail(\'' + w.mon + '\',\'' + w.from + '\',\'' + w.to + '\',this.querySelector(\'.wk-lbl\').textContent)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openWeekDetail(\'' + w.mon + '\',\'' + w.from + '\',\'' + w.to + '\',this.querySelector(\'.wk-lbl\').textContent)}" title="' + escapeHtml(w.week) + ' (' + fmtDMY(w.from) + ' - ' + fmtDMY(w.to) + '): ' + fmt(w.omzet) + ' · minggu sebelumnya ' + fmt(w.prevOmzet) + '. Klik untuk rincian">' +
-                        '<span class="wk-lbl"' + (isSel ? ' style="font-weight:800;color:var(--text-strong);"' : '') + '>' + escapeHtml(w.week) + '</span>' +
-                        '<span class="wk-track"><span class="wk-fill" style="width:' + Math.max((w.omzet / max) * 100, 1.5) + '%;background:' + color + ';"></span></span>' +
-                        '<span class="wk-val"><span>' + fmtJuta(w.omzet) + '</span><small class="wk-prev">Prev ' + fmtJuta(w.prevOmzet) + '</small><small class="wk-delta" style="color:' + (delta < 0 ? 'var(--red)' : 'var(--green)') + ';">' + deltaLabel + ' · ' + growthLabel + '</small></span></div>';
+                    rows += '<div class="wk-row" style="cursor:pointer;" onclick="selectWeek(\'' + w.mon + '\')" title="' + escapeHtml(w.week) + ' (' + fmtDMY(w.from) + ' - ' + fmtDMY(w.to) + '): ' + fmt(w.omzet) + ' &middot; ' + w.trx + ' transaksi. Klik untuk memfilter dashboard ke minggu ini' + (isSel ? ' (klik lagi untuk kembali)' : '') + '">' + '<span class="wk-lbl"' + (isSel ? ' style="font-weight:800;color:var(--text-strong);"' : '') + '>' + escapeHtml(w.week) + '</span>' + '<span class="wk-track"><span class="wk-fill" style="width:' + Math.max((w.omzet / max) * 100, 1.5) + '%;background:' + color + ';"></span></span>' + '<span class="wk-val">' + fmtJuta(w.omzet) + '</span></div>';
                 }
                 );
-                const totalDelta = deltaTotal < 0 ? 'Kurang ' + fmtJuta(Math.abs(deltaTotal)) : deltaTotal > 0 ? 'Lebih ' + fmtJuta(deltaTotal) : 'Sama';
-                const totalGrowth = growthTotal === null ? (total > 0 ? 'Baru' : '-') : (growthTotal >= 0 ? '+' : '') + pf(growthTotal) + '%';
-                return '<div class="wk-wrap"><div class="wk-rows">' + rows + '</div>' +
-                    '<div class="wk-foot"><span>Total minggu ini <b>' + fmtJuta(total) + '</b></span><span>Minggu sebelumnya <b>' + fmtJuta(previousTotal) + '</b></span><span style="color:' + (deltaTotal < 0 ? 'var(--red)' : 'var(--green)') + ';">' + totalDelta + ' · ' + totalGrowth + '</span><span>Terbaik <b>' + escapeHtml(best.week) + '</b> · ' + fmtJuta(best.omzet) + '</span></div></div>';
+                return '<div class="wk-wrap"><div class="wk-rows">' + rows + '</div>' + '<div class="wk-foot"><span>Total <b>' + fmtJuta(total) + '</b></span><span>Terbaik <b>' + escapeHtml(best.week) + '</b> &middot; ' + fmtJuta(best.omzet) + '</span></div></div>';
             }
             function monthNameShort(m) {
                 return ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][m - 1] || m;
@@ -58194,27 +57726,15 @@
                 // (bukan teks "Week NN") supaya urutan kronologis benar (Week 9 sebelum Week 10) dan tidak tercampur antar tahun.
                 // Saat sebuah minggu diklik (state.weekSel), rentang dashboard menyempit ke minggu itu tapi grafik tetap
                 // menampilkan semua minggu pada rentang sebelumnya; pilihan otomatis batal bila rentang diubah dari filter lain.
-                if (state.weekSel && (state.dateFrom !== state.weekSel.from || state.dateTo !== state.weekSel.to)) {
+                if (state.weekSel && (state.dateFrom !== state.weekSel.from || state.dateTo !== state.weekSel.to))
                     state.weekSel = null;
-                    state.weekDetail = null;
-                }
                 const wkFrom = state.weekSel ? state.weekSel.prevFrom : state.dateFrom;
                 const wkTo = state.weekSel ? state.weekSel.prevTo : state.dateTo;
-                const byWeekMap = {}
-                  , byWeekDateMap = {};
-                const compareFrom = addDaysISO(wkFrom, -7);
+                const byWeekMap = {};
                 allRecords.forEach(r => {
-                    if (r[0] < compareFrom || r[0] > wkTo)
+                    if (r[0] < wkFrom || r[0] > wkTo)
                         return;
                     if (state.selectedStore && r[1] !== state.selectedStore)
-                        return;
-                    const byDate = byWeekDateMap[r[0]] || (byWeekDateMap[r[0]] = {
-                        omzet: 0,
-                        trx: 0
-                    });
-                    byDate.omzet += r[5];
-                    byDate.trx += 1;
-                    if (r[0] < wkFrom)
                         return;
                     const mon = mondayOf(r[0]);
                     const o = byWeekMap[mon] || (byWeekMap[mon] = {
@@ -58226,46 +57746,21 @@
                     o.trx += 1;
                 }
                 );
-                const weekMons = [];
-                for (let mon = mondayOf(wkFrom); mon <= wkTo; mon = addDaysISO(mon, 7))
-                    weekMons.push(mon);
-                const weekRows = weekMons.map(function(mon) {
+                const weekMons = Object.keys(byWeekMap).sort();
+                const weekMultiYear = weekMons.length > 1 && addDaysISO(weekMons[0], 3).slice(0, 4) !== addDaysISO(weekMons[weekMons.length - 1], 3).slice(0, 4);
+                const byWeek = weekMons.map(function(mon) {
                     const o = byWeekMap[mon];
-                    const wf = mon < wkFrom ? wkFrom : mon;
-                    const sun = addDaysISO(mon, 6);
-                    const wt = sun > wkTo ? wkTo : sun;
-                    const prevFrom = addDaysISO(wf, -7);
-                    const prevTo = addDaysISO(wt, -7);
-                    let prevOmzet = 0
-                      , prevTrx = 0;
-                    for (let day = prevFrom; day <= prevTo; day = addDaysISO(day, 1)) {
-                        const prev = byWeekDateMap[day];
-                        if (prev) {
-                            prevOmzet += prev.omzet;
-                            prevTrx += prev.trx;
-                        }
-                    }
+                    const wn = String(isoWeek(mon)).padStart(2, '0');
+                    const wf = mon < wkFrom ? wkFrom : mon
+                      , sun = addDaysISO(mon, 6)
+                      , wt = sun > wkTo ? wkTo : sun;
                     return {
+                        week: weekMultiYear ? 'W' + wn + "'" + addDaysISO(mon, 3).slice(2, 4) : 'Week ' + wn,
                         mon: mon,
                         from: wf,
                         to: wt,
-                        prevFrom: prevFrom,
-                        prevTo: prevTo,
-                        omzet: o ? o.omzet : 0,
-                        trx: o ? o.trx : 0,
-                        prevOmzet: prevOmzet,
-                        prevTrx: prevTrx
-                    };
-                }).filter(function(w) {
-                    return w.trx > 0 || w.prevTrx > 0;
-                });
-                const weekMultiYear = weekRows.length > 1 && addDaysISO(weekRows[0].mon, 3).slice(0, 4) !== addDaysISO(weekRows[weekRows.length - 1].mon, 3).slice(0, 4);
-                const byWeek = weekRows.map(function(w) {
-                    const mon = w.mon;
-                    const wn = String(isoWeek(mon)).padStart(2, '0');
-                    return {
-                        week: weekMultiYear ? 'W' + wn + "'" + addDaysISO(mon, 3).slice(2, 4) : 'Week ' + wn,
-                        ...w
+                        omzet: o.omzet,
+                        trx: o.trx
                     };
                 });
 
@@ -58535,7 +58030,7 @@
             function renderHeader(d) {
                 const raw = state.raw;
                 const areaLabel = '';
-                return '<div class="header-row">' + '<div>' + '<h1 class="header-title">DASHBOARD TANGSEL 2' + (areaLabel ? ' <span>' + areaLabel + '</span>' : '') + '</h1>' + '<p class="developer-credit">Created and Developed by HELMI ALATAS</p>' + '<p class="header-sub">' + (raw ? ((state.locked ? '' : 'Data dari ' + escapeHtml(raw.fileName) + ' &middot; ') + d.filtered.length + ' transaksi' + (isMultiMonthRange() ? (' &middot; Rentang: <b>' + escapeHtml(rangeLabelShort()) + '</b> (' + monthSpansInRange(state.dateFrom, state.dateTo).length + ' bulan)') : (state.activeMonthKey ? (' &middot; Bulan aktif: <b>' + escapeHtml(monthKeyLabel(state.activeMonthKey)) + '</b>') : ''))) : 'Belum ada master data &middot; menampilkan dashboard kosong') + '</p>' + (state.selectedStore ? ('<div style="display:inline-flex;align-items:center;gap:8px;background:var(--sub);border:1px solid var(--green);border-radius:20px;padding:4px 12px;margin-top:6px;margin-right:12px;vertical-align:top;font-size:12px;color:var(--text-strong);">' + '🏬 Menampilkan seluruh dashboard untuk toko: <b style="color:var(--green);">' + escapeHtml(state.selectedStore) + '</b>' + '<span onclick="clearSelectedStore()" title="Hapus filter, tampilkan semua toko" style="cursor:pointer;color:var(--red);font-weight:800;margin-left:2px;">✕</span>' + '</div>') : '') + targetCoverageNote() + (multiAreaData() ? ('<div class="controls" style="margin-top:6px;display:inline-flex;margin-right:14px;vertical-align:top;">' + '<span class="field-label">Area</span>' + '<select class="store-select" data-focuskey="selectedArea" onchange="selectArea(this.value)">' + '<option value=""' + (state.selectedArea === '' ? ' selected' : '') + '>Semua Area (' + state.rawFull.stores.length + ' toko)</option>' + state.rawFull.areas.map(function(a) {
+                return '<div class="header-row">' + '<div>' + '<h1 class="header-title">DASHBOARD TANGSEL 2' + (areaLabel ? ' <span>' + areaLabel + '</span>' : '') + '</h1>' + '<p class="header-sub">' + (raw ? ((state.locked ? '' : 'Data dari ' + escapeHtml(raw.fileName) + ' &middot; ') + d.filtered.length + ' transaksi' + (isMultiMonthRange() ? (' &middot; Rentang: <b>' + escapeHtml(rangeLabelShort()) + '</b> (' + monthSpansInRange(state.dateFrom, state.dateTo).length + ' bulan)') : (state.activeMonthKey ? (' &middot; Bulan aktif: <b>' + escapeHtml(monthKeyLabel(state.activeMonthKey)) + '</b>') : ''))) : 'Belum ada master data &middot; menampilkan dashboard kosong') + '</p>' + (state.selectedStore ? ('<div style="display:inline-flex;align-items:center;gap:8px;background:var(--sub);border:1px solid var(--green);border-radius:20px;padding:4px 12px;margin-top:6px;margin-right:12px;vertical-align:top;font-size:12px;color:var(--text-strong);">' + '🏬 Menampilkan seluruh dashboard untuk toko: <b style="color:var(--green);">' + escapeHtml(state.selectedStore) + '</b>' + '<span onclick="clearSelectedStore()" title="Hapus filter, tampilkan semua toko" style="cursor:pointer;color:var(--red);font-weight:800;margin-left:2px;">✕</span>' + '</div>') : '') + targetCoverageNote() + (multiAreaData() ? ('<div class="controls" style="margin-top:6px;display:inline-flex;margin-right:14px;vertical-align:top;">' + '<span class="field-label">Area</span>' + '<select class="store-select" data-focuskey="selectedArea" onchange="selectArea(this.value)">' + '<option value=""' + (state.selectedArea === '' ? ' selected' : '') + '>Semua Area (' + state.rawFull.stores.length + ' toko)</option>' + state.rawFull.areas.map(function(a) {
                     const n = state.rawFull.stores.filter(function(s) {
                         return s.area === a;
                     }).length;
@@ -58860,206 +58355,21 @@
                 return summary + '<div class="achv-table-wrap"><table><thead><tr><th>#</th><th class="cat-nm">Tipe / Nama Barang</th><th style="text-align:left;">Brand</th><th>Qty</th><th>Value</th><th>Kontribusi</th></tr></thead><tbody>' + body + '</tbody>' + foot + '</table></div>';
             }
 
-            function categoryDetailSubmenu() {
-                const view = state.catDetailView || 'store';
-                const tab = function(key, label) {
-                    return '<button class="pv-btn' + (view === key ? ' on' : '') + '" onclick="setCatDetailView(\'' + key + '\')">' + label + '</button>';
-                };
-                return '<div class="pv-ctl cat-detail-submenu" role="group" aria-label="Tampilan detail kategori">' +
-                    tab('store', '🏬 By Store') +
-                    tab('brand', '🏷️ By Brand') +
-                    tab('type', '📦 By Tipe Terjual') +
-                    '</div>';
-            }
-            function renderCategoryBrandView(d, cat, store) {
-                const byBrand = {};
-                (d.catRecs || d.filtered || []).forEach(function(r) {
-                    if (r[2] !== cat)
-                        return;
-                    if (store && r[1] !== store.site_code && r[1] !== store.site_desc)
-                        return;
-                    const name = String(r[3] == null ? '' : r[3]).trim() || 'Tanpa Brand';
-                    const row = byBrand[name] || (byBrand[name] = {
-                        name: name,
-                        qty: 0,
-                        value: 0
-                    });
-                    row.qty += Number(r[4]) || 0;
-                    row.value += Number(r[5]) || 0;
-                });
-                const rows = Object.keys(byBrand).map(function(name) {
-                    return byBrand[name];
-                }).filter(function(row) {
-                    return row.qty !== 0 || row.value !== 0;
-                }).sort(function(a, b) {
-                    return b.value - a.value;
-                });
-                const totalQty = rows.reduce(function(sum, row) {
-                    return sum + row.qty;
-                }, 0);
-                const totalValue = rows.reduce(function(sum, row) {
-                    return sum + row.value;
-                }, 0);
-                const scope = store ? 'Toko: ' + store.site_desc : 'Semua toko';
-                const summary = '<div class="pv-ctl" style="margin:6px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
-                    '<span style="font-size:10.5px;font-weight:800;color:var(--green);">' + escapeHtml(scope) + '</span>' +
-                    '<span style="font-size:10.5px;color:var(--muted);">' + fmt(rows.length) + ' brand &middot; ' + fmt(totalQty) + ' pcs &middot; Rp ' + fmt(totalValue) + '</span>' +
-                    '</div>';
-                if (!rows.length)
-                    return summary + '<div class="empty-note">Tidak ada transaksi kategori ini pada rentang tanggal / toko yang dipilih.</div>';
-                const body = rows.map(function(row, index) {
-                    const share = totalValue > 0 ? row.value / totalValue * 100 : null;
-                    return '<tr><td style="color:var(--muted);">' + (index + 1) + '</td>' +
-                        '<td class="cat-nm" style="font-weight:800;color:var(--text-strong);">' + escapeHtml(row.name) + '</td>' +
-                        '<td style="text-align:right;">' + fmt(row.qty) + '</td>' +
-                        '<td style="text-align:right;color:' + (row.value < 0 ? 'var(--red)' : 'var(--text-strong)') + ';">' + fmt(row.value) + '</td>' +
-                        '<td style="text-align:right;">' + (share === null ? '-' : fmtPct(share)) + '</td></tr>';
-                }).join('');
-                return summary + '<div class="achv-table-wrap"><table><thead><tr><th>#</th><th class="cat-nm">Brand</th><th>Qty</th><th>Value</th><th>Kontribusi</th></tr></thead><tbody>' + body + '</tbody><tfoot><tr><td></td><td class="cat-nm" style="font-weight:800;color:var(--text-strong);">Total</td><td style="text-align:right;font-weight:800;">' + fmt(totalQty) + '</td><td style="text-align:right;font-weight:800;">' + fmt(totalValue) + '</td><td style="text-align:right;font-weight:800;">' + (totalValue > 0 ? '100%' : '-') + '</td></tr></tfoot></table></div>';
-            }
             function renderCategoryDetail(d) {
                 const cat = state.catDetailKey;
                 if (!cat || !d.categories.includes(cat))
                     return '';
-                if (!state.catDetailView || state.catDetailView === 'store')
+                const isType = state.catDetailView === 'type';
+                const btn = '<span class="x" style="border:1px solid var(--border);' + (isType ? 'background:var(--green);color:#06210f;' : '') + '" onclick="setCatDetailView(\'' + (isType ? 'store' : 'type') + '\')" title="' + (isType ? 'Kembali ke pencapaian by Store' : 'Lihat barang apa saja yang terjual, dikelompokkan per tipe') + '">' + (isType ? '🏬 Lihat by Store' : '🏷️ Lihat by Tipe') + '</span>';
+                if (!isType) {
                     return renderCategoryDetailStore(d);
+                    // tombol "Lihat by Tipe" di judul dihapus: by Tipe cukup lewat klik toko -> By ERO | By Tipe
+                }
                 const label = (CATEGORY_ICON[cat] || '📦') + ' ' + (CATEGORY_LABEL[cat] || cat);
-                const isBrand = state.catDetailView === 'brand';
-                const title = isBrand ? 'Brand Terjual' : 'Barang Terjual';
-                const view = isBrand ? renderCategoryBrandView(d, cat) : renderCategoryTypeView(d, cat);
-                const note = isBrand
-                    ? 'Brand dikelompokkan dari transaksi pada kategori ini. Kontribusi = porsi value brand terhadap total kategori.'
-                    : 'Barang dikelompokkan berdasarkan nama tipe/barang di Master Data. Kontribusi = porsi value tipe terhadap total kategori.';
-                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' +
-                    '<div class="cat-detail">' +
-                    '<div class="cat-detail-title"><span>' + escapeHtml(title) + ' ' + escapeHtml(label) + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' +
-                    categoryDetailSubmenu() +
-                    '<h4>' + (isBrand ? '🏷️ BY BRAND' : '📦 BY TIPE TERJUAL') + '</h4>' +
-                    view +
-                    '<div class="cat-note">' + note + '</div>' +
-                    '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Barang Terjual ' + escapeHtml(label) + ' &ndash; by Tipe (Semua Toko' + (state.selectedStore ? ' / filter: ' + escapeHtml(state.selectedStore) : '') + ')</span><span style="display:flex;gap:6px;align-items:center;">' + btn + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + '<h4>🏷️ BY TIPE (BARANG TERJUAL)</h4>' + renderCategoryTypeView(d, cat) + '<div class="cat-note">Barang dikelompokkan berdasarkan kolom nama tipe/barang di Master Data (mengikuti filter toko &amp; tanggal yang aktif). Kontribusi = porsi value tipe terhadap total kategori ini.</div>' + '</div></div>';
             }
 
             function renderCategoryDetailStore(d) {
-                function renderCategoryStoreCards(rows) {
-                    if (!rows.length)
-                        return '<div class="cat-hint">Belum ada toko untuk kategori dan filter channel ini.</div>';
-
-                    const targetTotal = rows.reduce((sum, row) => sum + (row.pTarget || 0), 0);
-                    const actualTotal = rows.reduce((sum, row) => sum + row.omzet, 0);
-                    const compareTotal = rows.reduce((sum, row) => sum + row.estVal, 0);
-                    const qtyTotal = rows.reduce((sum, row) => sum + row.qty, 0);
-                    const estQtyTotal = rows.reduce((sum, row) => sum + row.estQty, 0);
-                    const totalGap = actualTotal - targetTotal;
-                    const achievement = targetTotal > 0 ? compareTotal / targetTotal * 100 : null;
-                    const gapLabel = totalGap < 0 ? '(' + fmt(-totalGap) + ')' : fmt(totalGap);
-                    const summary = '<div class="cat-store-summary">' +
-                        '<div class="cat-store-summary-item"><span>Achievement</span><strong>' + fmtPct(achievement) + '</strong><small>' + escapeHtml(periodCompareLabel()) + ' vs target</small></div>' +
-                        '<div class="cat-store-summary-item"><span>MTD Value</span><strong>' + fmt(actualTotal) + '</strong><small>Qty ' + fmt(qtyTotal) + '</small></div>' +
-                        '<div class="cat-store-summary-item"><span>' + escapeHtml(periodCompareLabel()) + ' Value</span><strong>' + fmt(compareTotal) + '</strong><small>Qty ' + fmt(estQtyTotal) + '</small></div>' +
-                        '<div class="cat-store-summary-item"><span>Gap vs Target</span><strong class="' + (totalGap >= 0 ? 'positive' : 'negative') + '">' + gapLabel + '</strong><small>Target periode ' + fmt(targetTotal) + '</small></div>' +
-                        '</div>';
-
-                    function sortedRows(list) {
-                        const sort = cat === 'Device' ? state.catSort : null;
-                        if (!sort)
-                            return list.slice().sort((a, b) => (cat === 'Accessories' || cat === 'Repair Contract' || cat === 'Operator')
-                                ? a.name.localeCompare(b.name, 'id')
-                                : b.omzet - a.omzet);
-                        const keyOf = {
-                            pct: row => row.hasTarget ? row.pct : null,
-                            omzet: row => row.omzet,
-                            qty: row => row.qty
-                        }[sort.col];
-                        if (!keyOf)
-                            return list.slice();
-                        const sign = sort.dir === 'asc' ? 1 : -1;
-                        return list.slice().sort((a, b) => {
-                            const left = keyOf(a);
-                            const right = keyOf(b);
-                            if (left === null || left === undefined || !isFinite(left))
-                                return right === null || right === undefined || !isFinite(right) ? 0 : 1;
-                            if (right === null || right === undefined || !isFinite(right))
-                                return -1;
-                            return (left - right) * sign;
-                        });
-                    }
-
-                    function sortButton(key, label) {
-                        const active = state.catSort && state.catSort.col === key;
-                        const arrow = active ? (state.catSort.dir === 'asc' ? ' ↑' : ' ↓') : '';
-                        return '<button type="button" class="' + (active ? 'active' : '') + '" onclick="setCatSort(\'' + key + '\')" aria-pressed="' + !!active + '">' + label + arrow + '</button>';
-                    }
-
-                    const sortControls = cat === 'Device'
-                        ? '<div class="cat-store-sort"><span>Urutkan toko:</span>' + sortButton('pct', 'Achievement') + sortButton('omzet', 'Value') + sortButton('qty', 'Qty') + '</div>'
-                        : '';
-
-                    function storeInsights(row) {
-                        if (cat !== 'Accessories' && cat !== 'Repair Contract' && cat !== 'Operator')
-                            return '';
-                        const achv = (d.catAchvByStore || {})[row.achvKey];
-                        if (!achv)
-                            return '';
-                        const values = pivPv(achv);
-                        const items = [];
-                        if (cat === 'Accessories') {
-                            items.push(['AR Aksesoris', fmtPct(values.ar)], ['SoB', fmtPct(values.sob)], ['Medpoin', fmt(values.mq) + ' pcs']);
-                        } else if (cat === 'Repair Contract') {
-                            items.push(['AR Boltech', fmtPct(values.ar)], ['SoB', fmtPct(values.sob)], ['Lost RC', fmt(Math.max(0, values.dq - values.cq))]);
-                            const mix = [values.y1, values.y2, values.y3].map((qty, index) => qty > 0 ? (index + 1) + ' thn ' + fmt(qty) : '').filter(Boolean);
-                            if (mix.length)
-                                items.push(['Mix RC', mix.join(' · ')]);
-                        } else {
-                            items.push(['AR Operator', fmtPct(values.ar)], ['SoB Operator', fmtPct(values.sob)], ['Vidio Lite', fmt(values.vlq) + ' pcs']);
-                            const vidioRate = state.vlMode === 'adj' ? values.vlp2 : values.vlp;
-                            if (vidioRate !== null && vidioRate !== undefined)
-                                items.push(['Vidio Lite %', fmtPct(vidioRate)]);
-                        }
-                        return '<div class="cat-store-insights">' + items.map(([label, value]) => '<span>' + escapeHtml(label) + ' · ' + escapeHtml(value) + '</span>').join('') + '</div>';
-                    }
-
-                    function storeCard(row) {
-                        const active = row.achvKey === state.catDetailStore;
-                        const gap = row.omzet - row.pTarget;
-                        const gapText = !row.hasTarget ? '-' : gap < 0 ? '(' + fmt(-gap) + ')' : fmt(gap);
-                        const scoreClass = !row.hasTarget ? 'na' : row.pct >= 100 ? 'good' : row.pct >= 70 ? 'mid' : 'low';
-                        const progressWidth = row.hasTarget && isFinite(row.pct) ? Math.min(100, Math.max(0, row.pct)) : 0;
-                        const compareLabel = periodCompareLabel();
-                        return '<article class="cat-store-card' + (active ? ' is-active' : '') + '">' +
-                            '<button type="button" class="cat-store-card-main" data-store-code="' + escapeHtml(row.achvKey) + '" onclick="selectCatDetailStore(this.dataset.storeCode)" aria-expanded="' + active + '" aria-label="' + (active ? 'Tutup' : 'Lihat') + ' pencapaian ERO ' + escapeHtml(row.name) + '">' +
-                            '<div class="cat-store-card-top"><div><span class="cat-store-channel">' + escapeHtml(chainOfStore(row.name)) + '</span><h5 class="cat-store-name">' + escapeHtml(row.name) + '</h5></div>' +
-                            '<div class="cat-store-score ' + scoreClass + '"><strong>' + fmtPct(row.hasTarget ? row.pct : null) + '</strong><small>' + escapeHtml(compareLabel) + '</small></div></div>' +
-                            '<div class="cat-store-progress"><span style="width:' + progressWidth + '%"></span></div>' +
-                            '<div class="cat-store-metrics">' +
-                            '<div class="cat-store-metric"><span>MTD Value</span><strong>' + fmt(row.omzet) + '</strong></div>' +
-                            '<div class="cat-store-metric"><span>Target periode</span><strong>' + (row.hasTarget ? fmt(row.pTarget) : '-') + '</strong></div>' +
-                            '<div class="cat-store-metric"><span>' + escapeHtml(compareLabel) + ' Value</span><strong>' + fmt(row.estVal) + '</strong></div>' +
-                            '<div class="cat-store-metric"><span>Gap</span><strong class="' + (gap >= 0 ? 'positive' : 'negative') + '">' + gapText + '</strong></div></div>' +
-                            '<div class="cat-store-meta"><span>Qty ' + fmt(row.qty) + '</span><span>' + escapeHtml(compareLabel) + ' Qty ' + fmt(row.estQty) + '</span><span>Kontribusi ' + fmtPct(row.share) + '</span></div>' +
-                            storeInsights(row) +
-                            '<div class="cat-store-open"><span>' + (active ? 'Detail ERO terbuka' : 'Lihat pencapaian ERO') + '</span><span>' + (active ? '▲' : '▼') + '</span></div></button>' +
-                            (canEditTargets() ? '<div class="cat-store-target-edit"><span>Target bulanan</span>' + editableNum(row.target, true, 'catStore', row.ovKey) + '</div>' : '') +
-                            (active ? '<div class="cat-store-expanded">' + eroHtml + '</div>' : '') +
-                            '</article>';
-                    }
-
-                    function renderGroup(list, label) {
-                        const sorted = sortedRows(list);
-                        const groupValue = list.reduce((sum, row) => sum + row.omzet, 0);
-                        const heading = label
-                            ? '<div class="cat-store-group-heading"><span>' + label + '</span><small>' + list.length + ' toko · MTD ' + fmt(groupValue) + '</small></div>'
-                            : '';
-                        return heading + '<div class="cat-store-grid">' + sorted.map(storeCard).join('') + '</div>';
-                    }
-
-                    const groups = racingGroupByArea(rows, row => row.name);
-                    const groupedCards = groups
-                        ? groups.map(group => renderGroup(group.idx.map(index => rows[index]), racingAreaLabel(group))).join('')
-                        : renderGroup(rows, '');
-                    return summary + sortControls + groupedCards;
-                }
-
                 const cat = state.catDetailKey;
                 if (!cat || !d.categories.includes(cat))
                     return '';
@@ -59777,16 +59087,8 @@
                 const arNote = cat === 'Accessories' ? ' AR Aksesoris = Qty Accessories (hanya transaksi bernilai &gt; Rp10.000) &divide; Qty Device. SOB Aksesoris = value Accessories (semua transaksi) &divide; value semua kategori (hijau &ge;6% = target tercapai, merah &lt;6%). Warna AR Aksesoris: hijau &ge;150%, kuning &ge;100%, merah &lt;100%. Tampilan by Store: kolom Qty &amp; Value Device saja; Medpoin = tipe aksesoris Medpoin (value dari total_nett_amount_with_tax).' : (cat === 'Operator' ? ' Tampilan by Store Operator: Ar = Qty Operator &divide; Qty Device, SoB = Value Operator &divide; Value Device (Operator = hanya Indosat, XL, Telkomsel; Value Operator = kolom price). Warna Ar: hijau &ge;25%, kuning &ge;20%, merah &lt;20% (sama dengan Repair Contract). Warna SoB: hijau &ge;50%, kuning &ge;20%, merah &lt;20%.' : cat === 'Repair Contract' ? ' AR Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE). Warna AR Boltech: hijau &ge;25%, kuning &ge;20%, merah &lt;20%.' + (state.catRcTakeOut ? ' <b>Take out borongan aktif:</b> unit Device dan CE pada invoice yang berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR/SoB. Repair Contract pada invoice tsb tetap dihitung.' : '') : '');
                 const subTop = (cat === 'Accessories' && state.catStoreSub === 'top');
                 const subType = state.catStoreSub === 'type';
-                const subBrand = state.catStoreSub === 'brand';
                 const subBulk = (cat === 'Repair Contract' && state.catRcTakeOut && state.catStoreSub === 'bulk');
-                const subTabs = selStore ? ('<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 6px;"><span style="font-weight:800;font-size:11px;color:var(--green);">' + escapeHtml(selStore.site_desc) + '</span>' +
-                    '<button class="pv-btn' + ((subType || subBrand || subTop || subBulk) ? '' : ' on') + '" onclick="setCatStoreSub(\'ero\')">👤 By ERO (Sales / SPG)</button>' +
-                    '<button class="pv-btn' + (subBrand ? ' on' : '') + '" onclick="setCatStoreSub(\'brand\')">🏷️ By Brand</button>' +
-                    '<button class="pv-btn' + (subType ? ' on' : '') + '" onclick="setCatStoreSub(\'type\')">📦 By Tipe Terjual</button>' +
-                    (cat === 'Repair Contract' && state.catRcTakeOut ? '<button class="pv-btn' + (subBulk ? ' on' : '') + '" onclick="setCatStoreSub(\'bulk\')" title="No invoice borongan (&ge;3 unit Device) yang di-take out di toko ini beserta barang yang dijual">🚫 Invoice Take Out</button>' : '') +
-                    (cat === 'Accessories' ? '<button class="pv-btn' + (subTop ? ' on' : '') + '" onclick="setCatStoreSub(\'top\')" title="10 tipe barang Accessories paling banyak terjual di toko ini">🏅 Top 10 by Tipe</button>' : '') +
-                    ((subType || subBrand || subTop || subBulk) ? '' : '<span style="font-size:10px;color:var(--muted);">👆 Klik nama ERO untuk lihat tipe yang dijual di kategori ini</span>') +
-                    '</div>') : '';
+                const subTabs = selStore ? ('<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 6px;"><span style="font-weight:800;font-size:11px;color:var(--green);">' + escapeHtml(selStore.site_desc) + '</span>' + '<button class="pv-btn' + ((subType || subTop || subBulk) ? '' : ' on') + '" onclick="setCatStoreSub(\'ero\')">👤 By ERO (Sales / SPG)</button>' + '<button class="pv-btn' + (subType ? ' on' : '') + '" onclick="setCatStoreSub(\'type\')">🏷️ By Tipe (Barang Terjual)</button>' + (cat === 'Repair Contract' && state.catRcTakeOut ? '<button class="pv-btn' + (subBulk ? ' on' : '') + '" onclick="setCatStoreSub(\'bulk\')" title="No invoice borongan (&ge;3 unit Device) yang di-take out di toko ini beserta barang yang dijual">🚫 Invoice Take Out</button>' : '') + (cat === 'Accessories' ? '<button class="pv-btn' + (subTop ? ' on' : '') + '" onclick="setCatStoreSub(\'top\')" title="10 tipe barang Accessories paling banyak terjual di toko ini">🏅 Top 10 by Tipe</button>' : '') + ((subType || subTop || subBulk) ? '' : '<span style="font-size:10px;color:var(--muted);">👆 Klik nama ERO untuk lihat tipe yang dijual di kategori ini</span>') + '</div>') : '';
                 // Repair Contract: By ERO tampil seperti Tabel Pivot (Device Qty/Value | Repair Contract Qty/Value | Ar | SoB) + kolom Lost
                 // (Lost = unit Device yang terjual tanpa Repair Contract = Qty Device - Qty Repair Contract, minimal 0).
                 function rcEroPivotHtml() {
@@ -59856,24 +59158,128 @@
                         name: 'TOTAL ' + selStore.site_desc
                     }), 'pv-total') + '</tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Lost RC = (Qty Device + Qty CE) &minus; Qty Repair Contract. Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. SoB = Value Repair Contract &divide; Value Device.' + rcIncNote() + '</div>';
                 }
-                const eroHtml = selStore ? '<div class="cat-ero-box" style="margin:4px 0 0 10px;padding:6px 0 2px 10px;border-left:3px solid var(--green);border-top:0;">' + subTabs +
-                    (subBulk ? renderRcBulkInvoices(d, selStore) :
-                        subTop ? renderStoreTop10(d, selStore) :
-                            subBrand ? renderCategoryBrandView(d, cat, selStore) :
-                                subType ? renderCategoryTypeView(d, cat, selStore) :
-                                    (cat === 'Accessories' || cat === 'Operator') ? eroPivotHtml() :
-                                        (cat === 'Repair Contract') ? rcEroPivotHtml() :
-                                            eroRows.length ? tbl(eroRows, 'Nama Sales', false, {}, (d.catAchvByStore || {})[selStore.site_code], true, false, selTotalOmzet, selTotalQty) :
-                                                '<div class="cat-hint">Belum ada data sales untuk toko ini di rentang tanggal terpilih.</div>') +
-                    '</div>' : '';
-                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Pencapaian ' + escapeHtml(label) + ' &ndash; by Store' + (selStore ? ' &rsaquo; by ERO' : '') + (cat === 'Repair Contract' && state.catRcTakeOut ? ' <span style="color:var(--yellow);font-size:.8em;">&middot; tanpa invoice borongan (&ge;3 HP)</span>' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.rcSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcSim()" title="Simulasi: Qty & Value Repair Contract yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)">\uD83C\uDFAF Simulasi AR</span>' : '') + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.catRcTakeOut ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcTakeOut()" title="Take out borongan: unit Device & CE pada invoice berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR Repair Contract (RC tetap dihitung)' + (state.catRcTakeOut ? ' (AKTIF - klik untuk matikan)' : '') + '">🚫</span>' : '') + ((cat === 'Accessories' || cat === 'Operator') ? '<span class="x" style="border:1px solid var(--border);' + (state.catSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleCatSim()" title="' + (cat === 'Operator' ? 'Simulasi: Qty & Value Operator yang dibutuhkan untuk mencapai Target Value (bisa pilih By Store / By TSH)' : 'Simulasi: Qty & Value Accessories yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)') + '">\uD83C\uDFAF Simulasi ' + (cat === 'Operator' ? 'Value' : 'AR') + '</span>' : '') + (cat === 'Operator' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatOperator()" title="Racing Operator (XL / Indosat / Telkomsel) per toko">🏁 Racing</span>' : '') + (RACING_CAT_KEY[cat] && state.raw ? '<span class="x" style="border:1px solid var(--border);" onclick="openRacing(\'' + RACING_CAT_KEY[cat] + '\',\'' + cat + '\')" title="Pencapaian Racing TecProtec by Store">🏁 Racing TecProtec</span>' : '') + (cat === 'Accessories' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatTop()" title="Top 15 barang Accessories paling banyak terjual">🏅 Top 15</span>' : '') + (hasCatPivot(cat) ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatPivot(\'' + catPivotModeOf(cat) + '\',null,\'' + cat + '\')" title="Tampilkan sebagai tabel pivot Store + ERO">📊 By ERO</span>' : '') + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (cat === 'Repair Contract' && state.rcSimOn ? rcSimHtml(d) : '') + ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn ? catSimHtml(d, cat, storeRows) : '') + ((cat === 'Repair Contract' && state.rcSimOn) || ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn) ? '' : (function() {
-                    const controls = '<div class="pv-ctl">' + channelFilter +
-                        (cat === 'Operator' ? '<span style="font-size:11px;color:var(--muted);">Vidio Lite:</span><button class="pv-btn' + (state.vlMode !== 'adj' ? ' on' : '') + '" onclick="setVlMode(\'real\')" title="Qty Vidio Lite / Qty Device (semua unit Device, Tablet ikut)">Real</button><button class="pv-btn' + (state.vlMode === 'adj' ? ' on' : '') + '" onclick="setVlMode(\'adj\')" title="Tablet di-take out; 1 invoice berisi lebih dari 1 Device tetap dihitung 1">Tanpa Tablet &amp; 1 invoice = 1</button>' : '') +
-                        ((state.locked || cat === 'Accessories' || cat === 'Operator' || cat === 'Repair Contract') ? '' : '<button class="pv-btn' + (state.editing ? ' on' : '') + '" onclick="toggleEditing()">' + (state.editing ? '✓ Selesai Isi Target' : '✎ Isi / Edit Target per Toko') + '</button>') +
-                        (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--yellow);">Target hanya bisa diedit saat rentang dalam 1 bulan</span>' : '') +
-                        (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && !isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--muted);">Kosongkan kolom untuk kembali ke perkiraan otomatis</span>' : '') +
+                const eroHtml = selStore ? '<div class="cat-ero-box" style="margin:4px 0 0 10px;padding:6px 0 2px 10px;border-left:3px solid var(--green);border-top:0;">' + subTabs + (subBulk ? renderRcBulkInvoices(d, selStore) : subTop ? renderStoreTop10(d, selStore) : subType ? renderCategoryTypeView(d, cat, selStore) : (cat === 'Accessories' || cat === 'Operator') ? eroPivotHtml() : (cat === 'Repair Contract') ? rcEroPivotHtml() : eroRows.length ? tbl(eroRows, 'Nama Sales', false, {}, (d.catAchvByStore || {})[selStore.site_code], true, false, selTotalOmzet, selTotalQty) : '<div class="cat-hint">Belum ada data sales untuk toko ini di rentang tanggal terpilih.</div>') + '</div>' : '';
+                function renderCategoryStoreCards(rows) {
+                    if (!rows.length)
+                        return '<div class="cat-hint">Belum ada toko untuk kategori dan filter channel ini.</div>';
+
+                    const targetTotal = rows.reduce((sum, row) => sum + (row.pTarget || 0), 0);
+                    const actualTotal = rows.reduce((sum, row) => sum + row.omzet, 0);
+                    const compareTotal = rows.reduce((sum, row) => sum + row.estVal, 0);
+                    const qtyTotal = rows.reduce((sum, row) => sum + row.qty, 0);
+                    const estQtyTotal = rows.reduce((sum, row) => sum + row.estQty, 0);
+                    const totalGap = actualTotal - targetTotal;
+                    const achievement = targetTotal > 0 ? compareTotal / targetTotal * 100 : null;
+                    const gapLabel = totalGap < 0 ? '(' + fmt(-totalGap) + ')' : fmt(totalGap);
+                    const summary = '<div class="cat-store-summary">' +
+                        '<div class="cat-store-summary-item"><span>Achievement</span><strong>' + fmtPct(achievement) + '</strong><small>' + escapeHtml(periodCompareLabel()) + ' vs target</small></div>' +
+                        '<div class="cat-store-summary-item"><span>MTD Value</span><strong>' + fmt(actualTotal) + '</strong><small>Qty ' + fmt(qtyTotal) + '</small></div>' +
+                        '<div class="cat-store-summary-item"><span>' + escapeHtml(periodCompareLabel()) + ' Value</span><strong>' + fmt(compareTotal) + '</strong><small>Qty ' + fmt(estQtyTotal) + '</small></div>' +
+                        '<div class="cat-store-summary-item"><span>Gap vs Target</span><strong class="' + (totalGap >= 0 ? 'positive' : 'negative') + '">' + gapLabel + '</strong><small>Target periode ' + fmt(targetTotal) + '</small></div>' +
                         '</div>';
-                    return categoryDetailSubmenu() + '<h4>🏬 BY STORE</h4>' + controls + renderCategoryStoreCards(storeRows) + (selStore ? '' : eroHtml);
+
+                    function sortedRows(list) {
+                        const sort = cat === 'Device' ? state.catSort : null;
+                        if (!sort)
+                            return list.slice().sort((a, b) => (cat === 'Accessories' || cat === 'Repair Contract' || cat === 'Operator')
+                                ? a.name.localeCompare(b.name, 'id')
+                                : b.omzet - a.omzet);
+                        const keyOf = {
+                            pct: row => row.hasTarget ? row.pct : null,
+                            omzet: row => row.omzet,
+                            qty: row => row.qty
+                        }[sort.col];
+                        if (!keyOf)
+                            return list.slice();
+                        const sign = sort.dir === 'asc' ? 1 : -1;
+                        return list.slice().sort((a, b) => {
+                            const left = keyOf(a);
+                            const right = keyOf(b);
+                            if (left === null || left === undefined || !isFinite(left))
+                                return right === null || right === undefined || !isFinite(right) ? 0 : 1;
+                            if (right === null || right === undefined || !isFinite(right))
+                                return -1;
+                            return (left - right) * sign;
+                        });
+                    }
+
+                    function sortButton(key, label) {
+                        const active = state.catSort && state.catSort.col === key;
+                        const arrow = active ? (state.catSort.dir === 'asc' ? ' ↑' : ' ↓') : '';
+                        return '<button type="button" class="' + (active ? 'active' : '') + '" onclick="setCatSort(\'' + key + '\')" aria-pressed="' + !!active + '">' + label + arrow + '</button>';
+                    }
+                    const sortControls = cat === 'Device'
+                        ? '<div class="cat-store-sort"><span>Urutkan toko:</span>' + sortButton('pct', 'Achievement') + sortButton('omzet', 'Value') + sortButton('qty', 'Qty') + '</div>'
+                        : '';
+
+                    function storeInsights(row) {
+                        if (cat !== 'Accessories' && cat !== 'Repair Contract' && cat !== 'Operator')
+                            return '';
+                        const achv = (d.catAchvByStore || {})[row.achvKey];
+                        if (!achv)
+                            return '';
+                        const values = pivPv(achv);
+                        const items = [];
+                        if (cat === 'Accessories') {
+                            items.push(['AR Aksesoris', fmtPct(values.ar)], ['SoB', fmtPct(values.sob)], ['Medpoin', fmt(values.mq) + ' pcs']);
+                        } else if (cat === 'Repair Contract') {
+                            items.push(['AR Boltech', fmtPct(values.ar)], ['SoB', fmtPct(values.sob)], ['Lost RC', fmt(Math.max(0, values.dq - values.cq))]);
+                            const mix = [values.y1, values.y2, values.y3].map((qty, index) => qty > 0 ? (index + 1) + ' thn ' + fmt(qty) : '').filter(Boolean);
+                            if (mix.length)
+                                items.push(['Mix RC', mix.join(' · ')]);
+                        } else {
+                            items.push(['AR Operator', fmtPct(values.ar)], ['SoB Operator', fmtPct(values.sob)], ['Vidio Lite', fmt(values.vlq) + ' pcs']);
+                            const vidioRate = state.vlMode === 'adj' ? values.vlp2 : values.vlp;
+                            if (vidioRate !== null && vidioRate !== undefined)
+                                items.push(['Vidio Lite %', fmtPct(vidioRate)]);
+                        }
+                        return '<div class="cat-store-insights">' + items.map(([label, value]) => '<span>' + escapeHtml(label) + ' · ' + escapeHtml(value) + '</span>').join('') + '</div>';
+                    }
+
+                    function storeCard(row) {
+                        const active = row.achvKey === state.catDetailStore;
+                        const gap = row.omzet - row.pTarget;
+                        const gapText = !row.hasTarget ? '-' : gap < 0 ? '(' + fmt(-gap) + ')' : fmt(gap);
+                        const scoreClass = !row.hasTarget ? 'na' : row.pct >= 100 ? 'good' : row.pct >= 70 ? 'mid' : 'low';
+                        const progressWidth = row.hasTarget && isFinite(row.pct) ? Math.min(100, Math.max(0, row.pct)) : 0;
+                        const compareLabel = periodCompareLabel();
+                        const storeCode = escapeHtml(row.achvKey);
+                        return '<article class="cat-store-card' + (active ? ' is-active' : '') + '">' +
+                            '<button type="button" class="cat-store-card-main" data-store-code="' + storeCode + '" onclick="selectCatDetailStore(this.dataset.storeCode)" aria-expanded="' + active + '" aria-label="' + (active ? 'Tutup' : 'Lihat') + ' pencapaian ERO ' + escapeHtml(row.name) + '">' +
+                            '<div class="cat-store-card-top"><div><span class="cat-store-channel">' + escapeHtml(chainOfStore(row.name)) + '</span><h5 class="cat-store-name">' + escapeHtml(row.name) + '</h5></div>' +
+                            '<div class="cat-store-score ' + scoreClass + '"><strong>' + fmtPct(row.hasTarget ? row.pct : null) + '</strong><small>' + escapeHtml(compareLabel) + '</small></div></div>' +
+                            '<div class="cat-store-progress"><span style="width:' + progressWidth + '%"></span></div>' +
+                            '<div class="cat-store-metrics">' +
+                            '<div class="cat-store-metric"><span>MTD Value</span><strong>' + fmt(row.omzet) + '</strong></div>' +
+                            '<div class="cat-store-metric"><span>Target periode</span><strong>' + (row.hasTarget ? fmt(row.pTarget) : '-') + '</strong></div>' +
+                            '<div class="cat-store-metric"><span>' + escapeHtml(compareLabel) + ' Value</span><strong>' + fmt(row.estVal) + '</strong></div>' +
+                            '<div class="cat-store-metric"><span>Gap</span><strong class="' + (gap >= 0 ? 'positive' : 'negative') + '">' + gapText + '</strong></div></div>' +
+                            '<div class="cat-store-meta"><span>Qty ' + fmt(row.qty) + '</span><span>' + escapeHtml(compareLabel) + ' Qty ' + fmt(row.estQty) + '</span><span>Kontribusi ' + fmtPct(row.share) + '</span></div>' +
+                            storeInsights(row) +
+                            '<div class="cat-store-open"><span>' + (active ? 'Detail ERO terbuka' : 'Lihat pencapaian ERO') + '</span><span>' + (active ? '▲' : '▼') + '</span></div></button>' +
+                            (canEditTargets() ? '<div class="cat-store-target-edit"><span>Target bulanan</span>' + editableNum(row.target, true, 'catStore', row.ovKey) + '</div>' : '') +
+                            (active ? '<div class="cat-store-expanded">' + eroHtml + '</div>' : '') +
+                            '</article>';
+                    }
+
+                    function renderGroup(list, label) {
+                        const sorted = sortedRows(list);
+                        const groupValue = list.reduce((sum, row) => sum + row.omzet, 0);
+                        const heading = label
+                            ? '<div class="cat-store-group-heading"><span>' + label + '</span><small>' + list.length + ' toko · MTD ' + fmt(groupValue) + '</small></div>'
+                            : '';
+                        return heading + '<div class="cat-store-grid">' + sorted.map(storeCard).join('') + '</div>';
+                    }
+
+                    const groups = racingGroupByArea(rows, row => row.name);
+                    const groupedCards = groups
+                        ? groups.map(group => renderGroup(group.idx.map(index => rows[index]), racingAreaLabel(group))).join('')
+                        : renderGroup(rows, '');
+                    return summary + sortControls + groupedCards;
+                }
+                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Pencapaian ' + escapeHtml(label) + ' &ndash; by Store' + (selStore ? ' &rsaquo; by ERO' : '') + (cat === 'Repair Contract' && state.catRcTakeOut ? ' <span style="color:var(--yellow);font-size:.8em;">&middot; tanpa invoice borongan (&ge;3 HP)</span>' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.rcSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcSim()" title="Simulasi: Qty & Value Repair Contract yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)">\uD83C\uDFAF Simulasi AR</span>' : '') + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.catRcTakeOut ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcTakeOut()" title="Take out borongan: unit Device & CE pada invoice berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR Repair Contract (RC tetap dihitung)' + (state.catRcTakeOut ? ' (AKTIF - klik untuk matikan)' : '') + '">🚫</span>' : '') + ((cat === 'Accessories' || cat === 'Operator') ? '<span class="x" style="border:1px solid var(--border);' + (state.catSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleCatSim()" title="' + (cat === 'Operator' ? 'Simulasi: Qty & Value Operator yang dibutuhkan untuk mencapai Target Value (bisa pilih By Store / By TSH)' : 'Simulasi: Qty & Value Accessories yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)') + '">\uD83C\uDFAF Simulasi ' + (cat === 'Operator' ? 'Value' : 'AR') + '</span>' : '') + (cat === 'Operator' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatOperator()" title="Racing Operator (XL / Indosat / Telkomsel) per toko">🏁 Racing</span>' : '') + (RACING_CAT_KEY[cat] && state.raw && state.raw.racing ? '<span class="x" style="border:1px solid var(--border);" onclick="openRacing(\'' + RACING_CAT_KEY[cat] + '\',\'' + cat + '\')" title="Pencapaian racing by Store">🏁 Racing</span>' : '') + (cat === 'Accessories' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatTop()" title="Top 15 barang Accessories paling banyak terjual">🏅 Top 15</span>' : '') + (hasCatPivot(cat) ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatPivot(\'' + catPivotModeOf(cat) + '\',null,\'' + cat + '\')" title="Tampilkan sebagai tabel pivot Store + ERO">📊 By ERO</span>' : '') + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (cat === 'Repair Contract' && state.rcSimOn ? rcSimHtml(d) : '') + ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn ? catSimHtml(d, cat, storeRows) : '') + ((cat === 'Repair Contract' && state.rcSimOn) || ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn) ? '' : (function() {
+                    const controls = '<div class="pv-ctl">' + channelFilter + (cat === 'Operator' ? '<span style="font-size:11px;color:var(--muted);">Vidio Lite:</span><button class="pv-btn' + (state.vlMode !== 'adj' ? ' on' : '') + '" onclick="setVlMode(\'real\')" title="Qty Vidio Lite / Qty Device (semua unit Device, Tablet ikut)">Real</button><button class="pv-btn' + (state.vlMode === 'adj' ? ' on' : '') + '" onclick="setVlMode(\'adj\')" title="Tablet di-take out; 1 invoice berisi lebih dari 1 Device tetap dihitung 1">Tanpa Tablet &amp; 1 invoice = 1</button>' : '') + ((state.locked || cat === 'Accessories' || cat === 'Operator' || cat === 'Repair Contract') ? '' : '<button class="pv-btn' + (state.editing ? ' on' : '') + '" onclick="toggleEditing()">' + (state.editing ? '✓ Selesai Isi Target' : '✎ Isi / Edit Target per Toko') + '</button>') + (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--yellow);">Target hanya bisa diedit saat rentang dalam 1 bulan</span>' : '') + (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && !isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--muted);">Kosongkan kolom untuk kembali ke perkiraan otomatis</span>' : '') + '</div>';
+                    return '<h4>🏬 BY STORE</h4>' + controls + renderCategoryStoreCards(storeRows) + (selStore ? '' : eroHtml);
                 }
                 )()) + '</div></div>';
             }
@@ -60430,7 +59836,8 @@
                 rate: 8
             }];
             function rcIncInfo(d, store) {
-                const t = boltechTargetForStore(store).v;
+                const rc = state.raw && state.raw.racing;
+                const t = rc && ((rc.stores[store.site_desc] || rc.stores[store.site_code] || {}).boltech || {}).v || 0;
                 const proj = isProjectionMode();
                 const target = t * (proj ? 1 : ((d.periodCalDays || 1) / (d.dim || 1)));
                 const f = (proj && d.projectionDays > 0) ? d.dim / d.projectionDays : 1;
@@ -60465,7 +59872,7 @@
             function rcTgtTd(t) {
                 return '<td style="font-weight:800;">' + ((t !== null && t !== undefined && t > 0) ? Math.round(t).toLocaleString('en-US') : '-') + '</td>';
             }
-            const RC_TGT_TH = '<th rowspan="2" title="Target Value Boltech toko dari Template TS2, sheet Target Operator, kolom BOLTECH; fallback sheet Target Racing">Target</th>';
+            const RC_TGT_TH = '<th rowspan="2" title="Target Value Boltech toko (sheet Target Racing); baris ERO memakai target toko yang sama">Target</th>';
             const RC_EST_TH = '<th rowspan=\"2\" title=\"Estimasi Value Repair Contract = Value RC aktual / hari berjalan x jumlah hari bulan (mode Bulan Ini); sama dengan aktual pada mode lain\">Estimasi<br>Value</th>';
             function setRcIncShow(v) {
                 state.rcIncShow = !!v;
@@ -60487,7 +59894,7 @@
                 return '<td>' + (isStoreRow ? rcIncPct(inc && inc.ach) : '') + '</td><td style="font-weight:800;">' + rateTxt + '</td><td style="font-weight:800;color:#c2410c;">' + rcIncRp(ins) + '</td>';
             }
             const RC_INC_TH = '<th rowspan="2" style="background:#c2410c;color:#fff;" title="Value Repair Contract (proyeksi) ÷ Target Value Boltech toko">% Ach<br>Revenue</th><th rowspan="2" style="background:#c2410c;color:#fff;">% Insentif</th><th rowspan="2" style="background:#c2410c;color:#fff;" title="Value RC ERO (proyeksi) × % Insentif">Est. Insentif<br>ERO</th>';
-            const RC_INC_NOTE = ' <b>Est. Insentif ERO</b> = Value Repair Contract ERO (diproyeksikan akhir bulan pada mode Bulan Ini) &times; % Insentif. % Insentif ditentukan dari % Ach Revenue toko = Value Repair Contract toko &divide; Target Value Boltech toko dari Template TS2, sheet <b>Target Operator</b>, kolom <b>BOLTECH</b> (fallback sheet Target Racing): 0&ndash;80% = 1,5% &middot; &gt;80&ndash;100% = 3% &middot; &gt;100&ndash;120% = 5% &middot; &gt;120% = 8%. Bila target toko belum diisi, insentif tampil &quot;-&quot;.';
+            const RC_INC_NOTE = ' <b>Est. Insentif ERO</b> = Value Repair Contract ERO (diproyeksikan akhir bulan pada mode Bulan Ini) &times; % Insentif. % Insentif ditentukan dari % Ach Revenue toko = Value Repair Contract toko &divide; Target Value Boltech toko (sheet <b>Target Racing</b>): 0&ndash;80% = 1,5% &middot; &gt;80&ndash;100% = 3% &middot; &gt;100&ndash;120% = 5% &middot; &gt;120% = 8%. Bila target toko belum diisi, insentif tampil &quot;-&quot;.';
             function renderCategoryPivot(d) {
                 if (!state.catPivotOpen)
                     return '';
@@ -60850,8 +60257,7 @@
                 const operatorTargets = raw.operatorTargets;
                 if (operatorTargets) {
                     const target = operatorTargets[nm] || operatorTargets[code] || {};
-                    if (target[groupKey] != null)
-                        return Number(target[groupKey]) || 0;
+                    return Number(target[groupKey]) || 0;
                 }
                 const rc = raw.racing;
                 if (!rc)
@@ -61035,7 +60441,7 @@
                 const hint = anyTarget ? '' : '<div class="cat-hint">ℹ Target per operator per toko belum diisi: klik <b>✎ Isi Target per Operator</b> lalu isi kolom Target (tersimpan otomatis di browser ini). Sebelum diisi, GAP dan % belum bermakna.</div>';
                 const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan. Warna % memakai skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per operator.';
                 const opPanel = (rows.length && !state.opSel) ? '<div class="cat-hint x-note" style="margin-top:6px;">👆 Klik nama toko untuk melihat pencapaian by ERO &amp; barang terjual by Tipe tepat di bawah nama toko tersebut.</div>' : '';
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail racing-operator-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
             }
 
             // Growth (%) nilai saat ini vs bulan lalu; null bila bulan lalu tidak ada datanya (tidak bisa dibagi nol).
@@ -63142,25 +62548,6 @@
                 const gap = q - pp.target;
                 return '<tr><td class="nm" style="font-style:normal;text-transform:none;">&nbsp;&nbsp;&#8627; Samsung A Series (unit)</td><td>' + fmt(pp.target) + '</td><td>' + fmt(q) + '</td><td>-</td><td>' + fmt(pp.compareValue) + '</td><td>' + pill(pp.pct) + '</td><td>' + gapCell(gap, true) + '</td><td>' + dsCell(sisa > 0 ? gap / sisa : null, true) + '</td></tr>';
             }
-            function boltechTargetForStore(store) {
-                const raw = state.raw || {};
-                const operatorTargets = raw.operatorTargets || {};
-                const operatorTarget = operatorTargets[canonStoreName(store.site_desc)] || operatorTargets[store.site_desc] || operatorTargets[store.site_code] || {};
-                const racingStores = (raw.racing && raw.racing.stores) || {};
-                const racingTarget = ((racingStores[store.site_desc] || racingStores[store.site_code] || {}).boltech) || {};
-                return {
-                    v: operatorTarget.Boltech != null ? (Number(operatorTarget.Boltech) || 0) : (Number(racingTarget.v) || 0),
-                    q: operatorTarget.BoltechQty != null ? (Number(operatorTarget.BoltechQty) || 0) : (Number(racingTarget.q) || 0)
-                };
-            }
-            function boltechTargetForArea(fallback) {
-                const operatorTarget = ((state.raw && state.raw.operatorTargets) || {}).__area || {};
-                fallback = fallback || { v: 0, q: 0 };
-                return {
-                    v: operatorTarget.Boltech != null ? (Number(operatorTarget.Boltech) || 0) : (Number(fallback.v) || 0),
-                    q: operatorTarget.BoltechQty != null ? (Number(operatorTarget.BoltechQty) || 0) : (Number(fallback.q) || 0)
-                };
-            }
             function racingCompute(key, d) {
                 const raw = state.raw
                   , rc = raw && (raw.racing || {
@@ -63217,10 +62604,10 @@
                 // Target racing = bulanan penuh (seperti target by Store); bila mode minggu/hari, diprorata sama seperti by Store
                 const tScale = (sameAsStore && !isProjectionMode()) ? ((d.periodCalDays || 1) / (d.dim || 1)) : 1;
                 const rows = stores.map(s => {
-                    const t = key === 'boltech' ? boltechTargetForStore(s) : ((rc.stores[s.site_desc] || rc.stores[s.site_code] || {})[key] || {
+                    const t = (rc.stores[s.site_desc] || rc.stores[s.site_code] || {})[key] || {
                         v: 0,
                         q: 0
-                    });
+                    };
                     return {
                         code: s.site_code,
                         name: s.site_desc,
@@ -63233,14 +62620,13 @@
                 );
                 const sumStoreTv = rows.reduce( (a, r) => a + r.tv, 0)
                   , sumStoreTq = rows.reduce( (a, r) => a + r.tq, 0);
-                const areaTarget = key === 'boltech' ? boltechTargetForArea(rc.area[key]) : (rc.area[key] || {
-                    v: 0,
-                    q: 0
-                });
                 const area0 = (state.selectedArea || state.selectedStore || chainFilterOn()) ? {
                     v: 0,
                     q: 0
-                } : areaTarget;
+                } : (rc.area[key] || {
+                    v: 0,
+                    q: 0
+                });
                 const area = {
                     v: (area0.v || 0) * tScale,
                     q: (area0.q || 0) * tScale
@@ -64169,10 +63555,7 @@
                 }
                 info += '</div>';
                 const noTarget = !c.showV && !c.showQ;
-                const targetHintSource = item.group === 'boltech'
-                    ? 'Template TS2, sheet <b>Target Operator</b> (judul <b>BOLTECH</b>, kolom VALUE / QTY) atau sheet <b>Target Racing</b>'
-                    : 'sheet <b>Target Racing</b> (kolom VALUE / QTY)';
-                const hint = noTarget ? '<div class="cat-hint">ℹ Target racing ' + escapeHtml(item.label) + ' belum diisi di ' + targetHintSource + '. Isi lalu upload ulang file Master Data &mdash; target dan % akan otomatis tampil. Sementara ini hanya capaian aktual yang ditampilkan.</div>' : (c.areaOnly ? '<div class="cat-hint">ℹ Target hanya diisi di baris <b>TARGET AREA (TOTAL)</b> (belum per toko), jadi % dihitung di baris TOTAL saja.</div>' : '');
+                const hint = noTarget ? '<div class="cat-hint">ℹ Target racing ' + escapeHtml(item.label) + ' belum diisi di sheet <b>Target Racing</b> (kolom VALUE / QTY). Isi lalu upload ulang file Master Data &mdash; target dan % akan otomatis tampil. Sementara ini hanya capaian aktual yang ditampilkan.</div>' : (c.areaOnly ? '<div class="cat-hint">ℹ Target hanya diisi di baris <b>TARGET AREA (TOTAL)</b> (belum per toko), jadi % dihitung di baris TOTAL saja.</div>' : '');
                 const lowStyle = 'background:rgba(255,122,92,.22);color:var(--red);';
                 const gapTxt = g => g < 0 ? '(' + fmt(-g) + ')' : fmt(g);
                 const pct = (a, t) => t > 0 ? a / t * 100 : null;
@@ -64253,7 +63636,7 @@
                 const back = state.racingFromBrand ? '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="backFromRacing()" title="Kembali ke Pencapaian by Store">⬅ Pencapaian</span>' : (state.racingFrom ? '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="backFromRacing()" title="Kembali ke rincian kategori">⬅ Rincian</span>' : '');
                 const note = '*Aktual dihitung dari Master Data pada <b>periode racing</b> (tidak terpengaruh filter tanggal dashboard)' + (item.group === 'brand' ? ', hanya penjualan kategori Device brand ' + escapeHtml(item.label) : (item.group === 'operator' ? ', kategori Operator provider ' + escapeHtml(item.label) : ', seluruh kategori Repair Contract (Boltech)')) + '. GAP = Actual &minus; Target (tanda kurung = masih kurang). ' + (showEst ? 'EST % = proyeksi akhir periode (aktual &divide; hari berjalan &times; total hari periode) &divide; target. ' : '') + 'TOTAL target = jumlah target toko; bila target toko kosong dipakai TARGET AREA (TOTAL). Sel % merah = belum 100%.';
                 const noteBrand = (c.byPeriod ? '*Aktual (MTD) dihitung dari Master Data pada <b>periode racing</b> sheet Target Racing (' + fmtDMY(c.start) + ' &ndash; ' + fmtDMY(c.end) + ', data sampai ' + fmtDMY(c.asOf) + '; tidak terpengaruh filter tanggal dashboard), hanya penjualan Device brand ' : '*Aktual (MTD & EST) dihitung SAMA dengan popup Pencapaian by Store: mengikuti filter tanggal dashboard, hanya penjualan Device brand ') + escapeHtml(item.label) + (item.minVal ? ' dengan value transaksi di atas ' + fmt(item.minVal) + ' (Rp 3.000.000 ke atas)' : '') + '. Value = <b>total_nett_amount_exc_tax</b> (tanpa pajak). Target diambil dari sheet <b>Target Racing</b>. ' + (c.hasPeriod ? (c.byPeriod ? 'EST = aktual &divide; hari berjalan &times; total hari periode racing. ' : 'EST = aktual &divide; hari berjalan &times; jumlah hari dalam bulan. ') : '') + (c.showQ && !c.showV ? 'GAP QTY = MTD Qty &minus; Target Qty; % QTY = ' + (c.hasPeriod ? 'EST' : 'Aktual') + ' Qty &divide; Target Qty. TARGET QTY total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). Sel % merah = belum mencapai 100%.' : 'GAP = MTD Value &minus; Target (tanda kurung = masih kurang).' + (c.hasPeriod ? ' % = EST &divide; Target.' : '') + ' TARGET total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). Bila target QTY diisi, kolom TARGET QTY / GAP QTY / % QTY ikut tampil. Sel % merah = belum mencapai 100%.');
-                const noteBolt = '*Target Boltech diutamakan dari Template TS2, sheet <b>Target Operator</b>, kolom <b>BOLTECH</b> (fallback sheet Target Racing). MTD = aktual seluruh kategori Repair Contract pada periode racing (tidak terpengaruh filter tanggal dashboard). ' + (c.hasPeriod ? 'EST = proyeksi akhir periode (aktual &divide; hari berjalan &times; total hari periode). ' : '') + 'GAP = MTD Value &minus; Target (tanda kurung = masih kurang). TARGET total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). AR Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE) pada periode racing; warna: hijau &ge;25%, kuning &ge;20%, merah &lt;20%. Bila target QTY diisi, kolom TARGET QTY / GAP QTY / % QTY ikut tampil. Sel % merah = belum mencapai 100%.';
+                const noteBolt = '*Periode & target racing diambil dari sheet <b>Target Racing</b>; MTD = aktual seluruh kategori Repair Contract (Boltech) pada periode racing (tidak terpengaruh filter tanggal dashboard). ' + (c.hasPeriod ? 'EST = proyeksi akhir periode (aktual &divide; hari berjalan &times; total hari periode). ' : '') + 'GAP = MTD Value &minus; Target (tanda kurung = masih kurang). TARGET total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). AR Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE) pada periode racing; warna: hijau &ge;25%, kuning &ge;20%, merah &lt;20%. Bila target QTY diisi, kolom TARGET QTY / GAP QTY / % QTY ikut tampil. Sel % merah = belum mencapai 100%.';
                 const qtyHint = (item.group === 'brand' && c.showQ && !c.showV) ? '<div class="cat-hint">ℹ Target racing ' + escapeHtml(item.label) + ' dihitung berdasarkan <b>QTY (unit)</b>: TARGET QTY, GAP QTY, dan % QTY memakai jumlah unit terjual' + (c.hasPeriod ? ' (GAP = MTD qty &minus; target; % memakai EST qty)' : '') + '. ' + (state.racingNetRetur ? 'Retur (qty minus) ikut mengurangi capaian.' : 'Retur (qty minus) tidak mengurangi capaian (ubah lewat tombol Retur di bawah).') + '</div>' : '';
                 let samSummitHtml = '';
                 if (item.key === 'b_SAMSUNG') {
@@ -64266,7 +63649,7 @@
                 const inner = samOnly ? (tabsHtml + samSummitHtml) : tabsHtml + info + hint + qtyHint + (item.group === 'brand' ? racingBrandTable(d, c) : (item.group === 'boltech' ? racingBoltechTable(d, c) : '<div class="achv-table-wrap"><table>' + head + '<tbody>' + body + '</tbody>' + foot + '</table></div>'));
                 if (opts.embed)
                     return inner;
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeRacing()">' + '<div class="cat-detail racing-detail" style="max-width:min(1300px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Pencapaian Racing ' + escapeHtml(item.label) + ' &ndash; by Store</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + back + '<span class="x cap-hide" onclick="closeRacing()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (samOnly ? '' : '<h4>🏬 BY STORE</h4>') + inner + '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeRacing()">' + '<div class="cat-detail" style="max-width:min(1300px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Pencapaian Racing ' + escapeHtml(item.label) + ' &ndash; by Store</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + back + '<span class="x cap-hide" onclick="closeRacing()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (samOnly ? '' : '<h4>🏬 BY STORE</h4>') + inner + '</div></div>';
             }
 
             // Tabel "Target, Pencapaian & Estimasi per Brand Device" untuk TOKO YANG DIPILIH (state.selectedStore).
@@ -65417,7 +64800,7 @@
                 const d = computeDerived();
                 if (state.page === 'promo')
                     return renderPromoPage();
-                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d) + renderWeeklyDetail();
+                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d);
             }
 
             /* ============ DOWNLOAD SLIDE SEBAGAI GAMBAR (PNG) ============ */
