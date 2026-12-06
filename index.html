@@ -39276,35 +39276,53 @@
                 font-variant-numeric: tabular-nums;
             }
 
-            /* Garis tabel (grid) seperti tabel Operator/Pivot - berlaku di rincian semua kategori (by Store & by ERO) */
+            /* Rincian kategori ditampilkan sebagai kolom tanpa garis kisi. */
             .cat-detail table:not(.pivot-tbl) {
-                border-collapse: collapse;
+                border: 0;
+                border-collapse: separate;
+                border-spacing: 0 7px;
                 width: 100%;
             }
 
+            .cat-detail table:not(.pivot-tbl) th,
+            .cat-detail table:not(.pivot-tbl) td {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
             .cat-detail table:not(.pivot-tbl) th {
-                border: 1px solid rgba(150,150,150,.75);
-                padding: 5px 7px;
+                padding: 7px 9px;
+                background: transparent;
+                color: var(--muted);
+                font-size: 9px;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+            }
+
+            .cat-detail table:not(.pivot-tbl) tbody tr:not(.ero-expand-row) td:not([style*="background"]) {
+                padding: 8px 9px;
                 background: var(--sub);
             }
 
-            .cat-detail table:not(.pivot-tbl) tbody td {
-                border: 1px solid rgba(150,150,150,.5);
-                padding: 4px 7px;
-            }
-
-            .cat-detail table:not(.pivot-tbl) tfoot td {
-                border: 1px solid rgba(150,150,150,.75);
-                border-top: 1.5px solid rgba(150,150,150,.95);
-                padding: 5px 7px;
+            .cat-detail table:not(.pivot-tbl) tfoot td:not([style*="background"]) {
+                padding: 8px 9px;
                 background: var(--sub);
+                font-weight: 800;
             }
 
             .cat-detail table:not(.pivot-tbl) tr.ero-expand-row>td {
-                border-left: 0;
-                border-right: 0;
-                border-top: 0;
+                background: transparent !important;
                 padding: 0 0 8px 0;
+            }
+
+            .cat-detail table:not(.pivot-tbl) tbody tr:not(.ero-expand-row) td:first-child,
+            .cat-detail table:not(.pivot-tbl) tfoot td:first-child {
+                border-radius: 9px 0 0 9px;
+            }
+
+            .cat-detail table:not(.pivot-tbl) tbody tr:not(.ero-expand-row) td:last-child,
+            .cat-detail table:not(.pivot-tbl) tfoot td:last-child {
+                border-radius: 0 9px 9px 0;
             }
 
             .cat-detail table:not(.pivot-tbl) th.cat-nm,.cat-detail table:not(.pivot-tbl) td.cat-nm {
