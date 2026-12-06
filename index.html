@@ -40886,7 +40886,7 @@
                 max-height: 50px;
                 min-height: 24px;
                 display: grid;
-                grid-template-columns: 54px minmax(0,1fr) 46px;
+                grid-template-columns: 54px minmax(0,1fr) 78px;
                 align-items: center;
                 gap: 8px;
                 font-size: 11px;
@@ -40914,14 +40914,30 @@
             }
 
             .wk-val {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 1px;
                 font-weight: 800;
                 color: var(--text-strong);
                 white-space: nowrap;
             }
 
+            .wk-prev,
+            .wk-delta {
+                font-size: 7.5px;
+                line-height: 1.1;
+            }
+
+            .wk-prev {
+                color: var(--muted);
+                font-weight: 700;
+            }
+
             .wk-foot {
                 display: flex;
                 justify-content: space-between;
+                flex-wrap: wrap;
                 gap: 8px;
                 border-top: 1px solid var(--border);
                 margin-top: 8px;
@@ -40933,6 +40949,30 @@
             .wk-foot b {
                 color: var(--text-strong);
                 font-weight: 800;
+            }
+
+            .week-detail-summary {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+                gap: 8px;
+                margin: 10px 0;
+            }
+
+            .week-detail-tabs {
+                margin: 8px 0;
+            }
+
+            .week-detail-overlay .cat-detail tbody td {
+                padding-top: 6px;
+                padding-bottom: 6px;
+                border-bottom: 0;
+            }
+
+            @media (max-width: 720px) {
+                .wk-row {
+                    grid-template-columns: 48px minmax(0,1fr) 72px;
+                    gap: 6px;
+                }
             }
 
             /* Daily detail: statistik dibuat horizontal (grid) */
@@ -51005,6 +51045,8 @@
                 periodMenuOpen: false,
                 weekSel: null,
                 // minggu yang diklik di slide Weekly Revenue: {mon, from, to, prevFrom, prevTo} - null = tidak ada
+                weekDetail: null,
+                weekDetailView: 'category',
                 dailySelectedDate: null,
                 // tanggal yang sedang dipilih/diklik di chart Daily Sales (null = otomatis pilih hari dgn value terbesar)
                 vlInvOpen: false,
@@ -56157,21 +56199,172 @@
                 syncActiveMonthToRange();
                 render();
             }
+            function openWeekDetail(mon, from, to, week) {
+                state.weekDetail = {
+                    mon: mon,
+                    from: from,
+                    to: to,
+                    week: week
+                };
+                state.weekDetailView = 'category';
+                render();
+            }
+            function closeWeekDetail() {
+                state.weekDetail = null;
+                render();
+            }
+            function setWeekDetailView(view) {
+                state.weekDetailView = (view === 'store' || view === 'ero') ? view : 'category';
+                render();
+            }
+            function filterWeekFromDetail(mon) {
+                state.weekDetail = null;
+                if (state.weekSel && state.weekSel.mon === mon) {
+                    render();
+                    return;
+                }
+                selectWeek(mon);
+            }
+            function weeklyDetailRows(detail, view) {
+                const raw = state.raw;
+                const records = (raw && raw.records) || [];
+                const storeNames = {};
+                (raw && raw.stores || []).forEach(function(store) {
+                    storeNames[store.site_code] = store.site_desc;
+                    storeNames[store.site_desc] = store.site_desc;
+                });
+                const prevFrom = addDaysISO(detail.from, -7);
+                const prevTo = addDaysISO(detail.to, -7);
+                const map = {};
+                records.forEach(function(record) {
+                    if (state.selectedStore && record[1] !== state.selectedStore)
+                        return;
+                    const isCurrent = record[0] >= detail.from && record[0] <= detail.to;
+                    const isPrevious = record[0] >= prevFrom && record[0] <= prevTo;
+                    if (!isCurrent && !isPrevious)
+                        return;
+                    const storeCode = String(record[1] == null ? '' : record[1]);
+                    const storeName = storeNames[storeCode] || storeCode || 'Toko tidak diketahui';
+                    const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                    let key;
+                    let label;
+                    if (view === 'category') {
+                        const category = String(record[2] == null ? '' : record[2]);
+                        key = category || 'Lainnya';
+                        label = CATEGORY_LABEL[category] || category || 'Lainnya';
+                    } else if (view === 'store') {
+                        key = storeCode || storeName;
+                        label = storeName;
+                    } else {
+                        key = storeCode + '\u0001' + eroName;
+                        label = eroName;
+                    }
+                    const row = map[key] || (map[key] = {
+                        key: key,
+                        label: label,
+                        store: storeName,
+                        current: 0,
+                        previous: 0,
+                        currentQty: 0,
+                        previousQty: 0
+                    });
+                    if (isCurrent) {
+                        row.current += Number(record[5]) || 0;
+                        row.currentQty += Number(record[4]) || 0;
+                    } else {
+                        row.previous += Number(record[5]) || 0;
+                        row.previousQty += Number(record[4]) || 0;
+                    }
+                });
+                return Object.keys(map).map(function(key) {
+                    return map[key];
+                }).sort(function(a, b) {
+                    return b.current - a.current || b.previous - a.previous;
+                });
+            }
+            function renderWeeklyDetail() {
+                const detail = state.weekDetail;
+                if (!detail)
+                    return '';
+                const view = state.weekDetailView || 'category';
+                const prevFrom = addDaysISO(detail.from, -7);
+                const prevTo = addDaysISO(detail.to, -7);
+                const rows = weeklyDetailRows(detail, view);
+                const current = rows.reduce(function(sum, row) {
+                    return sum + row.current;
+                }, 0);
+                const previous = rows.reduce(function(sum, row) {
+                    return sum + row.previous;
+                }, 0);
+                const change = current - previous;
+                const growth = previous > 0 ? change / previous * 100 : null;
+                const changeLabel = change < 0 ? 'Kurang Rp ' + fmt(Math.abs(change)) : change > 0 ? 'Lebih Rp ' + fmt(change) : 'Sama';
+                const changeColor = change < 0 ? 'var(--red)' : 'var(--green)';
+                const growthLabel = growth === null ? (current > 0 ? 'Baru' : '-') : (growth >= 0 ? '+' : '') + fmtPct(growth);
+                const tabs = [
+                    ['category', '🏷️ By Category'],
+                    ['store', '🏬 By Store'],
+                    ['ero', '👤 By ERO']
+                ].map(function(tab) {
+                    return '<button class="pv-btn' + (view === tab[0] ? ' on' : '') + '" onclick="setWeekDetailView(\'' + tab[0] + '\')">' + tab[1] + '</button>';
+                }).join('');
+                const labelHead = view === 'category' ? 'Category' : view === 'store' ? 'Store' : 'ERO';
+                const body = rows.map(function(row) {
+                    const delta = row.current - row.previous;
+                    const rowGrowth = row.previous > 0 ? delta / row.previous * 100 : null;
+                    const deltaLabel = delta < 0 ? 'Kurang Rp ' + fmt(Math.abs(delta)) : delta > 0 ? 'Lebih Rp ' + fmt(delta) : 'Sama';
+                    const cells = view === 'ero'
+                        ? '<td>' + escapeHtml(row.store) + '</td><td class="cat-nm">' + escapeHtml(row.label) + '</td>'
+                        : '<td class="cat-nm">' + escapeHtml(row.label) + '</td>';
+                    return '<tr>' + cells +
+                        '<td style="text-align:right;">Rp ' + fmt(row.current) + '</td>' +
+                        '<td style="text-align:right;">Rp ' + fmt(row.previous) + '</td>' +
+                        '<td style="text-align:right;color:' + (delta < 0 ? 'var(--red)' : 'var(--green)') + ';">' + deltaLabel + '</td>' +
+                        '<td style="text-align:right;color:' + (rowGrowth === null ? 'var(--muted)' : rowGrowth >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (rowGrowth === null ? (row.current > 0 ? 'Baru' : '-') : (rowGrowth >= 0 ? '+' : '') + fmtPct(rowGrowth)) + '</td></tr>';
+                }).join('');
+                const title = detail.week || ('Week ' + String(isoWeek(detail.mon)).padStart(2, '0'));
+                return '<div class="cat-overlay week-detail-overlay" onclick="if(event.target===this)closeWeekDetail()">' +
+                    '<div class="cat-detail" style="max-width:min(1100px,98vw);">' +
+                    '<div class="cat-detail-title"><span>📊 Weekly Revenue &rsaquo; ' + escapeHtml(title) + '</span><span style="display:flex;gap:6px;align-items:center;"><button class="pv-btn cap-hide" onclick="filterWeekFromDetail(\'' + detail.mon + '\')">Filter dashboard ke minggu ini</button><span class="x" onclick="closeWeekDetail()" title="Tutup">✕ Tutup</span></span></div>' +
+                    '<div class="week-detail-summary">' +
+                    '<div class="kv-tile"><span class="k">Minggu ini · ' + fmtDMY(detail.from) + ' – ' + fmtDMY(detail.to) + '</span><span class="v">' + fmt(current) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Minggu sebelumnya · ' + fmtDMY(prevFrom) + ' – ' + fmtDMY(prevTo) + '</span><span class="v">' + fmt(previous) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">' + (change < 0 ? 'Kekurangan vs minggu sebelumnya' : 'Kenaikan vs minggu sebelumnya') + '</span><span class="v" style="color:' + changeColor + ';">' + changeLabel + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Growth vs minggu sebelumnya</span><span class="v" style="color:' + (growth === null ? 'var(--muted)' : growth >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + growthLabel + '</span></div>' +
+                    '</div>' +
+                    '<div class="pv-ctl week-detail-tabs" role="group" aria-label="Rincian weekly revenue">' + tabs + '</div>' +
+                    (rows.length ? '<div class="achv-table-wrap"><table><thead><tr>' + (view === 'ero' ? '<th>Store</th><th class="cat-nm">ERO</th>' : '<th class="cat-nm">' + labelHead + '</th>') + '<th>Minggu ini</th><th>Minggu sebelumnya</th><th>Selisih</th><th>Growth</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<div class="empty-note">Tidak ada transaksi di minggu ini maupun minggu sebelumnya.</div>') +
+                    '<div class="cat-note">Perbandingan memakai tanggal yang sama pada minggu sebelumnya (rentang digeser 7 hari ke belakang). Selisih negatif ditampilkan sebagai kekurangan.</div>' +
+                    '</div></div>';
+            }
             function weeklyChartSVG(byWeek) {
                 if (!byWeek.length)
                     return '<div class="empty-state-small">Belum ada data pada filter ini</div>';
                 const max = Math.max(1, ...byWeek.map(w => w.omzet));
                 const total = byWeek.reduce( (a, w) => a + w.omzet, 0);
+                const previousTotal = byWeek.reduce( (a, w) => a + w.prevOmzet, 0);
+                const deltaTotal = total - previousTotal;
+                const growthTotal = previousTotal > 0 ? deltaTotal / previousTotal * 100 : null;
                 const best = byWeek.reduce( (a, w) => w.omzet > a.omzet ? w : a, byWeek[0]);
                 const selMon = state.weekSel ? state.weekSel.mon : null;
                 let rows = '';
                 byWeek.forEach( (w, i) => {
                     const isSel = selMon === w.mon;
                     const color = isSel ? 'var(--blue)' : (i === byWeek.length - 1 ? 'var(--green)' : 'var(--muted-2)');
-                    rows += '<div class="wk-row" style="cursor:pointer;" onclick="selectWeek(\'' + w.mon + '\')" title="' + escapeHtml(w.week) + ' (' + fmtDMY(w.from) + ' - ' + fmtDMY(w.to) + '): ' + fmt(w.omzet) + ' &middot; ' + w.trx + ' transaksi. Klik untuk memfilter dashboard ke minggu ini' + (isSel ? ' (klik lagi untuk kembali)' : '') + '">' + '<span class="wk-lbl"' + (isSel ? ' style="font-weight:800;color:var(--text-strong);"' : '') + '>' + escapeHtml(w.week) + '</span>' + '<span class="wk-track"><span class="wk-fill" style="width:' + Math.max((w.omzet / max) * 100, 1.5) + '%;background:' + color + ';"></span></span>' + '<span class="wk-val">' + fmtJuta(w.omzet) + '</span></div>';
+                    const delta = w.omzet - w.prevOmzet;
+                    const growth = w.prevOmzet > 0 ? delta / w.prevOmzet * 100 : null;
+                    const deltaLabel = delta < 0 ? 'Kurang ' + fmtJuta(Math.abs(delta)) : delta > 0 ? 'Lebih ' + fmtJuta(delta) : 'Sama';
+                    const growthLabel = growth === null ? (w.omzet > 0 ? 'Baru' : '-') : (growth >= 0 ? '+' : '') + pf(growth) + '%';
+                    rows += '<div class="wk-row" role="button" tabindex="0" onclick="openWeekDetail(\'' + w.mon + '\',\'' + w.from + '\',\'' + w.to + '\',this.querySelector(\'.wk-lbl\').textContent)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openWeekDetail(\'' + w.mon + '\',\'' + w.from + '\',\'' + w.to + '\',this.querySelector(\'.wk-lbl\').textContent)}" title="' + escapeHtml(w.week) + ' (' + fmtDMY(w.from) + ' - ' + fmtDMY(w.to) + '): ' + fmt(w.omzet) + ' · minggu sebelumnya ' + fmt(w.prevOmzet) + '. Klik untuk rincian">' +
+                        '<span class="wk-lbl"' + (isSel ? ' style="font-weight:800;color:var(--text-strong);"' : '') + '>' + escapeHtml(w.week) + '</span>' +
+                        '<span class="wk-track"><span class="wk-fill" style="width:' + Math.max((w.omzet / max) * 100, 1.5) + '%;background:' + color + ';"></span></span>' +
+                        '<span class="wk-val"><span>' + fmtJuta(w.omzet) + '</span><small class="wk-prev">Prev ' + fmtJuta(w.prevOmzet) + '</small><small class="wk-delta" style="color:' + (delta < 0 ? 'var(--red)' : 'var(--green)') + ';">' + deltaLabel + ' · ' + growthLabel + '</small></span></div>';
                 }
                 );
-                return '<div class="wk-wrap"><div class="wk-rows">' + rows + '</div>' + '<div class="wk-foot"><span>Total <b>' + fmtJuta(total) + '</b></span><span>Terbaik <b>' + escapeHtml(best.week) + '</b> &middot; ' + fmtJuta(best.omzet) + '</span></div></div>';
+                const totalDelta = deltaTotal < 0 ? 'Kurang ' + fmtJuta(Math.abs(deltaTotal)) : deltaTotal > 0 ? 'Lebih ' + fmtJuta(deltaTotal) : 'Sama';
+                const totalGrowth = growthTotal === null ? (total > 0 ? 'Baru' : '-') : (growthTotal >= 0 ? '+' : '') + pf(growthTotal) + '%';
+                return '<div class="wk-wrap"><div class="wk-rows">' + rows + '</div>' +
+                    '<div class="wk-foot"><span>Total minggu ini <b>' + fmtJuta(total) + '</b></span><span>Minggu sebelumnya <b>' + fmtJuta(previousTotal) + '</b></span><span style="color:' + (deltaTotal < 0 ? 'var(--red)' : 'var(--green)') + ';">' + totalDelta + ' · ' + totalGrowth + '</span><span>Terbaik <b>' + escapeHtml(best.week) + '</b> · ' + fmtJuta(best.omzet) + '</span></div></div>';
             }
             function monthNameShort(m) {
                 return ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][m - 1] || m;
@@ -58001,15 +58194,27 @@
                 // (bukan teks "Week NN") supaya urutan kronologis benar (Week 9 sebelum Week 10) dan tidak tercampur antar tahun.
                 // Saat sebuah minggu diklik (state.weekSel), rentang dashboard menyempit ke minggu itu tapi grafik tetap
                 // menampilkan semua minggu pada rentang sebelumnya; pilihan otomatis batal bila rentang diubah dari filter lain.
-                if (state.weekSel && (state.dateFrom !== state.weekSel.from || state.dateTo !== state.weekSel.to))
+                if (state.weekSel && (state.dateFrom !== state.weekSel.from || state.dateTo !== state.weekSel.to)) {
                     state.weekSel = null;
+                    state.weekDetail = null;
+                }
                 const wkFrom = state.weekSel ? state.weekSel.prevFrom : state.dateFrom;
                 const wkTo = state.weekSel ? state.weekSel.prevTo : state.dateTo;
-                const byWeekMap = {};
+                const byWeekMap = {}
+                  , byWeekDateMap = {};
+                const compareFrom = addDaysISO(wkFrom, -7);
                 allRecords.forEach(r => {
-                    if (r[0] < wkFrom || r[0] > wkTo)
+                    if (r[0] < compareFrom || r[0] > wkTo)
                         return;
                     if (state.selectedStore && r[1] !== state.selectedStore)
+                        return;
+                    const byDate = byWeekDateMap[r[0]] || (byWeekDateMap[r[0]] = {
+                        omzet: 0,
+                        trx: 0
+                    });
+                    byDate.omzet += r[5];
+                    byDate.trx += 1;
+                    if (r[0] < wkFrom)
                         return;
                     const mon = mondayOf(r[0]);
                     const o = byWeekMap[mon] || (byWeekMap[mon] = {
@@ -58021,21 +58226,46 @@
                     o.trx += 1;
                 }
                 );
-                const weekMons = Object.keys(byWeekMap).sort();
-                const weekMultiYear = weekMons.length > 1 && addDaysISO(weekMons[0], 3).slice(0, 4) !== addDaysISO(weekMons[weekMons.length - 1], 3).slice(0, 4);
-                const byWeek = weekMons.map(function(mon) {
+                const weekMons = [];
+                for (let mon = mondayOf(wkFrom); mon <= wkTo; mon = addDaysISO(mon, 7))
+                    weekMons.push(mon);
+                const weekRows = weekMons.map(function(mon) {
                     const o = byWeekMap[mon];
-                    const wn = String(isoWeek(mon)).padStart(2, '0');
-                    const wf = mon < wkFrom ? wkFrom : mon
-                      , sun = addDaysISO(mon, 6)
-                      , wt = sun > wkTo ? wkTo : sun;
+                    const wf = mon < wkFrom ? wkFrom : mon;
+                    const sun = addDaysISO(mon, 6);
+                    const wt = sun > wkTo ? wkTo : sun;
+                    const prevFrom = addDaysISO(wf, -7);
+                    const prevTo = addDaysISO(wt, -7);
+                    let prevOmzet = 0
+                      , prevTrx = 0;
+                    for (let day = prevFrom; day <= prevTo; day = addDaysISO(day, 1)) {
+                        const prev = byWeekDateMap[day];
+                        if (prev) {
+                            prevOmzet += prev.omzet;
+                            prevTrx += prev.trx;
+                        }
+                    }
                     return {
-                        week: weekMultiYear ? 'W' + wn + "'" + addDaysISO(mon, 3).slice(2, 4) : 'Week ' + wn,
                         mon: mon,
                         from: wf,
                         to: wt,
-                        omzet: o.omzet,
-                        trx: o.trx
+                        prevFrom: prevFrom,
+                        prevTo: prevTo,
+                        omzet: o ? o.omzet : 0,
+                        trx: o ? o.trx : 0,
+                        prevOmzet: prevOmzet,
+                        prevTrx: prevTrx
+                    };
+                }).filter(function(w) {
+                    return w.trx > 0 || w.prevTrx > 0;
+                });
+                const weekMultiYear = weekRows.length > 1 && addDaysISO(weekRows[0].mon, 3).slice(0, 4) !== addDaysISO(weekRows[weekRows.length - 1].mon, 3).slice(0, 4);
+                const byWeek = weekRows.map(function(w) {
+                    const mon = w.mon;
+                    const wn = String(isoWeek(mon)).padStart(2, '0');
+                    return {
+                        week: weekMultiYear ? 'W' + wn + "'" + addDaysISO(mon, 3).slice(2, 4) : 'Week ' + wn,
+                        ...w
                     };
                 });
 
@@ -65187,7 +65417,7 @@
                 const d = computeDerived();
                 if (state.page === 'promo')
                     return renderPromoPage();
-                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d);
+                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d) + renderWeeklyDetail();
             }
 
             /* ============ DOWNLOAD SLIDE SEBAGAI GAMBAR (PNG) ============ */
