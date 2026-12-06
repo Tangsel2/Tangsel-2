@@ -41625,8 +41625,7 @@
             }
         </style>
         <style id="pv-hp-theme">
-            /* Tema "Handphone" untuk popup rincian Accessories / Repair Contract / Operator (kolom pivot tetap):
-   latar gelap mengikuti variabel tema, header var(--sub), border abu-abu transparan, teks terang. */
+            /* Tema "Handphone" untuk popup rincian Accessories / Repair Contract / Operator: kolom pivot tanpa garis. */
             .cat-detail table.pivot-tbl.pv-hp {
                 background: transparent !important;
                 color: var(--text) !important;
@@ -43407,6 +43406,82 @@
                 padding: 8px;
                 background: var(--sub);
                 font-weight: 800;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp {
+                border-collapse: separate !important;
+                border-spacing: 0 8px !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp th:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp th[style*="background"],
+            .cat-detail table.pivot-tbl.pv-hp tbody td,
+            .cat-detail table.pivot-tbl.pv-hp tfoot td {
+                border: 0 !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp th:not([style*="background"]) {
+                padding: 7px 9px !important;
+                background: transparent !important;
+                color: var(--muted) !important;
+                font-size: 9px;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tbody td:not([style*="background"]) {
+                padding: 8px;
+                background: var(--sub) !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-ero td:not([style*="background"]) {
+                background: var(--sub) !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-store td:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp tfoot td:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-total td:not([style*="background"]) {
+                padding: 8px;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tbody tr:not(.area-hdr):not(.ero-expand-row) td:first-child,
+            .cat-detail table.pivot-tbl.pv-hp tfoot td:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tbody tr:not(.area-hdr):not(.ero-expand-row) td:last-child,
+            .cat-detail table.pivot-tbl.pv-hp tfoot td:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-store td:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-tsh td:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp tfoot td:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-total td:not([style*="background"]) {
+                border-top: 0 !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.pv-tsh td:first-child {
+                border-left: 0 !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tbody tr.ero-expand-row > td {
+                background: transparent !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table {
+                border-collapse: separate !important;
+                border-spacing: 0 6px !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table th:not([style*="background"]),
+            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table th[style*="background"],
+            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table td {
+                border: 0 !important;
+            }
+
+            .cat-detail table.pivot-tbl.pv-hp tr.ero-expand-row table tbody td:not([style*="background"]) {
+                background: var(--sub) !important;
             }
         </style>
     </head>
