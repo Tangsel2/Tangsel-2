@@ -51371,11 +51371,13 @@
                     INDOSAT: 'Indosat',
                     XL: 'XL Axiata',
                     'XL AXIATA': 'XL Axiata',
-                    TELKOMSEL: 'Telkomsel'
+                    TELKOMSEL: 'Telkomsel',
+                    BOLTECH: 'Boltech'
                 };
                 let headerIdx = -1
                   , storeCol = -1
-                  , providerCols = {};
+                  , providerCols = {}
+                  , boltechQtyCol = -1;
                 for (let i = 0; i < Math.min(rows.length, 20); i++) {
                     const header = rows[i] || [];
                     const normalized = header.map(v => String(v == null ? '' : v).trim().toUpperCase());
@@ -51385,36 +51387,63 @@
                         if (providerAliases[v])
                             providers[providerAliases[v]] = col;
                     });
-                    if (store !== -1 && ['Indosat', 'XL Axiata', 'Telkomsel'].every(k => providers[k] !== undefined)) {
+                    const hasAllOperatorTargets = ['Indosat', 'XL Axiata', 'Telkomsel'].every(k => providers[k] !== undefined);
+                    if (store !== -1 && (hasAllOperatorTargets || providers.Boltech !== undefined)) {
                         headerIdx = i;
                         storeCol = store;
                         providerCols = providers;
+                        if (providers.Boltech !== undefined) {
+                            const subheader = rows[i + 1] || [];
+                            boltechQtyCol = subheader.findIndex((value, col) =>
+                                col > providers.Boltech && /^QTY(?:\s*\(|$)/i.test(String(value == null ? '' : value).trim())
+                            );
+                        }
                         break;
                     }
                 }
                 if (headerIdx === -1)
-                    throw new Error("Header TOKO, INDOSAT, XL, dan TELKOMSEL tidak ditemukan pada sheet Target Operator.");
+                    throw new Error("Header TOKO dan target Operator/BOLTECH tidak ditemukan pada sheet Target Operator.");
                 const targets = {};
+                const numericCell = (row, col) => {
+                    if (col < 0 || row[col] == null || row[col] === '')
+                        return null;
+                    const amount = Number(row[col]);
+                    return Number.isFinite(amount) ? amount : null;
+                };
                 for (let i = headerIdx + 1; i < rows.length; i++) {
                     const row = rows[i] || [];
                     const rawStore = row[storeCol];
                     if (rawStore == null || String(rawStore).trim() === '')
                         continue;
                     const storeLabel = String(rawStore).trim();
-                    if (/^(TARGET AREA|GRAND TOTAL|TOTAL)\b/i.test(storeLabel))
+                    if (/^TARGET AREA\b/i.test(storeLabel)) {
+                        const areaTarget = {};
+                        Object.keys(providerCols).forEach(function(provider) {
+                            const amount = numericCell(row, providerCols[provider]);
+                            if (amount !== null)
+                                areaTarget[provider] = amount;
+                        });
+                        const boltechQty = numericCell(row, boltechQtyCol);
+                        if (boltechQty !== null)
+                            areaTarget.BoltechQty = boltechQty;
+                        if (Object.keys(areaTarget).length)
+                            targets.__area = areaTarget;
+                        continue;
+                    }
+                    if (/^(GRAND TOTAL|TOTAL)\b/i.test(storeLabel))
                         continue;
                     const store = canonStoreName(storeLabel);
                     if (!store)
                         continue;
                     const storeTargets = targets[store] || (targets[store] = {});
                     Object.keys(providerCols).forEach(function(provider) {
-                        const value = row[providerCols[provider]];
-                        if (value == null || value === '')
-                            return;
-                        const amount = Number(value);
-                        if (Number.isFinite(amount))
+                        const amount = numericCell(row, providerCols[provider]);
+                        if (amount !== null)
                             storeTargets[provider] = (storeTargets[provider] || 0) + amount;
                     });
+                    const boltechQty = numericCell(row, boltechQtyCol);
+                    if (boltechQty !== null)
+                        storeTargets.BoltechQty = (storeTargets.BoltechQty || 0) + boltechQty;
                 }
                 return targets;
             }
@@ -51488,7 +51517,7 @@
                 // bulan, bukan satu target tunggal yang dipaksa berlaku untuk semua bulan. Sheet lama tanpa
                 // nama bulan (cuma "Target") tetap didukung sebagai target default/fallback.
                 const racingSheetName = sheetNames.find(n => /racing/i.test(n));
-                const operatorTargetSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'target operator');
+                const operatorTargetSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'target operator') || sheetNames.find(n => n.trim().toLowerCase() === 'operator');
                 const brandTargetSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'target brand');
                 const targetSheetNames = sheetNames.filter(n => n.toLowerCase().includes('target') && !/racing/i.test(n) && n !== operatorTargetSheetName && n !== brandTargetSheetName);
                 const stockSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'stock') || sheetNames.find(n => /stock/i.test(n) && !/target/i.test(n));
@@ -53192,7 +53221,7 @@
                     const avg = rq > 0 ? rv / rq : avgAll;
                     const need = Math.ceil(f * dq - 1e-9)
                       , add = Math.max(0, need - rq);
-                    // Target: 1) manual (diisi di tabel ini) 2) sheet Target Racing Boltech 3) target kategori Repair Contract per toko dari dashboard
+                    // Target: 1) manual (diisi di tabel ini) 2) Template TS2, sheet Target Operator kolom BOLTECH (fallback Target Racing) 3) target kategori Repair Contract per toko dari dashboard
                     let tv = r.tv
                       , src = tv > 0 ? 'racing' : '';
                     if (!(tv > 0)) {
@@ -53391,7 +53420,7 @@
                 }
                 const sim = 'background:#7a5a00;color:#fff;';
                 const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">TSH / Store</th><th rowspan="2" style="' + th + '">TARGET<br>VALUE</th><th colspan="2" style="' + th + '">Device + CE</th><th colspan="2" style="' + th + '">Repair Contract</th><th colspan="2" style="' + th + '">' + lbl + '</th><th rowspan="2" style="' + th + '">GAP</th><th rowspan="2" style="' + th + '">%</th>' + '<th rowspan="2" style="' + th + '">AR<br>Boltech</th><th rowspan="2" style="' + th + '">' + (VMODE ? 'Value<br>dibutuhkan' : 'RC<br>dibutuhkan') + '</th><th colspan="' + (VMODE ? 4 : 3) + '" style="' + sim + '">SIMULASI ' + (VMODE ? 'ACHIEVEMENT ' + pf(PCT) + '%' : pf(T) + '% AR') + '</th></tr>' + '<tr><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">QTY</th><th style="' + th + '">VALUE</th>' + '<th style="' + sim + '">Tambah<br>Qty RC</th><th style="' + sim + '">Tambah Value<br>(Rp)</th>' + (VMODE ? '<th style="' + sim + '">% Achv<br>hasil</th>' : '') + '<th style="' + sim + '">AR hasil<br>simulasi</th></tr></thead>';
-                return '<div class="cat-ero-box" style="margin:6px 0 10px;padding:8px 10px;border-left:3px solid var(--yellow);text-align:left;white-space:normal;">' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;"><b>🎯 Simulasi Repair Contract</b>' + '<button class="pv-btn' + (VMODE ? '' : ' on') + '" onclick="setRcSimMode(\'ar\')">🛡️ Target by AR</button><button class="pv-btn' + (VMODE ? ' on' : '') + '" onclick="setRcSimMode(\'val\')">TARGET BY VALUE</button>' + (VMODE ? '<label style="font-size:11px;">Target Achievement <input type="number" min="0" max="1000" step="1" value="' + PCT + '" style="width:64px;" onchange="setRcSimPct(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimPct(this.value)"> %</label>' : '<label style="font-size:11px;">Target AR <input type="number" min="0" max="500" step="0.5" value="' + T + '" style="width:64px;" onchange="setRcSimTarget(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimTarget(this.value)"> %</label>') + '</div>' + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 8px;">' + (VMODE ? kpi('Target Value', 'Rp ' + num(tot.tv), 'dikejar ' + pf(PCT) + '% = Rp ' + num(tot.tv * PCT / 100)) + kpi('Value RC MTD', 'Rp ' + num(tot.rv), tot.tv > 0 ? fmtPct(tot.rv / tot.tv * 100) + ' dari target' : 'belum ada target') + kpi('Kekurangan (tiap toko)', 'Rp ' + num(tot.addV), '≈ ' + num(tot.addQ) + ' qty RC', true) : kpi('AR sekarang', fmtPct(tot.ar), num(tot.rq) + ' RC / ' + num(tot.dq) + ' unit Device+CE') + kpi('Target AR ' + pf(T) + '% (gabungan)', num(needAgg) + ' RC', tot.dq > 0 ? 'tambah ' + num(addAgg) + ' qty ≈ Rp ' + num(addAgg * avgAll) : '-') + kpi('Kekurangan (tiap toko)', '+' + num(tot.add) + ' qty', '≈ Rp ' + num(tot.val), true)) + '</div>' + '<div class="pivot-wrap"><table class="pivot-tbl pv-hp">' + head + '<tbody>' + body + '</tbody><tfoot><tr class="pv-total"><td style="text-align:left;font-weight:800;">GRAND TOTAL</td>' + cells(tot, true) + '</tr></tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Dikelompokkan per Area / TSH. <b>TARGET VALUE</b> tampil dari data asli dulu (sheet Target Racing Boltech; bila kosong memakai target kategori Repair Contract per toko di dashboard) dan bisa diubah langsung di kolomnya (sel kuning = diisi manual; kosongkan sel untuk kembali ke data asli). Device + CE (Qty, Value Device) dan Repair Contract (Qty, Value) sama dengan Tabel Pivot. TARGET, ' + lbl + ', GAP &amp; % sama dengan tombol 🏁 Racing Boltech (target = sheet Target Racing, value = total_nett_amount_with_tax, periode &amp; toko racing; toko channel Erablue / Operator / JB tidak ikut). <b>% Achievement:</b> Value dibutuhkan = Target Value &times; % yang dikejar; Tambah Value = Value dibutuhkan &minus; <b>Value Repair Contract MTD</b> (kolom Value Repair Contract di tabel ini, jadi Value MTD + Tambah Value = Value dibutuhkan); Tambah Qty = Tambah Value &divide; rata-rata harga RC toko (dibulatkan ke atas); AR hasil = (RC sekarang + Tambah Qty) &divide; Device+CE (perkiraan). Toko tanpa target tidak dihitung. <b>Target by AR:</b> RC dibutuhkan = target AR &times; (Qty Device + Qty CE), dibulatkan ke atas. Tambah Qty = dibutuhkan &minus; RC sekarang (toko yang sudah di atas target = 0). Tambah Value = Tambah Qty &times; rata-rata harga RC toko itu (Value RC &divide; Qty RC; toko tanpa RC memakai rata-rata semua toko). Baris area = jumlah toko di area itu.</div></div>';
+                return '<div class="cat-ero-box" style="margin:6px 0 10px;padding:8px 10px;border-left:3px solid var(--yellow);text-align:left;white-space:normal;">' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;"><b>🎯 Simulasi Repair Contract</b>' + '<button class="pv-btn' + (VMODE ? '' : ' on') + '" onclick="setRcSimMode(\'ar\')">🛡️ Target by AR</button><button class="pv-btn' + (VMODE ? ' on' : '') + '" onclick="setRcSimMode(\'val\')">TARGET BY VALUE</button>' + (VMODE ? '<label style="font-size:11px;">Target Achievement <input type="number" min="0" max="1000" step="1" value="' + PCT + '" style="width:64px;" onchange="setRcSimPct(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimPct(this.value)"> %</label>' : '<label style="font-size:11px;">Target AR <input type="number" min="0" max="500" step="0.5" value="' + T + '" style="width:64px;" onchange="setRcSimTarget(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimTarget(this.value)"> %</label>') + '</div>' + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 8px;">' + (VMODE ? kpi('Target Value', 'Rp ' + num(tot.tv), 'dikejar ' + pf(PCT) + '% = Rp ' + num(tot.tv * PCT / 100)) + kpi('Value RC MTD', 'Rp ' + num(tot.rv), tot.tv > 0 ? fmtPct(tot.rv / tot.tv * 100) + ' dari target' : 'belum ada target') + kpi('Kekurangan (tiap toko)', 'Rp ' + num(tot.addV), '≈ ' + num(tot.addQ) + ' qty RC', true) : kpi('AR sekarang', fmtPct(tot.ar), num(tot.rq) + ' RC / ' + num(tot.dq) + ' unit Device+CE') + kpi('Target AR ' + pf(T) + '% (gabungan)', num(needAgg) + ' RC', tot.dq > 0 ? 'tambah ' + num(addAgg) + ' qty ≈ Rp ' + num(addAgg * avgAll) : '-') + kpi('Kekurangan (tiap toko)', '+' + num(tot.add) + ' qty', '≈ Rp ' + num(tot.val), true)) + '</div>' + '<div class="pivot-wrap"><table class="pivot-tbl pv-hp">' + head + '<tbody>' + body + '</tbody><tfoot><tr class="pv-total"><td style="text-align:left;font-weight:800;">GRAND TOTAL</td>' + cells(tot, true) + '</tr></tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Dikelompokkan per Area / TSH. <b>TARGET VALUE</b> tampil dari data asli dulu (Template TS2, sheet Target Operator kolom BOLTECH (fallback Target Racing); bila kosong memakai target kategori Repair Contract per toko di dashboard) dan bisa diubah langsung di kolomnya (sel kuning = diisi manual; kosongkan sel untuk kembali ke data asli). Device + CE (Qty, Value Device) dan Repair Contract (Qty, Value) sama dengan Tabel Pivot. TARGET, ' + lbl + ', GAP &amp; % sama dengan tombol 🏁 Racing Boltech (target = Template TS2 sheet Target Operator kolom BOLTECH (fallback Target Racing), value = total_nett_amount_with_tax, periode &amp; toko racing; toko channel Erablue / Operator / JB tidak ikut). <b>% Achievement:</b> Value dibutuhkan = Target Value &times; % yang dikejar; Tambah Value = Value dibutuhkan &minus; <b>Value Repair Contract MTD</b> (kolom Value Repair Contract di tabel ini, jadi Value MTD + Tambah Value = Value dibutuhkan); Tambah Qty = Tambah Value &divide; rata-rata harga RC toko (dibulatkan ke atas); AR hasil = (RC sekarang + Tambah Qty) &divide; Device+CE (perkiraan). Toko tanpa target tidak dihitung. <b>Target by AR:</b> RC dibutuhkan = target AR &times; (Qty Device + Qty CE), dibulatkan ke atas. Tambah Qty = dibutuhkan &minus; RC sekarang (toko yang sudah di atas target = 0). Tambah Value = Tambah Qty &times; rata-rata harga RC toko itu (Value RC &divide; Qty RC; toko tanpa RC memakai rata-rata semua toko). Baris area = jumlah toko di area itu.</div></div>';
             }
             function closeCatOperator() {
                 state.opSel = null;
@@ -59850,8 +59879,7 @@
                 rate: 8
             }];
             function rcIncInfo(d, store) {
-                const rc = state.raw && state.raw.racing;
-                const t = rc && ((rc.stores[store.site_desc] || rc.stores[store.site_code] || {}).boltech || {}).v || 0;
+                const t = boltechTargetForStore(store).v;
                 const proj = isProjectionMode();
                 const target = t * (proj ? 1 : ((d.periodCalDays || 1) / (d.dim || 1)));
                 const f = (proj && d.projectionDays > 0) ? d.dim / d.projectionDays : 1;
@@ -59886,7 +59914,7 @@
             function rcTgtTd(t) {
                 return '<td style="font-weight:800;">' + ((t !== null && t !== undefined && t > 0) ? Math.round(t).toLocaleString('en-US') : '-') + '</td>';
             }
-            const RC_TGT_TH = '<th rowspan="2" title="Target Value Boltech toko (sheet Target Racing); baris ERO memakai target toko yang sama">Target</th>';
+            const RC_TGT_TH = '<th rowspan="2" title="Target Value Boltech toko dari Template TS2, sheet Target Operator, kolom BOLTECH; fallback sheet Target Racing">Target</th>';
             const RC_EST_TH = '<th rowspan=\"2\" title=\"Estimasi Value Repair Contract = Value RC aktual / hari berjalan x jumlah hari bulan (mode Bulan Ini); sama dengan aktual pada mode lain\">Estimasi<br>Value</th>';
             function setRcIncShow(v) {
                 state.rcIncShow = !!v;
@@ -59908,7 +59936,7 @@
                 return '<td>' + (isStoreRow ? rcIncPct(inc && inc.ach) : '') + '</td><td style="font-weight:800;">' + rateTxt + '</td><td style="font-weight:800;color:#c2410c;">' + rcIncRp(ins) + '</td>';
             }
             const RC_INC_TH = '<th rowspan="2" style="background:#c2410c;color:#fff;" title="Value Repair Contract (proyeksi) ÷ Target Value Boltech toko">% Ach<br>Revenue</th><th rowspan="2" style="background:#c2410c;color:#fff;">% Insentif</th><th rowspan="2" style="background:#c2410c;color:#fff;" title="Value RC ERO (proyeksi) × % Insentif">Est. Insentif<br>ERO</th>';
-            const RC_INC_NOTE = ' <b>Est. Insentif ERO</b> = Value Repair Contract ERO (diproyeksikan akhir bulan pada mode Bulan Ini) &times; % Insentif. % Insentif ditentukan dari % Ach Revenue toko = Value Repair Contract toko &divide; Target Value Boltech toko (sheet <b>Target Racing</b>): 0&ndash;80% = 1,5% &middot; &gt;80&ndash;100% = 3% &middot; &gt;100&ndash;120% = 5% &middot; &gt;120% = 8%. Bila target toko belum diisi, insentif tampil &quot;-&quot;.';
+            const RC_INC_NOTE = ' <b>Est. Insentif ERO</b> = Value Repair Contract ERO (diproyeksikan akhir bulan pada mode Bulan Ini) &times; % Insentif. % Insentif ditentukan dari % Ach Revenue toko = Value Repair Contract toko &divide; Target Value Boltech toko dari Template TS2, sheet <b>Target Operator</b>, kolom <b>BOLTECH</b> (fallback sheet Target Racing): 0&ndash;80% = 1,5% &middot; &gt;80&ndash;100% = 3% &middot; &gt;100&ndash;120% = 5% &middot; &gt;120% = 8%. Bila target toko belum diisi, insentif tampil &quot;-&quot;.';
             function renderCategoryPivot(d) {
                 if (!state.catPivotOpen)
                     return '';
@@ -60271,7 +60299,8 @@
                 const operatorTargets = raw.operatorTargets;
                 if (operatorTargets) {
                     const target = operatorTargets[nm] || operatorTargets[code] || {};
-                    return Number(target[groupKey]) || 0;
+                    if (target[groupKey] != null)
+                        return Number(target[groupKey]) || 0;
                 }
                 const rc = raw.racing;
                 if (!rc)
@@ -62562,6 +62591,25 @@
                 const gap = q - pp.target;
                 return '<tr><td class="nm" style="font-style:normal;text-transform:none;">&nbsp;&nbsp;&#8627; Samsung A Series (unit)</td><td>' + fmt(pp.target) + '</td><td>' + fmt(q) + '</td><td>-</td><td>' + fmt(pp.compareValue) + '</td><td>' + pill(pp.pct) + '</td><td>' + gapCell(gap, true) + '</td><td>' + dsCell(sisa > 0 ? gap / sisa : null, true) + '</td></tr>';
             }
+            function boltechTargetForStore(store) {
+                const raw = state.raw || {};
+                const operatorTargets = raw.operatorTargets || {};
+                const operatorTarget = operatorTargets[canonStoreName(store.site_desc)] || operatorTargets[store.site_desc] || operatorTargets[store.site_code] || {};
+                const racingStores = (raw.racing && raw.racing.stores) || {};
+                const racingTarget = ((racingStores[store.site_desc] || racingStores[store.site_code] || {}).boltech) || {};
+                return {
+                    v: operatorTarget.Boltech != null ? (Number(operatorTarget.Boltech) || 0) : (Number(racingTarget.v) || 0),
+                    q: operatorTarget.BoltechQty != null ? (Number(operatorTarget.BoltechQty) || 0) : (Number(racingTarget.q) || 0)
+                };
+            }
+            function boltechTargetForArea(fallback) {
+                const operatorTarget = ((state.raw && state.raw.operatorTargets) || {}).__area || {};
+                fallback = fallback || { v: 0, q: 0 };
+                return {
+                    v: operatorTarget.Boltech != null ? (Number(operatorTarget.Boltech) || 0) : (Number(fallback.v) || 0),
+                    q: operatorTarget.BoltechQty != null ? (Number(operatorTarget.BoltechQty) || 0) : (Number(fallback.q) || 0)
+                };
+            }
             function racingCompute(key, d) {
                 const raw = state.raw
                   , rc = raw && (raw.racing || {
@@ -62618,10 +62666,10 @@
                 // Target racing = bulanan penuh (seperti target by Store); bila mode minggu/hari, diprorata sama seperti by Store
                 const tScale = (sameAsStore && !isProjectionMode()) ? ((d.periodCalDays || 1) / (d.dim || 1)) : 1;
                 const rows = stores.map(s => {
-                    const t = (rc.stores[s.site_desc] || rc.stores[s.site_code] || {})[key] || {
+                    const t = key === 'boltech' ? boltechTargetForStore(s) : ((rc.stores[s.site_desc] || rc.stores[s.site_code] || {})[key] || {
                         v: 0,
                         q: 0
-                    };
+                    });
                     return {
                         code: s.site_code,
                         name: s.site_desc,
@@ -62634,13 +62682,14 @@
                 );
                 const sumStoreTv = rows.reduce( (a, r) => a + r.tv, 0)
                   , sumStoreTq = rows.reduce( (a, r) => a + r.tq, 0);
-                const area0 = (state.selectedArea || state.selectedStore || chainFilterOn()) ? {
-                    v: 0,
-                    q: 0
-                } : (rc.area[key] || {
+                const areaTarget = key === 'boltech' ? boltechTargetForArea(rc.area[key]) : (rc.area[key] || {
                     v: 0,
                     q: 0
                 });
+                const area0 = (state.selectedArea || state.selectedStore || chainFilterOn()) ? {
+                    v: 0,
+                    q: 0
+                } : areaTarget;
                 const area = {
                     v: (area0.v || 0) * tScale,
                     q: (area0.q || 0) * tScale
@@ -63569,7 +63618,10 @@
                 }
                 info += '</div>';
                 const noTarget = !c.showV && !c.showQ;
-                const hint = noTarget ? '<div class="cat-hint">ℹ Target racing ' + escapeHtml(item.label) + ' belum diisi di sheet <b>Target Racing</b> (kolom VALUE / QTY). Isi lalu upload ulang file Master Data &mdash; target dan % akan otomatis tampil. Sementara ini hanya capaian aktual yang ditampilkan.</div>' : (c.areaOnly ? '<div class="cat-hint">ℹ Target hanya diisi di baris <b>TARGET AREA (TOTAL)</b> (belum per toko), jadi % dihitung di baris TOTAL saja.</div>' : '');
+                const targetHintSource = item.group === 'boltech'
+                    ? 'Template TS2, sheet <b>Target Operator</b> (judul <b>BOLTECH</b>, kolom VALUE / QTY) atau sheet <b>Target Racing</b>'
+                    : 'sheet <b>Target Racing</b> (kolom VALUE / QTY)';
+                const hint = noTarget ? '<div class="cat-hint">ℹ Target racing ' + escapeHtml(item.label) + ' belum diisi di ' + targetHintSource + '. Isi lalu upload ulang file Master Data &mdash; target dan % akan otomatis tampil. Sementara ini hanya capaian aktual yang ditampilkan.</div>' : (c.areaOnly ? '<div class="cat-hint">ℹ Target hanya diisi di baris <b>TARGET AREA (TOTAL)</b> (belum per toko), jadi % dihitung di baris TOTAL saja.</div>' : '');
                 const lowStyle = 'background:rgba(255,122,92,.22);color:var(--red);';
                 const gapTxt = g => g < 0 ? '(' + fmt(-g) + ')' : fmt(g);
                 const pct = (a, t) => t > 0 ? a / t * 100 : null;
@@ -63650,7 +63702,7 @@
                 const back = state.racingFromBrand ? '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="backFromRacing()" title="Kembali ke Pencapaian by Store">⬅ Pencapaian</span>' : (state.racingFrom ? '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="backFromRacing()" title="Kembali ke rincian kategori">⬅ Rincian</span>' : '');
                 const note = '*Aktual dihitung dari Master Data pada <b>periode racing</b> (tidak terpengaruh filter tanggal dashboard)' + (item.group === 'brand' ? ', hanya penjualan kategori Device brand ' + escapeHtml(item.label) : (item.group === 'operator' ? ', kategori Operator provider ' + escapeHtml(item.label) : ', seluruh kategori Repair Contract (Boltech)')) + '. GAP = Actual &minus; Target (tanda kurung = masih kurang). ' + (showEst ? 'EST % = proyeksi akhir periode (aktual &divide; hari berjalan &times; total hari periode) &divide; target. ' : '') + 'TOTAL target = jumlah target toko; bila target toko kosong dipakai TARGET AREA (TOTAL). Sel % merah = belum 100%.';
                 const noteBrand = (c.byPeriod ? '*Aktual (MTD) dihitung dari Master Data pada <b>periode racing</b> sheet Target Racing (' + fmtDMY(c.start) + ' &ndash; ' + fmtDMY(c.end) + ', data sampai ' + fmtDMY(c.asOf) + '; tidak terpengaruh filter tanggal dashboard), hanya penjualan Device brand ' : '*Aktual (MTD & EST) dihitung SAMA dengan popup Pencapaian by Store: mengikuti filter tanggal dashboard, hanya penjualan Device brand ') + escapeHtml(item.label) + (item.minVal ? ' dengan value transaksi di atas ' + fmt(item.minVal) + ' (Rp 3.000.000 ke atas)' : '') + '. Value = <b>total_nett_amount_exc_tax</b> (tanpa pajak). Target diambil dari sheet <b>Target Racing</b>. ' + (c.hasPeriod ? (c.byPeriod ? 'EST = aktual &divide; hari berjalan &times; total hari periode racing. ' : 'EST = aktual &divide; hari berjalan &times; jumlah hari dalam bulan. ') : '') + (c.showQ && !c.showV ? 'GAP QTY = MTD Qty &minus; Target Qty; % QTY = ' + (c.hasPeriod ? 'EST' : 'Aktual') + ' Qty &divide; Target Qty. TARGET QTY total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). Sel % merah = belum mencapai 100%.' : 'GAP = MTD Value &minus; Target (tanda kurung = masih kurang).' + (c.hasPeriod ? ' % = EST &divide; Target.' : '') + ' TARGET total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). Bila target QTY diisi, kolom TARGET QTY / GAP QTY / % QTY ikut tampil. Sel % merah = belum mencapai 100%.');
-                const noteBolt = '*Periode & target racing diambil dari sheet <b>Target Racing</b>; MTD = aktual seluruh kategori Repair Contract (Boltech) pada periode racing (tidak terpengaruh filter tanggal dashboard). ' + (c.hasPeriod ? 'EST = proyeksi akhir periode (aktual &divide; hari berjalan &times; total hari periode). ' : '') + 'GAP = MTD Value &minus; Target (tanda kurung = masih kurang). TARGET total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). AR Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE) pada periode racing; warna: hijau &ge;25%, kuning &ge;20%, merah &lt;20%. Bila target QTY diisi, kolom TARGET QTY / GAP QTY / % QTY ikut tampil. Sel % merah = belum mencapai 100%.';
+                const noteBolt = '*Target Boltech diutamakan dari Template TS2, sheet <b>Target Operator</b>, kolom <b>BOLTECH</b> (fallback sheet Target Racing). MTD = aktual seluruh kategori Repair Contract pada periode racing (tidak terpengaruh filter tanggal dashboard). ' + (c.hasPeriod ? 'EST = proyeksi akhir periode (aktual &divide; hari berjalan &times; total hari periode). ' : '') + 'GAP = MTD Value &minus; Target (tanda kurung = masih kurang). TARGET total = jumlah target toko; bila kosong dipakai TARGET AREA (TOTAL). AR Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE) pada periode racing; warna: hijau &ge;25%, kuning &ge;20%, merah &lt;20%. Bila target QTY diisi, kolom TARGET QTY / GAP QTY / % QTY ikut tampil. Sel % merah = belum mencapai 100%.';
                 const qtyHint = (item.group === 'brand' && c.showQ && !c.showV) ? '<div class="cat-hint">ℹ Target racing ' + escapeHtml(item.label) + ' dihitung berdasarkan <b>QTY (unit)</b>: TARGET QTY, GAP QTY, dan % QTY memakai jumlah unit terjual' + (c.hasPeriod ? ' (GAP = MTD qty &minus; target; % memakai EST qty)' : '') + '. ' + (state.racingNetRetur ? 'Retur (qty minus) ikut mengurangi capaian.' : 'Retur (qty minus) tidak mengurangi capaian (ubah lewat tombol Retur di bawah).') + '</div>' : '';
                 let samSummitHtml = '';
                 if (item.key === 'b_SAMSUNG') {
