@@ -52701,6 +52701,7 @@
                 state.catDetailStore = null;
                 state.catDetailChannel = '';
                 state.catDetailView = 'store';
+                state.catStoreSub = 'ero';
                 state.catTypeQ = '';
                 render();
             }
@@ -52729,7 +52730,10 @@
                 render();
             }
             function setCatDetailView(v) {
-                state.catDetailView = (v === 'type') ? 'type' : 'store';
+                state.catDetailView = (v === 'brand' || v === 'type') ? v : 'store';
+                state.catDetailStore = null;
+                state.catEroSel = null;
+                state.catStoreSub = 'ero';
                 state.catTypeQ = '';
                 render();
             }
@@ -54016,7 +54020,7 @@
             }
             function setCatStoreSub(v) {
                 state.catEroSel = null;
-                state.catStoreSub = (v === 'type') ? 'type' : (v === 'top') ? 'top' : (v === 'bulk') ? 'bulk' : 'ero';
+                state.catStoreSub = (v === 'brand' || v === 'type' || v === 'top' || v === 'bulk') ? v : 'ero';
                 state.catTypeQ = '';
                 render();
             }
@@ -58626,18 +58630,84 @@
                 return summary + '<div class="achv-table-wrap"><table><thead><tr><th>#</th><th class="cat-nm">Tipe / Nama Barang</th><th style="text-align:left;">Brand</th><th>Qty</th><th>Value</th><th>Kontribusi</th></tr></thead><tbody>' + body + '</tbody>' + foot + '</table></div>';
             }
 
+            function categoryDetailSubmenu() {
+                const view = state.catDetailView || 'store';
+                const tab = function(key, label) {
+                    return '<button class="pv-btn' + (view === key ? ' on' : '') + '" onclick="setCatDetailView(\'' + key + '\')">' + label + '</button>';
+                };
+                return '<div class="pv-ctl cat-detail-submenu" role="group" aria-label="Tampilan detail kategori">' +
+                    tab('store', '🏬 By Store') +
+                    tab('brand', '🏷️ By Brand') +
+                    tab('type', '📦 By Tipe Terjual') +
+                    '</div>';
+            }
+            function renderCategoryBrandView(d, cat, store) {
+                const byBrand = {};
+                (d.catRecs || d.filtered || []).forEach(function(r) {
+                    if (r[2] !== cat)
+                        return;
+                    if (store && r[1] !== store.site_code && r[1] !== store.site_desc)
+                        return;
+                    const name = String(r[3] == null ? '' : r[3]).trim() || 'Tanpa Brand';
+                    const row = byBrand[name] || (byBrand[name] = {
+                        name: name,
+                        qty: 0,
+                        value: 0
+                    });
+                    row.qty += Number(r[4]) || 0;
+                    row.value += Number(r[5]) || 0;
+                });
+                const rows = Object.keys(byBrand).map(function(name) {
+                    return byBrand[name];
+                }).filter(function(row) {
+                    return row.qty !== 0 || row.value !== 0;
+                }).sort(function(a, b) {
+                    return b.value - a.value;
+                });
+                const totalQty = rows.reduce(function(sum, row) {
+                    return sum + row.qty;
+                }, 0);
+                const totalValue = rows.reduce(function(sum, row) {
+                    return sum + row.value;
+                }, 0);
+                const scope = store ? 'Toko: ' + store.site_desc : 'Semua toko';
+                const summary = '<div class="pv-ctl" style="margin:6px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
+                    '<span style="font-size:10.5px;font-weight:800;color:var(--green);">' + escapeHtml(scope) + '</span>' +
+                    '<span style="font-size:10.5px;color:var(--muted);">' + fmt(rows.length) + ' brand &middot; ' + fmt(totalQty) + ' pcs &middot; Rp ' + fmt(totalValue) + '</span>' +
+                    '</div>';
+                if (!rows.length)
+                    return summary + '<div class="empty-note">Tidak ada transaksi kategori ini pada rentang tanggal / toko yang dipilih.</div>';
+                const body = rows.map(function(row, index) {
+                    const share = totalValue > 0 ? row.value / totalValue * 100 : null;
+                    return '<tr><td style="color:var(--muted);">' + (index + 1) + '</td>' +
+                        '<td class="cat-nm" style="font-weight:800;color:var(--text-strong);">' + escapeHtml(row.name) + '</td>' +
+                        '<td style="text-align:right;">' + fmt(row.qty) + '</td>' +
+                        '<td style="text-align:right;color:' + (row.value < 0 ? 'var(--red)' : 'var(--text-strong)') + ';">' + fmt(row.value) + '</td>' +
+                        '<td style="text-align:right;">' + (share === null ? '-' : fmtPct(share)) + '</td></tr>';
+                }).join('');
+                return summary + '<div class="achv-table-wrap"><table><thead><tr><th>#</th><th class="cat-nm">Brand</th><th>Qty</th><th>Value</th><th>Kontribusi</th></tr></thead><tbody>' + body + '</tbody><tfoot><tr><td></td><td class="cat-nm" style="font-weight:800;color:var(--text-strong);">Total</td><td style="text-align:right;font-weight:800;">' + fmt(totalQty) + '</td><td style="text-align:right;font-weight:800;">' + fmt(totalValue) + '</td><td style="text-align:right;font-weight:800;">' + (totalValue > 0 ? '100%' : '-') + '</td></tr></tfoot></table></div>';
+            }
             function renderCategoryDetail(d) {
                 const cat = state.catDetailKey;
                 if (!cat || !d.categories.includes(cat))
                     return '';
-                const isType = state.catDetailView === 'type';
-                const btn = '<span class="x" style="border:1px solid var(--border);' + (isType ? 'background:var(--green);color:#06210f;' : '') + '" onclick="setCatDetailView(\'' + (isType ? 'store' : 'type') + '\')" title="' + (isType ? 'Kembali ke pencapaian by Store' : 'Lihat barang apa saja yang terjual, dikelompokkan per tipe') + '">' + (isType ? '🏬 Lihat by Store' : '🏷️ Lihat by Tipe') + '</span>';
-                if (!isType) {
+                if (!state.catDetailView || state.catDetailView === 'store')
                     return renderCategoryDetailStore(d);
-                    // tombol "Lihat by Tipe" di judul dihapus: by Tipe cukup lewat klik toko -> By ERO | By Tipe
-                }
                 const label = (CATEGORY_ICON[cat] || '📦') + ' ' + (CATEGORY_LABEL[cat] || cat);
-                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Barang Terjual ' + escapeHtml(label) + ' &ndash; by Tipe (Semua Toko' + (state.selectedStore ? ' / filter: ' + escapeHtml(state.selectedStore) : '') + ')</span><span style="display:flex;gap:6px;align-items:center;">' + btn + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + '<h4>🏷️ BY TIPE (BARANG TERJUAL)</h4>' + renderCategoryTypeView(d, cat) + '<div class="cat-note">Barang dikelompokkan berdasarkan kolom nama tipe/barang di Master Data (mengikuti filter toko &amp; tanggal yang aktif). Kontribusi = porsi value tipe terhadap total kategori ini.</div>' + '</div></div>';
+                const isBrand = state.catDetailView === 'brand';
+                const title = isBrand ? 'Brand Terjual' : 'Barang Terjual';
+                const view = isBrand ? renderCategoryBrandView(d, cat) : renderCategoryTypeView(d, cat);
+                const note = isBrand
+                    ? 'Brand dikelompokkan dari transaksi pada kategori ini. Kontribusi = porsi value brand terhadap total kategori.'
+                    : 'Barang dikelompokkan berdasarkan nama tipe/barang di Master Data. Kontribusi = porsi value tipe terhadap total kategori.';
+                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' +
+                    '<div class="cat-detail">' +
+                    '<div class="cat-detail-title"><span>' + escapeHtml(title) + ' ' + escapeHtml(label) + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' +
+                    categoryDetailSubmenu() +
+                    '<h4>' + (isBrand ? '🏷️ BY BRAND' : '📦 BY TIPE TERJUAL') + '</h4>' +
+                    view +
+                    '<div class="cat-note">' + note + '</div>' +
+                    '</div></div>';
             }
 
             function renderCategoryDetailStore(d) {
@@ -59477,8 +59547,16 @@
                 const arNote = cat === 'Accessories' ? ' AR Aksesoris = Qty Accessories (hanya transaksi bernilai &gt; Rp10.000) &divide; Qty Device. SOB Aksesoris = value Accessories (semua transaksi) &divide; value semua kategori (hijau &ge;6% = target tercapai, merah &lt;6%). Warna AR Aksesoris: hijau &ge;150%, kuning &ge;100%, merah &lt;100%. Tampilan by Store: kolom Qty &amp; Value Device saja; Medpoin = tipe aksesoris Medpoin (value dari total_nett_amount_with_tax).' : (cat === 'Operator' ? ' Tampilan by Store Operator: Ar = Qty Operator &divide; Qty Device, SoB = Value Operator &divide; Value Device (Operator = hanya Indosat, XL, Telkomsel; Value Operator = kolom price). Warna Ar: hijau &ge;25%, kuning &ge;20%, merah &lt;20% (sama dengan Repair Contract). Warna SoB: hijau &ge;50%, kuning &ge;20%, merah &lt;20%.' : cat === 'Repair Contract' ? ' AR Boltech = Qty Repair Contract (semua transaksi) &divide; (Qty Device + Qty CE). Warna AR Boltech: hijau &ge;25%, kuning &ge;20%, merah &lt;20%.' + (state.catRcTakeOut ? ' <b>Take out borongan aktif:</b> unit Device dan CE pada invoice yang berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR/SoB. Repair Contract pada invoice tsb tetap dihitung.' : '') : '');
                 const subTop = (cat === 'Accessories' && state.catStoreSub === 'top');
                 const subType = state.catStoreSub === 'type';
+                const subBrand = state.catStoreSub === 'brand';
                 const subBulk = (cat === 'Repair Contract' && state.catRcTakeOut && state.catStoreSub === 'bulk');
-                const subTabs = selStore ? ('<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 6px;"><span style="font-weight:800;font-size:11px;color:var(--green);">' + escapeHtml(selStore.site_desc) + '</span>' + '<button class="pv-btn' + ((subType || subTop || subBulk) ? '' : ' on') + '" onclick="setCatStoreSub(\'ero\')">👤 By ERO (Sales / SPG)</button>' + '<button class="pv-btn' + (subType ? ' on' : '') + '" onclick="setCatStoreSub(\'type\')">🏷️ By Tipe (Barang Terjual)</button>' + (cat === 'Repair Contract' && state.catRcTakeOut ? '<button class="pv-btn' + (subBulk ? ' on' : '') + '" onclick="setCatStoreSub(\'bulk\')" title="No invoice borongan (&ge;3 unit Device) yang di-take out di toko ini beserta barang yang dijual">🚫 Invoice Take Out</button>' : '') + (cat === 'Accessories' ? '<button class="pv-btn' + (subTop ? ' on' : '') + '" onclick="setCatStoreSub(\'top\')" title="10 tipe barang Accessories paling banyak terjual di toko ini">🏅 Top 10 by Tipe</button>' : '') + ((subType || subTop || subBulk) ? '' : '<span style="font-size:10px;color:var(--muted);">👆 Klik nama ERO untuk lihat tipe yang dijual di kategori ini</span>') + '</div>') : '';
+                const subTabs = selStore ? ('<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 6px;"><span style="font-weight:800;font-size:11px;color:var(--green);">' + escapeHtml(selStore.site_desc) + '</span>' +
+                    '<button class="pv-btn' + ((subType || subBrand || subTop || subBulk) ? '' : ' on') + '" onclick="setCatStoreSub(\'ero\')">👤 By ERO (Sales / SPG)</button>' +
+                    '<button class="pv-btn' + (subBrand ? ' on' : '') + '" onclick="setCatStoreSub(\'brand\')">🏷️ By Brand</button>' +
+                    '<button class="pv-btn' + (subType ? ' on' : '') + '" onclick="setCatStoreSub(\'type\')">📦 By Tipe Terjual</button>' +
+                    (cat === 'Repair Contract' && state.catRcTakeOut ? '<button class="pv-btn' + (subBulk ? ' on' : '') + '" onclick="setCatStoreSub(\'bulk\')" title="No invoice borongan (&ge;3 unit Device) yang di-take out di toko ini beserta barang yang dijual">🚫 Invoice Take Out</button>' : '') +
+                    (cat === 'Accessories' ? '<button class="pv-btn' + (subTop ? ' on' : '') + '" onclick="setCatStoreSub(\'top\')" title="10 tipe barang Accessories paling banyak terjual di toko ini">🏅 Top 10 by Tipe</button>' : '') +
+                    ((subType || subBrand || subTop || subBulk) ? '' : '<span style="font-size:10px;color:var(--muted);">👆 Klik nama ERO untuk lihat tipe yang dijual di kategori ini</span>') +
+                    '</div>') : '';
                 // Repair Contract: By ERO tampil seperti Tabel Pivot (Device Qty/Value | Repair Contract Qty/Value | Ar | SoB) + kolom Lost
                 // (Lost = unit Device yang terjual tanpa Repair Contract = Qty Device - Qty Repair Contract, minimal 0).
                 function rcEroPivotHtml() {
@@ -59548,7 +59626,16 @@
                         name: 'TOTAL ' + selStore.site_desc
                     }), 'pv-total') + '</tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Lost RC = (Qty Device + Qty CE) &minus; Qty Repair Contract. Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. SoB = Value Repair Contract &divide; Value Device.' + rcIncNote() + '</div>';
                 }
-                const eroHtml = selStore ? '<div class="cat-ero-box" style="margin:4px 0 0 10px;padding:6px 0 2px 10px;border-left:3px solid var(--green);border-top:0;">' + subTabs + (subBulk ? renderRcBulkInvoices(d, selStore) : subTop ? renderStoreTop10(d, selStore) : subType ? renderCategoryTypeView(d, cat, selStore) : (cat === 'Accessories' || cat === 'Operator') ? eroPivotHtml() : (cat === 'Repair Contract') ? rcEroPivotHtml() : eroRows.length ? tbl(eroRows, 'Nama Sales', false, {}, (d.catAchvByStore || {})[selStore.site_code], true, false, selTotalOmzet, selTotalQty) : '<div class="cat-hint">Belum ada data sales untuk toko ini di rentang tanggal terpilih.</div>') + '</div>' : '';
+                const eroHtml = selStore ? '<div class="cat-ero-box" style="margin:4px 0 0 10px;padding:6px 0 2px 10px;border-left:3px solid var(--green);border-top:0;">' + subTabs +
+                    (subBulk ? renderRcBulkInvoices(d, selStore) :
+                        subTop ? renderStoreTop10(d, selStore) :
+                            subBrand ? renderCategoryBrandView(d, cat, selStore) :
+                                subType ? renderCategoryTypeView(d, cat, selStore) :
+                                    (cat === 'Accessories' || cat === 'Operator') ? eroPivotHtml() :
+                                        (cat === 'Repair Contract') ? rcEroPivotHtml() :
+                                            eroRows.length ? tbl(eroRows, 'Nama Sales', false, {}, (d.catAchvByStore || {})[selStore.site_code], true, false, selTotalOmzet, selTotalQty) :
+                                                '<div class="cat-hint">Belum ada data sales untuk toko ini di rentang tanggal terpilih.</div>') +
+                    '</div>' : '';
                 return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Pencapaian ' + escapeHtml(label) + ' &ndash; by Store' + (selStore ? ' &rsaquo; by ERO' : '') + (cat === 'Repair Contract' && state.catRcTakeOut ? ' <span style="color:var(--yellow);font-size:.8em;">&middot; tanpa invoice borongan (&ge;3 HP)</span>' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.rcSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcSim()" title="Simulasi: Qty & Value Repair Contract yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)">\uD83C\uDFAF Simulasi AR</span>' : '') + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.catRcTakeOut ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcTakeOut()" title="Take out borongan: unit Device & CE pada invoice berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR Repair Contract (RC tetap dihitung)' + (state.catRcTakeOut ? ' (AKTIF - klik untuk matikan)' : '') + '">🚫</span>' : '') + ((cat === 'Accessories' || cat === 'Operator') ? '<span class="x" style="border:1px solid var(--border);' + (state.catSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleCatSim()" title="' + (cat === 'Operator' ? 'Simulasi: Qty & Value Operator yang dibutuhkan untuk mencapai Target Value (bisa pilih By Store / By TSH)' : 'Simulasi: Qty & Value Accessories yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)') + '">\uD83C\uDFAF Simulasi ' + (cat === 'Operator' ? 'Value' : 'AR') + '</span>' : '') + (cat === 'Operator' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatOperator()" title="Racing Operator (XL / Indosat / Telkomsel) per toko">🏁 Racing</span>' : '') + (RACING_CAT_KEY[cat] && state.raw ? '<span class="x" style="border:1px solid var(--border);" onclick="openRacing(\'' + RACING_CAT_KEY[cat] + '\',\'' + cat + '\')" title="Pencapaian Racing TecProtec by Store">🏁 Racing TecProtec</span>' : '') + (cat === 'Accessories' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatTop()" title="Top 15 barang Accessories paling banyak terjual">🏅 Top 15</span>' : '') + (hasCatPivot(cat) ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatPivot(\'' + catPivotModeOf(cat) + '\',null,\'' + cat + '\')" title="Tampilkan sebagai tabel pivot Store + ERO">📊 By ERO</span>' : '') + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (cat === 'Repair Contract' && state.rcSimOn ? rcSimHtml(d) : '') + ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn ? catSimHtml(d, cat, storeRows) : '') + ((cat === 'Repair Contract' && state.rcSimOn) || ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn) ? '' : (function() {
                     const controls = '<div class="pv-ctl">' + channelFilter +
                         (cat === 'Operator' ? '<span style="font-size:11px;color:var(--muted);">Vidio Lite:</span><button class="pv-btn' + (state.vlMode !== 'adj' ? ' on' : '') + '" onclick="setVlMode(\'real\')" title="Qty Vidio Lite / Qty Device (semua unit Device, Tablet ikut)">Real</button><button class="pv-btn' + (state.vlMode === 'adj' ? ' on' : '') + '" onclick="setVlMode(\'adj\')" title="Tablet di-take out; 1 invoice berisi lebih dari 1 Device tetap dihitung 1">Tanpa Tablet &amp; 1 invoice = 1</button>' : '') +
@@ -59556,7 +59643,7 @@
                         (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--yellow);">Target hanya bisa diedit saat rentang dalam 1 bulan</span>' : '') +
                         (!state.locked && cat !== 'Accessories' && cat !== 'Operator' && cat !== 'Repair Contract' && state.editing && !isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--muted);">Kosongkan kolom untuk kembali ke perkiraan otomatis</span>' : '') +
                         '</div>';
-                    return '<h4>🏬 BY STORE</h4>' + controls + renderCategoryStoreCards(storeRows) + (selStore ? '' : eroHtml);
+                    return categoryDetailSubmenu() + '<h4>🏬 BY STORE</h4>' + controls + renderCategoryStoreCards(storeRows) + (selStore ? '' : eroHtml);
                 }
                 )()) + '</div></div>';
             }
