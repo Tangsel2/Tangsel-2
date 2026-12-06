@@ -43340,6 +43340,74 @@
                 background: var(--sub) !important;
                 font-weight: 800;
             }
+
+            .racing-operator-detail .pivot-wrap {
+                border: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            .racing-operator-detail .cat-ero-box {
+                border: 0 !important;
+                padding-left: 0 !important;
+            }
+
+            .racing-operator-detail table {
+                width: 100%;
+                border: 0 !important;
+                border-collapse: separate !important;
+                border-spacing: 0 8px;
+                background: transparent !important;
+            }
+
+            .racing-operator-detail table th,
+            .racing-operator-detail table td {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+            .racing-operator-detail table thead th:not([style*="background"]) {
+                padding: 7px 9px;
+                background: transparent !important;
+                color: var(--muted) !important;
+                font-size: 9px;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+            }
+
+            .racing-operator-detail table.op-tbl th {
+                padding: 7px 6px;
+            }
+
+            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:not([style*="background"]) {
+                padding: 8px;
+                background: var(--sub);
+            }
+
+            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:first-child,
+            .racing-operator-detail table tfoot td:first-child {
+                border-radius: 10px 0 0 10px;
+            }
+
+            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row) td:last-child,
+            .racing-operator-detail table tfoot td:last-child {
+                border-radius: 0 10px 10px 0;
+            }
+
+            .racing-operator-detail table tbody tr:not(.area-hdr):not(.ero-expand-row):hover td:not([style*="background"]) {
+                background: color-mix(in srgb, var(--sub) 84%, var(--green) 16%);
+            }
+
+            .racing-operator-detail table tbody tr.area-hdr td,
+            .racing-operator-detail table tbody tr.ero-expand-row td {
+                background: transparent !important;
+            }
+
+            .racing-operator-detail table tfoot td:not([style*="background"]) {
+                padding: 8px;
+                background: var(--sub);
+                font-weight: 800;
+            }
         </style>
     </head>
     <body>
@@ -60557,7 +60625,7 @@
                 const hint = anyTarget ? '' : '<div class="cat-hint">ℹ Target per operator per toko belum diisi: klik <b>✎ Isi Target per Operator</b> lalu isi kolom Target (tersimpan otomatis di browser ini). Sebelum diisi, GAP dan % belum bermakna.</div>';
                 const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan. Warna % memakai skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per operator.';
                 const opPanel = (rows.length && !state.opSel) ? '<div class="cat-hint x-note" style="margin-top:6px;">👆 Klik nama toko untuk melihat pencapaian by ERO &amp; barang terjual by Tipe tepat di bawah nama toko tersebut.</div>' : '';
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail racing-operator-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
             }
 
             // Growth (%) nilai saat ini vs bulan lalu; null bila bulan lalu tidak ada datanya (tidak bisa dibagi nol).
