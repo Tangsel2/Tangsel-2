@@ -354,20 +354,20 @@
   };
 
   async function initialize() {
-    if (!configured()) {
-      showStatus("Supabase belum dikonfigurasi. Dashboard online belum tersambung ke penyimpanan bersama.", true);
-      return;
-    }
-    if (!window.supabase || typeof window.supabase.createClient !== "function") {
-      showStatus("Library Supabase gagal dimuat. Periksa koneksi internet atau CDN.", true);
-      return;
-    }
-
-    supabaseClient = window.supabase.createClient(CONFIG.url, CONFIG.anonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-    });
-
     try {
+      if (!configured()) {
+        showStatus("Supabase belum dikonfigurasi. Dashboard online belum tersambung ke penyimpanan bersama.", true);
+        return;
+      }
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        showStatus("Library Supabase gagal dimuat. Periksa koneksi internet atau CDN.", true);
+        return;
+      }
+
+      supabaseClient = window.supabase.createClient(CONFIG.url, CONFIG.anonKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       if (data.session && !(await isAdmin(data.session.user.id))) {
@@ -383,6 +383,10 @@
     } catch (error) {
       console.error("Gagal memuat data Supabase:", error);
       showStatus("Gagal memuat data Supabase: " + error.message, true);
+    } finally {
+      if (typeof window.ts2FinishInitialLoading === "function") {
+        window.ts2FinishInitialLoading();
+      }
     }
   }
 
