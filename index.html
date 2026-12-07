@@ -39540,6 +39540,258 @@
                 text-align: left !important;
             }
 
+            .acc-grid {
+                display: grid;
+                gap: 8px;
+                margin-top: 10px;
+            }
+
+            .acc-card {
+                display: grid;
+                grid-template-columns: 34px minmax(180px,2.2fr) minmax(100px,1fr) repeat(3,minmax(82px,.8fr));
+                grid-template-areas: "rank name brand qty val contribution";
+                align-items: center;
+                gap: 10px;
+                padding: 10px 12px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: var(--sub);
+                transition: border-color .15s ease,background .15s ease,box-shadow .15s ease;
+            }
+
+            .acc-card:hover {
+                border-color: color-mix(in srgb,var(--green) 65%,var(--border));
+                box-shadow: 0 4px 14px rgba(0,0,0,.12);
+            }
+
+            .acc-card-sel {
+                border-color: var(--green);
+                background: color-mix(in srgb,var(--green) 7%,var(--sub));
+            }
+
+            .acc-rank {
+                grid-area: rank;
+                display: grid;
+                place-items: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                background: color-mix(in srgb,var(--green) 16%,var(--sub));
+                color: var(--green);
+                font-size: 13px;
+                font-weight: 900;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .acc-name {
+                grid-area: name;
+                min-width: 0;
+                color: var(--text-strong);
+                font-size: 12px;
+                font-weight: 850;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+
+            .acc-brand {
+                grid-area: brand;
+                min-width: 0;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 700;
+                overflow-wrap: anywhere;
+            }
+
+            .acc-row {
+                display: flex;
+                min-width: 0;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 4px;
+                padding-left: 9px;
+                border-left: 1px solid var(--border);
+                font-variant-numeric: tabular-nums;
+            }
+
+            .acc-row:nth-child(4) {
+                grid-area: qty;
+            }
+
+            .acc-row:nth-child(5) {
+                grid-area: val;
+            }
+
+            .acc-row:nth-child(6) {
+                grid-area: contribution;
+            }
+
+            .acc-lbl {
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: .04em;
+                text-transform: uppercase;
+            }
+
+            .acc-val {
+                color: var(--text-mid);
+                font-size: 11px;
+                font-weight: 700;
+                text-align: right;
+            }
+
+            .acc-val.acc-bold {
+                color: var(--green);
+                font-weight: 900;
+            }
+
+            .acc-stores {
+                grid-column: 1 / -1;
+                min-width: 0;
+                margin-top: 3px;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--card);
+                overflow-x: auto;
+            }
+
+            .acc-stores-h h4 {
+                margin: 0 0 10px;
+                color: var(--text-strong);
+                font-size: 11px;
+                line-height: 1.45;
+            }
+
+            .acc-stores-head,.acc-store-row,.acc-stores-foot {
+                display: grid;
+                grid-template-columns: 28px minmax(150px,2fr) repeat(3,minmax(75px,.8fr));
+                align-items: center;
+                gap: 8px;
+                min-width: 440px;
+                padding: 7px 8px;
+            }
+
+            .acc-stores-head {
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 800;
+                text-align: right;
+                text-transform: uppercase;
+            }
+
+            .acc-stores-head span:first-child,.acc-stores-foot span:first-child {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .acc-store-row {
+                border-top: 1px solid var(--border);
+                color: var(--text-mid);
+                font-size: 10px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .acc-s-no {
+                color: var(--muted);
+                text-align: center;
+            }
+
+            .acc-s-nm {
+                min-width: 0;
+                color: var(--text-strong);
+                font-weight: 750;
+                overflow-wrap: anywhere;
+            }
+
+            .acc-s-qty,.acc-s-val,.acc-s-pct {
+                text-align: right;
+            }
+
+            .acc-s-qty.acc-bold {
+                color: var(--green);
+                font-weight: 900;
+            }
+
+            .acc-stores-foot {
+                border-top: 1px solid var(--border);
+                color: var(--text-strong);
+                font-size: 10px;
+                font-weight: 900;
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .acc-foot {
+                display: grid;
+                grid-template-columns: minmax(0,1fr) repeat(2,minmax(100px,.3fr));
+                gap: 12px;
+                margin-top: 10px;
+                padding: 11px 14px;
+                border: 1px solid color-mix(in srgb,var(--green) 35%,var(--border));
+                border-radius: 10px;
+                background: color-mix(in srgb,var(--green) 9%,var(--sub));
+                color: var(--text-strong);
+                font-size: 11px;
+                font-weight: 900;
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+            }
+
+            .acc-foot-lbl {
+                text-align: left;
+            }
+
+            .acc-foot-qty {
+                color: var(--green);
+            }
+
+            .acc-empty {
+                padding: 24px 12px;
+                border: 1px dashed var(--border);
+                border-radius: 10px;
+                color: var(--muted);
+                font-size: 12px;
+                text-align: center;
+            }
+
+            @media (max-width: 640px) {
+                .acc-card {
+                    grid-template-columns: 30px minmax(0,1fr) minmax(0,1fr);
+                    grid-template-areas:
+                        "rank name name"
+                        "rank brand brand"
+                        "rank qty val"
+                        "rank contribution contribution";
+                    gap: 8px;
+                    padding: 10px;
+                }
+
+                .acc-row {
+                    padding: 7px 8px;
+                    border: 1px solid var(--border);
+                    border-radius: 8px;
+                    background: var(--card);
+                    align-items: flex-start;
+                }
+
+                .acc-row:nth-child(6) {
+                    align-items: flex-end;
+                }
+
+                .acc-stores {
+                    grid-column: 1 / -1;
+                    padding: 9px;
+                }
+
+                .acc-foot {
+                    grid-template-columns: minmax(0,1fr) repeat(2,minmax(70px,.45fr));
+                    gap: 7px;
+                    padding: 10px;
+                    font-size: 10px;
+                }
+            }
+
             .cat-detail table.pivot-tbl .target-input {
                 width: 92px;
                 background: var(--sub);
@@ -51208,7 +51460,7 @@
                     ? '<button class="btn' + (state.displaySettingsOpen ? ' active' : '') + '" onclick="toggleDisplaySettings()">⚙ Tampilan</button>'
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
-                const reportsLink = '<a class="btn" href="Report years/" style="text-decoration:none">Report Years</a>';
+                const reportsLink = '<a class="btn" href="report-years/" style="text-decoration:none">Report Years</a>';
                 const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
                 return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + reportsLink + pptLink + displaySettings + languageControl + account + '</div>';
             }
