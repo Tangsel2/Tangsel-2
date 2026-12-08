@@ -38649,6 +38649,26 @@
                 font-size: 11px;
             }
 
+            .kpi-mini.kpi-mtd-trigger {
+                border: 0;
+                background: transparent;
+                padding: 4px 6px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background .15s ease, transform .15s ease;
+            }
+
+            .kpi-mini.kpi-mtd-trigger:hover,
+            .kpi-mini.kpi-mtd-trigger:focus-visible {
+                background: rgba(45, 212, 191, .10);
+                outline: 2px solid var(--green);
+                outline-offset: 2px;
+            }
+
+            .kpi-mini.kpi-mtd-trigger:active {
+                transform: scale(.96);
+            }
+
             .kpi-mini .l {
                 color: var(--green);
                 font-weight: 800;
@@ -38676,6 +38696,24 @@
             .kv-row {
                 display: flex;
                 justify-content: space-between;
+            }
+
+            .kv-row.kv-row-clickable {
+                width: 100%;
+                border: 0;
+                background: transparent;
+                padding: 0;
+                border-radius: 6px;
+                cursor: pointer;
+                text-align: left;
+                font: inherit;
+            }
+
+            .kv-row.kv-row-clickable:hover,
+            .kv-row.kv-row-clickable:focus-visible {
+                background: rgba(45, 212, 191, .10);
+                outline: 2px solid var(--green);
+                outline-offset: 2px;
             }
 
             .kv-row .k {
@@ -39061,7 +39099,7 @@
 
             .cat-store-metrics {
                 display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 8px;
             }
 
@@ -44129,6 +44167,186 @@
                 border: 0 !important;
                 background: transparent !important;
                 box-shadow: none !important;
+            }
+
+            .racing-detail .racing-leader-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+                gap: 10px;
+                margin: 4px 0 8px;
+            }
+
+            .racing-detail .racing-leader-card {
+                min-width: 0;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: linear-gradient(145deg, var(--card), var(--sub));
+                box-shadow: 0 5px 16px rgba(0,0,0,.12);
+            }
+
+            .racing-detail .racing-leader-card.is-total {
+                border-color: var(--blue);
+                background: linear-gradient(145deg, var(--sub), var(--card));
+            }
+
+            .racing-detail .racing-boltech-card {
+                border: 0;
+                background: linear-gradient(145deg, var(--card), var(--sub));
+                box-shadow: 0 7px 22px rgba(0,0,0,.12);
+            }
+
+            .racing-detail .racing-boltech-card.is-total {
+                background: linear-gradient(145deg, rgba(22,136,255,.13), var(--card) 60%, var(--sub));
+                box-shadow: 0 8px 24px rgba(22,136,255,.12);
+            }
+
+            .racing-detail .racing-boltech-card .racing-leader-kpi,
+            .racing-detail .racing-boltech-card .racing-leader-detail {
+                border: 0;
+                background: rgba(0,0,0,.045);
+            }
+
+            .racing-detail .racing-mom-band {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 7px;
+                margin-top: 8px;
+                padding: 9px;
+                border-radius: 10px;
+                background: linear-gradient(120deg, rgba(22,136,255,.11), rgba(0,150,136,.08));
+            }
+
+            .racing-detail .racing-mom-item {
+                min-width: 0;
+            }
+
+            .racing-detail .racing-mom-item span {
+                display: block;
+                color: var(--muted);
+                font-size: 8px;
+                font-weight: 800;
+                letter-spacing: .35px;
+                text-transform: uppercase;
+            }
+
+            .racing-detail .racing-mom-item strong {
+                display: block;
+                margin-top: 4px;
+                color: var(--text-strong);
+                font-size: 11px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                overflow-wrap: anywhere;
+            }
+
+            .racing-detail .racing-mom-item small {
+                display: block;
+                margin-top: 2px;
+                color: var(--muted);
+                font-size: 8px;
+            }
+
+            .racing-detail .racing-leader-head {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .racing-detail .racing-leader-name {
+                color: var(--text-strong);
+                font-size: 13px;
+                font-weight: 800;
+                overflow-wrap: anywhere;
+            }
+
+            .racing-detail .racing-leader-score {
+                flex: 0 0 auto;
+                padding: 6px 8px;
+                border-radius: 9px;
+                background: var(--sub);
+                text-align: center;
+                font-size: 12px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .racing-detail .racing-leader-score small {
+                display: block;
+                margin-top: 2px;
+                color: var(--muted);
+                font-size: 8px;
+                letter-spacing: .4px;
+            }
+
+            .racing-detail .racing-leader-progress {
+                height: 4px;
+                margin: 10px 0;
+                overflow: hidden;
+                border-radius: 999px;
+                background: var(--border);
+            }
+
+            .racing-detail .racing-leader-progress span {
+                display: block;
+                height: 100%;
+                border-radius: inherit;
+                background: linear-gradient(90deg, var(--blue), var(--green));
+            }
+
+            .racing-detail .racing-leader-kpis {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 7px;
+            }
+
+            .racing-detail .racing-leader-kpi,
+            .racing-detail .racing-leader-detail {
+                min-width: 0;
+                padding: 7px 8px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: rgba(0,0,0,.08);
+            }
+
+            .racing-detail .racing-leader-kpi span,
+            .racing-detail .racing-leader-detail span {
+                display: block;
+                color: var(--muted);
+                font-size: 8px;
+                font-weight: 800;
+                letter-spacing: .35px;
+                text-transform: uppercase;
+            }
+
+            .racing-detail .racing-leader-kpi strong,
+            .racing-detail .racing-leader-detail strong {
+                display: block;
+                margin-top: 4px;
+                color: var(--text-strong);
+                font-size: 10px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                overflow-wrap: anywhere;
+            }
+
+            .racing-detail .racing-leader-details {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+                margin-top: 7px;
+            }
+
+            @media (max-width: 560px) {
+                .racing-detail .racing-leader-kpis,
+                .racing-detail .racing-leader-details {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .racing-detail .racing-mom-band {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
             }
 
             .racing-detail .cat-ero-box {
@@ -51460,7 +51678,7 @@
                     ? '<button class="btn' + (state.displaySettingsOpen ? ' active' : '') + '" onclick="toggleDisplaySettings()">⚙ Tampilan</button>'
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
-                const reportsLink = '<a class="btn" href="report-years/" style="text-decoration:none">Report Years</a>';
+                const reportsLink = '<a class="btn" href="Report years/" style="text-decoration:none">Report Years</a>';
                 const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
                 return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + reportsLink + pptLink + displaySettings + languageControl + account + '</div>';
             }
@@ -52822,6 +53040,7 @@
                     nameByCode: Object.create(null),
                     siteCodeByName: Object.create(null),
                     tshByStore: Object.create(null),
+                    storeLeaderByStore: Object.create(null),
                     channelByStore: Object.create(null)
                 };
                 if (storeReferenceSheetName) {
@@ -52835,6 +53054,7 @@
                         const storeCol = header.findIndex(c => c.startsWith('nama toko') || c === 'toko' || c.startsWith('site desc'));
                         const siteCodeCol = header.findIndex(c => /^(site code|kode toko|kode toko sap)$/.test(c));
                         const tshCol = header.findIndex(c => /^(tsh|nama tsh|leader)$/.test(c));
+                        const storeLeaderCol = header.findIndex(c => /^(sl\s*\/\s*jsl|store leader|nama store leader|store leader name|sales leader|nama sales leader|nama sl|sl)$/.test(c));
                         const channelCol = header.findIndex(c => /^(channel|chanel)$/.test(c));
                         if (storeCol === -1)
                             continue;
@@ -52855,6 +53075,9 @@
                             const tsh = tshCol !== -1 && row[tshCol] != null ? String(row[tshCol]).trim() : '';
                             if (tsh)
                                 storeReference.tshByStore[store] = tsh;
+                            const storeLeader = storeLeaderCol !== -1 && row[storeLeaderCol] != null ? String(row[storeLeaderCol]).trim() : '';
+                            if (storeLeader)
+                                storeReference.storeLeaderByStore[store] = storeLeader;
                             const channel = channelCol !== -1 && row[channelCol] != null ? String(row[channelCol]).trim().toUpperCase() : '';
                             if (channel)
                                 storeReference.channelByStore[store] = channel;
@@ -53068,11 +53291,8 @@
                 }
                 );
 
-                // Gabungkan daftar toko dari transaksi dengan toko yang ada di SEMUA sheet Target (mis. toko
-                // baru yang belum punya transaksi sama sekali di bulan itu - tetap harus muncul di dashboard
-                // dengan MTD 0 & pencapaian 0%, bukan hilang begitu saja karena belum ada penjualan), serta
-                // gabungkan mapping toko->leader dari semua sheet Target sekaligus (dipakai sbg fallback per
-                // bulan bila suatu bulan tidak menyebut leader toko tsb).
+                // Gabungkan toko dari transaksi, sheet Target, dan STO; assignment SL/JSL dari STO menjadi
+                // sumber utama scope leader, sedangkan mapping Target hanya menjadi fallback bila STO kosong.
                 const allTargetResults = Object.keys(targetsByMonthResult).map(k => targetsByMonthResult[k]).concat(defaultTargetResult ? [defaultTargetResult] : []);
                 const leaderByStoreMerged = {};
                 const targetOnlyStoresSet = new Set();
@@ -53085,6 +53305,10 @@
                     );
                 }
                 );
+                Object.keys(storeReference.storeLeaderByStore).forEach(function(store) {
+                    targetOnlyStoresSet.add(store);
+                    leaderByStoreMerged[store] = storeReference.storeLeaderByStore[store];
+                });
                 Object.keys(brandTargetResult.targets).forEach(n => targetOnlyStoresSet.add(n));
                 const targetOnlyStores = [...targetOnlyStoresSet].filter(name => !storeCodes.includes(name));
                 if (targetOnlyStores.length)
@@ -53103,7 +53327,7 @@
                     const shareVas = groupTotals.vas / overallForShare;
                     const leaderStoreTotals = {};
                     storeCodes.forEach(sc => {
-                        const leader = leaderByStore[sc] || leaderByStoreMerged[sc] || 'Tanpa Leader';
+                        const leader = leaderByStoreMerged[sc] || leaderByStore[sc] || 'Tanpa Leader';
                         leaderStoreTotals[leader] = (leaderStoreTotals[leader] || 0) + (targets.store[sc] || 0);
                     }
                     );
@@ -54158,6 +54382,7 @@
                     agg[st.site_code].v += racingOpVal(r);
                 });
                 const factor = (isProjectionMode() && d.projectionDays > 0) ? d.dim / d.projectionDays : 1;
+                const daysLeft = categoryPeriodStats(d, 'Operator').daysLeft;
                 let allQ = 0
                   , allV = 0;
                 const rows = stores.map(function(st) {
@@ -54177,7 +54402,8 @@
                         eq: Math.round(a.q * factor),
                         ev: pp.compareValue,
                         gap: a.v - pp.target,
-                        pct: pp.hasTarget ? pp.pct : null
+                        pct: pp.hasTarget ? pp.pct : null,
+                        targetPerDay: pp.target > 0 && daysLeft > 0 ? Math.max(pp.target - a.v, 0) / daysLeft : null
                     };
                 }).filter(function(r) {
                     return r.t > 0 || r.q > 0;
@@ -54197,6 +54423,7 @@
                         eq: 0,
                         ev: 0,
                         gap: 0,
+                        targetPerDay: 0,
                         needV: 0,
                         addV: 0,
                         addQ: 0
@@ -54219,7 +54446,7 @@
                   , sim = 'background:#7a5a00;color:#fff;';
                 function cells(o, useScale) {
                     const bg = useScale ? scale(o.pct) : '';
-                    return '<td>' + (o.t > 0 ? num(o.t) : '-') + '</td><td>' + num(o.q) + '</td><td>' + num(o.v) + '</td><td>' + num(o.eq) + '</td><td>' + num(o.ev) + '</td>' + '<td>' + (o.t > 0 ? num(o.gap) : '-') + '</td>' + '<td style="font-weight:800;' + (bg ? 'background:' + bg + ';' : '') + '">' + (o.pct === null ? '-' : fmtPct(o.pct)) + '</td>' + '<td>' + (o.t > 0 ? num(o.needV) : '-') + '</td>' + '<td style="font-weight:800;' + (o.t > 0 && o.addQ === 0 ? 'color:var(--green);' : (o.addQ > 0 ? 'color:var(--red);' : '')) + '">' + (o.t <= 0 ? '-' : (o.addV <= 0 ? '\u2714' : '+' + num(o.addQ))) + '</td>' + '<td style="font-weight:800;">' + (o.addV > 0 ? num(o.addV) : '-') + '</td>' + '<td style="font-weight:800;">' + (o.t > 0 ? fmtPct((o.v + o.addV) / o.t * 100) : '-') + '</td>';
+                    return '<td>' + (o.t > 0 ? num(o.t) : '-') + '</td><td>' + num(o.q) + '</td><td>' + num(o.v) + '</td><td>' + num(o.eq) + '</td><td>' + num(o.ev) + '</td>' + '<td>' + (o.t > 0 ? num(o.gap) : '-') + '</td>' + '<td style="font-weight:800;' + (bg ? 'background:' + bg + ';' : '') + '">' + (o.pct === null ? '-' : fmtPct(o.pct)) + '</td><td>' + (o.targetPerDay === null || o.targetPerDay === undefined ? '-' : num(o.targetPerDay)) + '</td>' + '<td>' + (o.t > 0 ? num(o.needV) : '-') + '</td>' + '<td style="font-weight:800;' + (o.t > 0 && o.addQ === 0 ? 'color:var(--green);' : (o.addQ > 0 ? 'color:var(--red);' : '')) + '">' + (o.t <= 0 ? '-' : (o.addV <= 0 ? '\u2714' : '+' + num(o.addQ))) + '</td>' + '<td style="font-weight:800;">' + (o.addV > 0 ? num(o.addV) : '-') + '</td>' + '<td style="font-weight:800;">' + (o.t > 0 ? fmtPct((o.v + o.addV) / o.t * 100) : '-') + '</td>';
                 }
                 function kpi(lbl, main, sub, hi) {
                     return '<div style="border:1px solid var(--border);border-radius:8px;padding:5px 9px;line-height:1.25;' + (hi ? 'background:rgba(255,200,60,.14);' : '') + '">' + '<div style="font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.02em;">' + lbl + '</div>' + '<div style="font-size:15px;font-weight:800;color:var(--text-strong);">' + main + '</div>' + '<div style="font-size:10px;color:var(--muted);">' + sub + '</div></div>';
@@ -54227,7 +54454,7 @@
                 const grp = racingGroupByArea(rows, function(r) {
                     return r.name;
                 });
-                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">' + (grp ? 'TSH / Store' : 'Store') + '</th><th rowspan="2" style="' + st + '">Target ' + G.label + '</th><th colspan="2" style="' + st + '">MTD</th><th colspan="2" style="' + st + '">Estimasi</th><th rowspan="2" style="' + st + '">GAP</th><th rowspan="2" style="' + st + '">%</th>' + '<th colspan="4" style="' + sim + '">SIMULASI ACHIEVEMENT ' + pf(PCT) + '%</th></tr>' + '<tr><th style="' + st + '">QTY</th><th style="' + st + '">VALUE</th><th style="' + st + '">QTY</th><th style="' + st + '">VALUE</th>' + '<th style="' + sim + '">Value<br>dibutuhkan</th><th style="' + sim + '">Tambah<br>Qty</th><th style="' + sim + '">Tambah Value<br>(Rp)</th><th style="' + sim + '">% Achv<br>hasil</th></tr></thead>';
+                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">' + (grp ? 'TSH / Store' : 'Store') + '</th><th rowspan="2" style="' + st + '">Target ' + G.label + '</th><th colspan="2" style="' + st + '">MTD</th><th colspan="2" style="' + st + '">Estimasi</th><th rowspan="2" style="' + st + '">GAP</th><th rowspan="2" style="' + st + '">%</th><th rowspan="2" style="' + st + '">Target / Hari</th>' + '<th colspan="4" style="' + sim + '">SIMULASI ACHIEVEMENT ' + pf(PCT) + '%</th></tr>' + '<tr><th style="' + st + '">QTY</th><th style="' + st + '">VALUE</th><th style="' + st + '">QTY</th><th style="' + st + '">VALUE</th>' + '<th style="' + sim + '">Value<br>dibutuhkan</th><th style="' + sim + '">Tambah<br>Qty</th><th style="' + sim + '">Tambah Value<br>(Rp)</th><th style="' + sim + '">% Achv<br>hasil</th></tr></thead>';
                 const byAdd = function(a, b) {
                     return (b.addV - a.addV) || (b.v - a.v);
                 };
@@ -54277,7 +54504,8 @@
                             eq: Math.round(a.q * factor),
                             ev: pp.compareValue,
                             gap: a.v - pp.target,
-                            pct: pp.hasTarget ? pp.pct : null
+                            pct: pp.hasTarget ? pp.pct : null,
+                            targetPerDay: pp.target > 0 && daysLeft > 0 ? Math.max(pp.target - a.v, 0) / daysLeft : null
                         };
                         const avg = a.q > 0 ? a.v / a.q : avgSt;
                         o.needV = o.t > 0 ? o.t * PCT / 100 : 0;
@@ -54295,7 +54523,7 @@
                     if (open) {
                         const eros = eroRowsOf(r);
                         if (!eros.length)
-                            h += '<tr class="sim-ero"><td class="cat-nm" colspan="12" style="text-align:left;font-style:italic;">Belum ada data ERO untuk toko ini.</td></tr>';
+                            h += '<tr class="sim-ero"><td class="cat-nm" colspan="13" style="text-align:left;font-style:italic;">Belum ada data ERO untuk toko ini.</td></tr>';
                         eros.forEach(function(e) {
                             h += '<tr class="sim-ero"><td class="cat-nm" style="text-align:left;font-weight:500;">\uD83D\uDC64 ' + escapeHtml(e.name) + '</td>' + cells(e, true) + '</tr>';
                         });
@@ -54362,7 +54590,8 @@
                         name: r.name,
                         dv: dv,
                         cq: cq,
-                        cv: cv
+                        cv: cv,
+                        targetPerDay: r.targetPerDay
                     };
                 }).filter(function(r) {
                     return r && (r.dv > 0 || r.cv > 0);
@@ -54381,6 +54610,7 @@
                         dv: 0,
                         cq: 0,
                         cv: 0,
+                        targetPerDay: 0,
                         needV: 0,
                         addV: 0,
                         addQ: 0
@@ -54399,7 +54629,7 @@
                     const sob = o.dv > 0 ? o.cv / o.dv * 100 : null
                       , sob2 = o.dv > 0 ? (o.cv + o.addV) / (o.dv + o.addV) * 100 : null;
                     const ok = o.dv > 0 && o.addV <= 0;
-                    return '<td>' + num(o.dv) + '</td><td>' + num(o.cq) + '</td><td>' + num(o.cv) + '</td>' + sobStdTd(sob, 'acc') + '<td>' + (o.dv > 0 ? num(o.needV) : '-') + '</td>' + '<td style="font-weight:800;' + (ok ? 'color:var(--green);' : (o.addQ > 0 ? 'color:var(--red);' : '')) + '">' + (o.dv <= 0 ? '-' : (ok ? '\u2714' : '+' + num(o.addQ))) + '</td>' + '<td style="font-weight:800;">' + (o.addV > 0 ? num(o.addV) : '-') + '</td>' + sobStdTd(sob2, 'acc');
+                    return '<td>' + num(o.dv) + '</td><td>' + num(o.cq) + '</td><td>' + num(o.cv) + '</td>' + sobStdTd(sob, 'acc') + '<td>' + (o.targetPerDay > 0 ? num(o.targetPerDay) : '-') + '</td><td>' + (o.dv > 0 ? num(o.needV) : '-') + '</td>' + '<td style="font-weight:800;' + (ok ? 'color:var(--green);' : (o.addQ > 0 ? 'color:var(--red);' : '')) + '">' + (o.dv <= 0 ? '-' : (ok ? '\u2714' : '+' + num(o.addQ))) + '</td>' + '<td style="font-weight:800;">' + (o.addV > 0 ? num(o.addV) : '-') + '</td>' + sobStdTd(sob2, 'acc');
                 }
                 function kpi(lbl, main, sub, hi) {
                     return '<div style="border:1px solid var(--border);border-radius:8px;padding:5px 9px;line-height:1.25;' + (hi ? 'background:rgba(255,200,60,.14);' : '') + '">' + '<div style="font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.02em;">' + lbl + '</div>' + '<div style="font-size:15px;font-weight:800;color:var(--text-strong);">' + main + '</div>' + '<div style="font-size:10px;color:var(--muted);">' + sub + '</div></div>';
@@ -54407,7 +54637,7 @@
                 const grp = racingGroupByArea(rows, function(r) {
                     return r.name;
                 });
-                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">' + (grp ? 'TSH / Store' : 'Store') + '</th><th rowspan="2" style="' + st + '">Value<br>Semua Kategori</th><th colspan="2" style="' + st + '">Accessories MTD</th><th rowspan="2" style="' + st + '">SOB<br>sekarang</th>' + '<th colspan="4" style="' + sim + '">SIMULASI SOB ' + pf(T) + '%</th></tr>' + '<tr><th style="' + st + '">Qty</th><th style="' + st + '">Value</th>' + '<th style="' + sim + '">Value Acc<br>dibutuhkan</th><th style="' + sim + '">Tambah<br>Qty</th><th style="' + sim + '">Tambah Value<br>(Rp)</th><th style="' + sim + '">Hasil<br>SOB</th></tr></thead>';
+                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">' + (grp ? 'TSH / Store' : 'Store') + '</th><th rowspan="2" style="' + st + '">Value<br>Semua Kategori</th><th colspan="2" style="' + st + '">Accessories MTD</th><th rowspan="2" style="' + st + '">SOB<br>sekarang</th><th rowspan="2" style="' + st + '">Target / Hari</th>' + '<th colspan="4" style="' + sim + '">SIMULASI SOB ' + pf(T) + '%</th></tr>' + '<tr><th style="' + st + '">Qty</th><th style="' + st + '">Value</th>' + '<th style="' + sim + '">Value Acc<br>dibutuhkan</th><th style="' + sim + '">Tambah<br>Qty</th><th style="' + sim + '">Tambah Value<br>(Rp)</th><th style="' + sim + '">Hasil<br>SOB</th></tr></thead>';
                 const byAdd = function(a, b) {
                     return (b.addV - a.addV) || (b.dv - a.dv);
                 };
@@ -54479,6 +54709,7 @@
                     return {
                         name: r.name,
                         achvKey: r.achvKey,
+                        targetPerDay: r.targetPerDay,
                         dq: dq,
                         dv: dv,
                         cq: cq,
@@ -54500,6 +54731,7 @@
                         dv: 0,
                         cq: 0,
                         cv: 0,
+                        targetPerDay: 0,
                         need: 0,
                         add: 0,
                         val: 0
@@ -54521,7 +54753,7 @@
                     const ar = o.dq > 0 ? o.cq / o.dq * 100 : null;
                     const ok = o.add === 0 && o.dq > 0;
                     const ar2 = o.dq > 0 ? (o.cq + o.add) / o.dq * 100 : null;
-                    return '<td>' + num(o.dq) + '</td><td>' + num(o.dv) + '</td><td>' + num(o.cq) + '</td><td>' + (o.cv ? num(o.cv) : '-') + '</td>' + '<td style="font-weight:800;color:' + (ar === null ? 'var(--muted-2)' : arColor(kind, ar)) + ';">' + fmtPct(ar) + '</td>' + '<td>' + num(o.cq + o.add) + '</td>' + '<td style="font-weight:800;' + (ok ? 'color:var(--green);' : (o.add > 0 ? 'color:var(--red);' : '')) + '">' + (ok ? '\u2714' : (o.add > 0 ? '+' + num(o.add) : '-')) + '</td>' + '<td style="font-weight:800;">' + (o.add > 0 ? num(o.val) : '-') + '</td>' + '<td style="font-weight:800;color:' + (ar2 === null ? 'var(--muted-2)' : arColor(kind, ar2)) + ';">' + fmtPct(ar2) + '</td>';
+                    return '<td>' + num(o.dq) + '</td><td>' + num(o.dv) + '</td><td>' + num(o.cq) + '</td><td>' + (o.cv ? num(o.cv) : '-') + '</td>' + '<td style="font-weight:800;color:' + (ar === null ? 'var(--muted-2)' : arColor(kind, ar)) + ';">' + fmtPct(ar) + '</td><td>' + (o.targetPerDay > 0 ? num(o.targetPerDay) : '-') + '</td>' + '<td>' + num(o.cq + o.add) + '</td>' + '<td style="font-weight:800;' + (ok ? 'color:var(--green);' : (o.add > 0 ? 'color:var(--red);' : '')) + '">' + (ok ? '\u2714' : (o.add > 0 ? '+' + num(o.add) : '-')) + '</td>' + '<td style="font-weight:800;">' + (o.add > 0 ? num(o.val) : '-') + '</td>' + '<td style="font-weight:800;color:' + (ar2 === null ? 'var(--muted-2)' : arColor(kind, ar2)) + ';">' + fmtPct(ar2) + '</td>';
                 }
                 function kpi(lbl, main, sub, hi) {
                     return '<div style="border:1px solid var(--border);border-radius:8px;padding:5px 9px;line-height:1.25;' + (hi ? 'background:rgba(255,200,60,.14);' : '') + '">' + '<div style="font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.02em;">' + lbl + '</div>' + '<div style="font-size:15px;font-weight:800;color:var(--text-strong);">' + main + '</div>' + '<div style="font-size:10px;color:var(--muted);">' + sub + '</div></div>';
@@ -54529,7 +54761,7 @@
                 const grp = racingGroupByArea(rows, function(r) {
                     return r.name;
                 });
-                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">' + (grp ? 'TSH / Store' : 'Store') + '</th><th colspan="2" style="' + th + '">Device</th><th colspan="2" style="' + th + '">' + label + '</th><th rowspan="2" style="' + th + '">AR<br>sekarang</th>' + '<th colspan="4" style="' + sim + '">SIMULASI ' + tgt + '% AR</th></tr>' + '<tr><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">Qty</th><th style="' + th + '">Value</th>' + '<th style="' + sim + '">' + label + '<br>dibutuhkan</th><th style="' + sim + '">Tambah<br>Qty</th><th style="' + sim + '">Tambah Value<br>(Rp)</th><th style="' + sim + '">AR hasil<br>simulasi</th></tr></thead>';
+                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">' + (grp ? 'TSH / Store' : 'Store') + '</th><th colspan="2" style="' + th + '">Device</th><th colspan="2" style="' + th + '">' + label + '</th><th rowspan="2" style="' + th + '">AR<br>sekarang</th><th rowspan="2" style="' + th + '">Target / Hari</th>' + '<th colspan="4" style="' + sim + '">SIMULASI ' + tgt + '% AR</th></tr>' + '<tr><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">Qty</th><th style="' + th + '">Value</th>' + '<th style="' + sim + '">' + label + '<br>dibutuhkan</th><th style="' + sim + '">Tambah<br>Qty</th><th style="' + sim + '">Tambah Value<br>(Rp)</th><th style="' + sim + '">AR hasil<br>simulasi</th></tr></thead>';
                 const byAdd = function(a, b) {
                     return (b.add - a.add) || (b.dq - a.dq);
                 };
@@ -54546,6 +54778,7 @@
                           , add = Math.max(0, need - cq);
                         return {
                             name: e.name,
+                            targetPerDay: r.targetPerDay !== null && r.targetPerDay !== undefined && src.length > 0 ? r.targetPerDay / src.length : null,
                             dq: dq,
                             dv: dv,
                             cq: cq,
@@ -54565,7 +54798,7 @@
                     if (open) {
                         const eros = eroRowsOf(r);
                         if (!eros.length)
-                            h += '<tr class="sim-ero"><td class="cat-nm" colspan="10" style="text-align:left;font-style:italic;">Belum ada data ERO untuk toko ini.</td></tr>';
+                            h += '<tr class="sim-ero"><td class="cat-nm" colspan="11" style="text-align:left;font-style:italic;">Belum ada data ERO untuk toko ini.</td></tr>';
                         eros.forEach(function(e) {
                             h += '<tr class="sim-ero"><td class="cat-nm" style="text-align:left;font-weight:500;">\uD83D\uDC64 ' + escapeHtml(e.name) + '</td>' + cells(e) + '</tr>';
                         });
@@ -54647,6 +54880,7 @@
                   , manual = state.rcSimTgt || {};
                 const PCT = state.rcSimPct || 0
                   , VMODE = state.rcSimMode === 'val';
+                const daysLeft = categoryPeriodStats(d, 'Repair Contract').daysLeft;
                 const rows = c.rows.map(function(r) {
                     const x = sx[r.code] || {
                         dq: 0,
@@ -54681,6 +54915,7 @@
                     return {
                         gap: r.av - tv,
                         pct: tv > 0 ? r.av * fct / tv * 100 : null,
+                        targetPerDay: tv > 0 && daysLeft > 0 ? Math.max(tv - r.av, 0) / daysLeft : null,
                         code: r.code,
                         src: src,
                         name: r.name,
@@ -54707,6 +54942,7 @@
                 function sum(list) {
                     const o = {
                         tv: 0,
+                        targetPerDay: 0,
                         aq: 0,
                         av: 0,
                         eq: 0,
@@ -54747,7 +54983,7 @@
                         manual: 'diisi manual'
                     }[o.src] || 'belum ada target - isi manual';
                     const tcell = o.code !== undefined ? '<td title="Sumber target: ' + srcTxt + '" style="' + (o.src === 'manual' ? 'background:rgba(255,200,60,.3);' : '') + '"><input type="text" inputmode="numeric" value="' + (o.tv > 0 ? num(o.tv) : '') + '" placeholder="isi" style="width:112px;text-align:right;font-weight:700;" onchange="setRcSimTgt(\'' + String(o.code).replace(/'/g, "\\'") + '\',this.value)"></td>' : '<td' + bs + '>' + (o.tv > 0 ? num(o.tv) : '-') + '</td>';
-                    return tcell + '<td' + bs + '>' + num(o.dq) + '</td><td' + bs + '>' + num(o.dv) + '</td><td' + bs + '>' + num(o.rq) + '</td><td' + bs + '>' + num(o.rv) + '</td>' + '<td' + bs + '>' + num(o.eq) + '</td><td' + bs + '>' + num(o.ev) + '</td>' + '<td' + bs + '>' + (o.tv > 0 ? gapTxt(o.gap) : '-') + '</td><td style="font-weight:800;' + (o.pct !== null && o.pct < 100 ? 'background:rgba(255,122,92,.22);color:var(--red);' : '') + '">' + (o.pct === null ? '-' : fmtPct(o.pct)) + '</td>' + '<td style="font-weight:800;color:' + (o.ar === null ? 'var(--muted-2)' : arColor('rc', o.ar)) + ';">' + fmtPct(o.ar) + '</td>' + (VMODE ? '<td' + bs + '>' + (o.tv > 0 ? num(o.needV) : '-') + '</td>' + '<td style="font-weight:800;' + (o.tv > 0 && o.addQ === 0 ? 'color:var(--green);' : (o.addQ > 0 ? 'color:var(--red);' : '')) + '">' + (o.tv <= 0 ? '-' : (o.addV <= 0 ? '\u2714' : '+' + num(o.addQ))) + '</td>' + '<td style="font-weight:800;">' + (o.addV > 0 ? num(o.addV) : '-') + '</td>' + '<td style="font-weight:800;">' + (o.tv > 0 ? fmtPct((o.rv + o.addV) / o.tv * 100) : '-') + '</td>' + (function() {
+                    return tcell + '<td' + bs + '>' + num(o.dq) + '</td><td' + bs + '>' + num(o.dv) + '</td><td' + bs + '>' + num(o.rq) + '</td><td' + bs + '>' + num(o.rv) + '</td>' + '<td' + bs + '>' + num(o.eq) + '</td><td' + bs + '>' + num(o.ev) + '</td>' + '<td' + bs + '>' + (o.tv > 0 ? gapTxt(o.gap) : '-') + '</td><td style="font-weight:800;' + (o.pct !== null && o.pct < 100 ? 'background:rgba(255,122,92,.22);color:var(--red);' : '') + '">' + (o.pct === null ? '-' : fmtPct(o.pct)) + '</td><td' + bs + '>' + (o.targetPerDay > 0 ? num(o.targetPerDay) : '-') + '</td>' + '<td style="font-weight:800;color:' + (o.ar === null ? 'var(--muted-2)' : arColor('rc', o.ar)) + ';">' + fmtPct(o.ar) + '</td>' + (VMODE ? '<td' + bs + '>' + (o.tv > 0 ? num(o.needV) : '-') + '</td>' + '<td style="font-weight:800;' + (o.tv > 0 && o.addQ === 0 ? 'color:var(--green);' : (o.addQ > 0 ? 'color:var(--red);' : '')) + '">' + (o.tv <= 0 ? '-' : (o.addV <= 0 ? '\u2714' : '+' + num(o.addQ))) + '</td>' + '<td style="font-weight:800;">' + (o.addV > 0 ? num(o.addV) : '-') + '</td>' + '<td style="font-weight:800;">' + (o.tv > 0 ? fmtPct((o.rv + o.addV) / o.tv * 100) : '-') + '</td>' + (function() {
                         const ar2 = (o.dq > 0 && o.tv > 0) ? (o.rq + o.addQ) / o.dq * 100 : null;
                         return '<td style="font-weight:800;color:' + (ar2 === null ? 'var(--muted-2)' : arColor('rc', ar2)) + ';">' + fmtPct(ar2) + '</td>';
                     }
@@ -54800,6 +55036,7 @@
                         return {
                             name: e.name,
                             tv: tv,
+                            targetPerDay: tv > 0 && daysLeft > 0 ? Math.max(tv - x.v, 0) / daysLeft : null,
                             aq: x.q,
                             av: x.v,
                             eq: Math.round(x.q * fct),
@@ -54830,7 +55067,7 @@
                     let h = '<tr class="store-row-click' + (open ? ' store-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button\'))toggleCatSimStore(\'' + k + '\')" title="Klik nama toko untuk lihat simulasi per ERO toko ini"><td class="cat-nm" style="text-align:left;font-weight:600;cursor:pointer;">' + (open ? '\u25BE ' : '\u25B8 ') + escapeHtml(r.name) + '</td>' + cells(r, false) + '</tr>';
                     if (open) {
                         const eros = eroRowsOf(r)
-                          , nc = VMODE ? 16 : 15;
+                          , nc = VMODE ? 17 : 16;
                         if (!eros.length)
                             h += '<tr class="sim-ero"><td class="cat-nm" colspan="' + nc + '" style="text-align:left;font-style:italic;">Belum ada data ERO untuk toko ini.</td></tr>';
                         eros.forEach(function(e) {
@@ -54861,7 +55098,7 @@
                     return '<div style="border:1px solid var(--border);border-radius:8px;padding:5px 9px;line-height:1.25;' + (hi ? 'background:rgba(255,200,60,.14);' : '') + '">' + '<div style="font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.02em;">' + lbl + '</div>' + '<div style="font-size:15px;font-weight:800;color:var(--text-strong);">' + main + '</div>' + '<div style="font-size:10px;color:var(--muted);">' + sub + '</div></div>';
                 }
                 const sim = 'background:#7a5a00;color:#fff;';
-                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">TSH / Store</th><th rowspan="2" style="' + th + '">TARGET<br>VALUE</th><th colspan="2" style="' + th + '">Device + CE</th><th colspan="2" style="' + th + '">Repair Contract</th><th colspan="2" style="' + th + '">' + lbl + '</th><th rowspan="2" style="' + th + '">GAP</th><th rowspan="2" style="' + th + '">%</th>' + '<th rowspan="2" style="' + th + '">AR<br>Boltech</th><th rowspan="2" style="' + th + '">' + (VMODE ? 'Value<br>dibutuhkan' : 'RC<br>dibutuhkan') + '</th><th colspan="' + (VMODE ? 4 : 3) + '" style="' + sim + '">SIMULASI ' + (VMODE ? 'ACHIEVEMENT ' + pf(PCT) + '%' : pf(T) + '% AR') + '</th></tr>' + '<tr><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">QTY</th><th style="' + th + '">VALUE</th>' + '<th style="' + sim + '">Tambah<br>Qty RC</th><th style="' + sim + '">Tambah Value<br>(Rp)</th>' + (VMODE ? '<th style="' + sim + '">% Achv<br>hasil</th>' : '') + '<th style="' + sim + '">AR hasil<br>simulasi</th></tr></thead>';
+                const head = '<thead><tr><th rowspan="2" style="min-width:210px;text-align:left;">TSH / Store</th><th rowspan="2" style="' + th + '">TARGET<br>VALUE</th><th colspan="2" style="' + th + '">Device + CE</th><th colspan="2" style="' + th + '">Repair Contract</th><th colspan="2" style="' + th + '">' + lbl + '</th><th rowspan="2" style="' + th + '">GAP</th><th rowspan="2" style="' + th + '">%</th><th rowspan="2" style="' + th + '">Target / Hari</th>' + '<th rowspan="2" style="' + th + '">AR<br>Boltech</th><th rowspan="2" style="' + th + '">' + (VMODE ? 'Value<br>dibutuhkan' : 'RC<br>dibutuhkan') + '</th><th colspan="' + (VMODE ? 4 : 3) + '" style="' + sim + '">SIMULASI ' + (VMODE ? 'ACHIEVEMENT ' + pf(PCT) + '%' : pf(T) + '% AR') + '</th></tr>' + '<tr><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">Qty</th><th style="' + th + '">Value</th><th style="' + th + '">QTY</th><th style="' + th + '">VALUE</th>' + '<th style="' + sim + '">Tambah<br>Qty RC</th><th style="' + sim + '">Tambah Value<br>(Rp)</th>' + (VMODE ? '<th style="' + sim + '">% Achv<br>hasil</th>' : '') + '<th style="' + sim + '">AR hasil<br>simulasi</th></tr></thead>';
                 return '<div class="cat-ero-box" style="margin:6px 0 10px;padding:8px 10px;border-left:3px solid var(--yellow);text-align:left;white-space:normal;">' + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;"><b>🎯 Simulasi Repair Contract</b>' + '<button class="pv-btn' + (VMODE ? '' : ' on') + '" onclick="setRcSimMode(\'ar\')">🛡️ Target by AR</button><button class="pv-btn' + (VMODE ? ' on' : '') + '" onclick="setRcSimMode(\'val\')">TARGET BY VALUE</button>' + (VMODE ? '<label style="font-size:11px;">Target Achievement <input type="number" min="0" max="1000" step="1" value="' + PCT + '" style="width:64px;" onchange="setRcSimPct(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimPct(this.value)"> %</label>' : '<label style="font-size:11px;">Target AR <input type="number" min="0" max="500" step="0.5" value="' + T + '" style="width:64px;" onchange="setRcSimTarget(this.value)" onkeydown="if(event.key===\'Enter\')setRcSimTarget(this.value)"> %</label>') + '</div>' + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 8px;">' + (VMODE ? kpi('Target Value', 'Rp ' + num(tot.tv), 'dikejar ' + pf(PCT) + '% = Rp ' + num(tot.tv * PCT / 100)) + kpi('Value RC MTD', 'Rp ' + num(tot.rv), tot.tv > 0 ? fmtPct(tot.rv / tot.tv * 100) + ' dari target' : 'belum ada target') + kpi('Kekurangan (tiap toko)', 'Rp ' + num(tot.addV), '≈ ' + num(tot.addQ) + ' qty RC', true) : kpi('AR sekarang', fmtPct(tot.ar), num(tot.rq) + ' RC / ' + num(tot.dq) + ' unit Device+CE') + kpi('Target AR ' + pf(T) + '% (gabungan)', num(needAgg) + ' RC', tot.dq > 0 ? 'tambah ' + num(addAgg) + ' qty ≈ Rp ' + num(addAgg * avgAll) : '-') + kpi('Kekurangan (tiap toko)', '+' + num(tot.add) + ' qty', '≈ Rp ' + num(tot.val), true)) + '</div>' + '<div class="pivot-wrap"><table class="pivot-tbl pv-hp">' + head + '<tbody>' + body + '</tbody><tfoot><tr class="pv-total"><td style="text-align:left;font-weight:800;">GRAND TOTAL</td>' + cells(tot, true) + '</tr></tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Dikelompokkan per Area / TSH. <b>TARGET VALUE</b> tampil dari data asli dulu (Template TS2, sheet Target Operator kolom BOLTECH (fallback Target Racing); bila kosong memakai target kategori Repair Contract per toko di dashboard) dan bisa diubah langsung di kolomnya (sel kuning = diisi manual; kosongkan sel untuk kembali ke data asli). Device + CE (Qty, Value Device) dan Repair Contract (Qty, Value) sama dengan Tabel Pivot. TARGET, ' + lbl + ', GAP &amp; % sama dengan tombol 🏁 Racing Boltech (target = Template TS2 sheet Target Operator kolom BOLTECH (fallback Target Racing), value = total_nett_amount_with_tax, periode &amp; toko racing; toko channel Erablue / Operator / JB tidak ikut). <b>% Achievement:</b> Value dibutuhkan = Target Value &times; % yang dikejar; Tambah Value = Value dibutuhkan &minus; <b>Value Repair Contract MTD</b> (kolom Value Repair Contract di tabel ini, jadi Value MTD + Tambah Value = Value dibutuhkan); Tambah Qty = Tambah Value &divide; rata-rata harga RC toko (dibulatkan ke atas); AR hasil = (RC sekarang + Tambah Qty) &divide; Device+CE (perkiraan). Toko tanpa target tidak dihitung. <b>Target by AR:</b> RC dibutuhkan = target AR &times; (Qty Device + Qty CE), dibulatkan ke atas. Tambah Qty = dibutuhkan &minus; RC sekarang (toko yang sudah di atas target = 0). Tambah Value = Tambah Qty &times; rata-rata harga RC toko itu (Value RC &divide; Qty RC; toko tanpa RC memakai rata-rata semua toko). Baris area = jumlah toko di area itu.</div></div>';
             }
             function closeCatOperator() {
@@ -60199,10 +60436,12 @@
             }
             function kpiTargetMetrics(row, remainingDays) {
                 const gap = row.value - row.target;
-                const shortage = Math.max(row.target - row.value, 0);
+                const mtdValue = row.mtdValue == null ? row.value : row.mtdValue;
+                const shortage = Math.max(row.target - mtdValue, 0);
                 return {
                     gap: gap,
                     shortage: shortage,
+                    achievement: row.target > 0 ? row.value / row.target * 100 : null,
                     daily: remainingDays > 0 ? shortage / remainingDays : null
                 };
             }
@@ -60225,9 +60464,11 @@
                     return '<div class="daily-hierarchy-item">' + label +
                         '<div class="daily-hierarchy-metrics">' +
                         '<div><span>Target</span><strong>Rp ' + fmt(row.target) + '</strong></div>' +
-                        '<div><span>Value</span><strong>Rp ' + fmt(row.value) + '</strong></div>' +
+                        '<div><span>MTD</span><strong>Rp ' + fmt(row.mtdValue) + '</strong></div>' +
+                        '<div><span>EST</span><strong>Rp ' + fmt(row.value) + '</strong></div>' +
                         '<div><span>GAP</span><strong style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</strong></div>' +
-                        '<div><span>Kekurangan</span><strong style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</strong></div>' +
+                        '<div><span>Kekurangan (Target - MTD)</span><strong style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</strong></div>' +
+                        '<div><span>Pencapaian EST</span><strong>' + fmtPct(metrics.achievement) + '</strong></div>' +
                         '<div><span>Butuh / hari</span><strong>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</strong></div>' +
                         '<div><span>Qty</span><strong>' + fmt(row.qty) + '</strong></div>' +
                         '</div></div>';
@@ -60239,7 +60480,20 @@
                     return '';
                 const view = state.kpiTargetDetailView || 'category';
                 const path = state.kpiTargetDetailPath || [];
-                const rows = view === 'category' ? kpiTargetHierarchyRows(d, path) : kpiTargetDetailRows(d, view);
+                const sourceRows = view === 'category' ? kpiTargetHierarchyRows(d, path) : kpiTargetDetailRows(d, view);
+                const estimateFactor = isProjectionMode() && d.projectionDays > 0 ? d.dim / d.projectionDays : 1;
+                const rows = sourceRows.map(function(row) {
+                    return Object.assign({}, row, {
+                        mtdValue: row.value,
+                        value: row.value * estimateFactor,
+                        children: row.children ? row.children.map(function(child) {
+                            return Object.assign({}, child, {
+                                mtdValue: child.value,
+                                value: child.value * estimateFactor
+                            });
+                        }) : row.children
+                    });
+                });
                 const remainingDays = Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0);
                 const totalValue = rows.reduce(function(sum, row) {
                     return sum + row.value;
@@ -60249,7 +60503,8 @@
                 }, 0);
                 const totalMetrics = kpiTargetMetrics({
                     target: d.target || 0,
-                    value: d.mtd || 0
+                    value: d.est || 0,
+                    mtdValue: d.mtd || 0
                 }, remainingDays);
                 const tabs = [
                     ['category', '🏷️ By Category'],
@@ -60264,21 +60519,23 @@
                     const metrics = kpiTargetMetrics(row, remainingDays);
                     const label = '<button type="button" class="daily-detail-drill" data-key="' + escapeHtml(row.key) + '" onclick="toggleKpiTargetDetailRow(this)" aria-expanded="' + (expanded ? 'true' : 'false') + '">' + escapeHtml(row.label) + '<span aria-hidden="true">' + (expanded ? '⌄' : '›') + '</span></button>';
                     const detailCells = view === 'ero' ? '<td>' + escapeHtml(row.store) + '</td><td class="cat-nm">' + label + '</td>' : '<td class="cat-nm">' + label + '</td>';
-                    const detail = expanded ? '<tr class="kpi-target-products"><td colspan="' + (view === 'ero' ? 7 : 6) + '">' + renderKpiTargetProducts(row, remainingDays) + '</td></tr>' : '';
-                    return '<tr>' + detailCells + '<td>Rp ' + fmt(row.target) + '</td><td>Rp ' + fmt(row.value) + '</td><td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td><td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td></tr>' + detail;
+                    const detail = expanded ? '<tr class="kpi-target-products"><td colspan="' + (view === 'ero' ? 9 : 8) + '">' + renderKpiTargetProducts(row, remainingDays) + '</td></tr>' : '';
+                    return '<tr>' + detailCells + '<td>Rp ' + fmt(row.target) + '</td><td>Rp ' + fmt(row.mtdValue) + '</td><td>Rp ' + fmt(row.value) + '</td><td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td><td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td>' + fmtPct(metrics.achievement) + '</td><td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td></tr>' + detail;
                 }).join('');
                 const gapColor = totalMetrics.gap >= 0 ? 'var(--green)' : 'var(--red)';
                 const missingItemName = state.raw && !state.raw.hasItemNameColumn
                     ? '<div class="daily-detail-hint">Kolom nama barang/tipe tidak tersedia pada master data; nama item akan tampil sebagai “Nama barang tidak tersedia”.</div>'
                     : '';
                 return '<div class="cat-overlay daily-target-detail-overlay" onclick="if(event.target===this)closeKpiTargetDetail()"><div class="cat-detail" role="dialog" aria-modal="true" aria-label="Detail target Daily Sales" style="max-width:min(1280px,98vw);">' +
-                    '<div class="cat-detail-title"><span>🎯 Daily Sales &rsaquo; Detail Target</span><span class="x" onclick="closeKpiTargetDetail()" title="Tutup">✕ Tutup</span></div>' +
-                    '<div class="daily-detail-hint">GAP = Value - Target; kekurangan = nilai positif yang masih harus dicapai. Sisa hari: <b>' + remainingDays + '</b>. Target barang/tipe adalah estimasi alokasi prorata dari target induk berdasarkan Value positif; bila tidak tersedia, alokasi memakai Qty.</div>' +
+                    '<div class="cat-detail-title"><span>🎯 Daily Sales &rsaquo; Detail Target &amp; EST</span><span class="x" onclick="closeKpiTargetDetail()" title="Tutup">✕ Tutup</span></div>' +
+                    '<div class="daily-detail-hint">GAP = EST - Target; kekurangan = nilai positif dari Target - MTD; pencapaian = EST &divide; Target &times; 100%. Sisa hari: <b>' + remainingDays + '</b>. Target barang/tipe adalah estimasi alokasi prorata dari target induk berdasarkan Value positif; bila tidak tersedia, alokasi memakai Qty.</div>' +
                     '<div class="week-detail-summary daily-detail-summary">' +
                     '<div class="kv-tile"><span class="k">Target periode</span><span class="v">Rp ' + fmt(d.target || 0) + '</span></div>' +
-                    '<div class="kv-tile"><span class="k">Value MTD</span><span class="v">Rp ' + fmt(d.mtd || 0) + '</span></div>' +
-                    '<div class="kv-tile"><span class="k">GAP (Value - Target)</span><span class="v" style="color:' + gapColor + ';">' + (totalMetrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(totalMetrics.gap) + '</span></div>' +
-                    '<div class="kv-tile"><span class="k">Kekurangan</span><span class="v" style="color:' + (totalMetrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(totalMetrics.shortage) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">MTD</span><span class="v">Rp ' + fmt(d.mtd || 0) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">EST</span><span class="v">Rp ' + fmt(d.est || 0) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">GAP (EST - Target)</span><span class="v" style="color:' + gapColor + ';">' + (totalMetrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(totalMetrics.gap) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Kekurangan (Target - MTD)</span><span class="v" style="color:' + (totalMetrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(totalMetrics.shortage) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Pencapaian EST</span><span class="v">' + fmtPct(totalMetrics.achievement) + '</span></div>' +
                     '<div class="kv-tile"><span class="k">Butuh / hari</span><span class="v">' + (totalMetrics.daily === null ? '-' : 'Rp ' + fmt(totalMetrics.daily)) + '</span></div>' +
                     '</div>' +
                     '<div class="pv-ctl week-detail-tabs" role="group" aria-label="Detail target Daily Sales">' + tabs + '</div>' +
@@ -60286,16 +60543,16 @@
                     '<div class="daily-detail-hint">Target total pada rincian ini: Rp ' + fmt(totalTarget) + ' &middot; Value terkelompok: Rp ' + fmt(totalValue) + '</div>' +
                     (view === 'category'
                         ? renderKpiTargetHierarchy(rows, path, remainingDays)
-                        : (rows.length ? '<div class="achv-table-wrap"><table><thead><tr>' + (view === 'ero' ? '<th>Store</th><th>ERO</th>' : '<th>Store</th>') + '<th>Target</th><th>Value</th><th>GAP</th><th>Kekurangan</th><th>Butuh / Hari</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<div class="empty-note">Tidak ada data untuk rincian ini.</div>')) +
+                        : (rows.length ? '<div class="achv-table-wrap"><table><thead><tr>' + (view === 'ero' ? '<th>Store</th><th>ERO</th>' : '<th>Store</th>') + '<th>Target</th><th>MTD</th><th>EST</th><th>GAP (EST - Target)</th><th>Kekurangan</th><th>% EST</th><th>Butuh / Hari</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<div class="empty-note">Tidak ada data untuk rincian ini.</div>')) +
                     '</div></div>';
             }
             function renderKpiTargetProducts(parent, remainingDays) {
                 const rows = parent.children || [];
                 const body = rows.map(function(row) {
                     const metrics = kpiTargetMetrics(row, remainingDays);
-                    return '<tr><td>' + escapeHtml(CATEGORY_LABEL[row.category] || row.category) + '</td><td>' + escapeHtml(row.brand) + '</td><td>' + escapeHtml(row.item) + '</td><td>' + escapeHtml(row.store) + '</td><td>' + escapeHtml(row.ero) + '</td><td>Rp ' + fmt(row.target) + '</td><td>Rp ' + fmt(row.value) + '</td><td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td><td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td><td>' + fmt(row.qty) + '</td></tr>';
+                    return '<tr><td>' + escapeHtml(CATEGORY_LABEL[row.category] || row.category) + '</td><td>' + escapeHtml(row.brand) + '</td><td>' + escapeHtml(row.item) + '</td><td>' + escapeHtml(row.store) + '</td><td>' + escapeHtml(row.ero) + '</td><td>Rp ' + fmt(row.target) + '</td><td>Rp ' + fmt(row.mtdValue) + '</td><td>Rp ' + fmt(row.value) + '</td><td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td><td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td>' + fmtPct(metrics.achievement) + '</td><td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td><td>' + fmt(row.qty) + '</td></tr>';
                 }).join('');
-                return '<div class="daily-category-products"><div class="daily-category-products-title">Nama barang/tipe, brand, toko, dan ERO &mdash; Target per item adalah estimasi alokasi</div><div class="achv-table-wrap"><table><thead><tr><th>Category</th><th>Brand</th><th>Nama barang / tipe</th><th>Toko</th><th>ERO</th><th>Target</th><th>Value</th><th>GAP</th><th>Kekurangan</th><th>Butuh / Hari</th><th>Qty</th></tr></thead><tbody>' + (body || '<tr><td colspan="11" class="empty-note">Tidak ada barang terjual.</td></tr>') + '</tbody></table></div></div>';
+                return '<div class="daily-category-products"><div class="daily-category-products-title">Nama barang/tipe, brand, toko, dan ERO &mdash; Target per item adalah estimasi alokasi</div><div class="achv-table-wrap"><table><thead><tr><th>Category</th><th>Brand</th><th>Nama barang / tipe</th><th>Toko</th><th>ERO</th><th>Target</th><th>MTD</th><th>EST</th><th>GAP (EST - Target)</th><th>Kekurangan</th><th>% EST</th><th>Butuh / Hari</th><th>Qty</th></tr></thead><tbody>' + (body || '<tr><td colspan="13" class="empty-note">Tidak ada barang terjual.</td></tr>') + '</tbody></table></div></div>';
             }
             function openYoyStoreDetail() {
                 state.yoyStoreDetailOpen = true;
@@ -60680,10 +60937,10 @@
                     ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">YoY berdasarkan data ' + d.trend.yoyCoverage.available + ' dari ' + d.trend.yoyCoverage.total + ' toko; sisanya belum tersedia di sheet YoY.</div>'
                     : '';
                 const periodNote = isMultiMonthRange() ? rangeBreakdownNote() : state.periodMode !== 'month' ? '<div style="font-size:10px;color:var(--muted);margin-top:2px;">Target ' + periodModeLabel().toLowerCase() + ' (prorata): <span style="color:var(--text-mid);font-weight:800;">' + fmt(d.target) + '</span></div>' : '';
-                const body = '<div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Per ' + (isMultiMonthRange() ? (fmtDMY(state.dateFrom) + ' - ' + fmtDMY(state.dateTo)) : ((state.dateFrom ? state.dateFrom.slice(8, 10) : '-') + ' - ' + (state.dateTo ? state.dateTo.slice(8, 10) : '-') + ' ' + monthLabel)) + ' &middot; <span style="color:var(--green);">' + periodModeLabel() + '</span></div>' + '<div class="kpi-top">' + '<div class="kpi-mini"><div class="l">MTD %</div><div class="v">' + fmtPct(d.mtdPct) + '</div></div>' + ringSVG(d.achv === null ? 0 : d.achv, {
+                const body = '<div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Per ' + (isMultiMonthRange() ? (fmtDMY(state.dateFrom) + ' - ' + fmtDMY(state.dateTo)) : ((state.dateFrom ? state.dateFrom.slice(8, 10) : '-') + ' - ' + (state.dateTo ? state.dateTo.slice(8, 10) : '-') + ' ' + monthLabel)) + ' &middot; <span style="color:var(--green);">' + periodModeLabel() + '</span></div>' + '<div class="kpi-top">' + '<button type="button" class="kpi-mini kpi-mtd-trigger" onclick="openKpiTargetDetail(\'mtd\')" aria-label="Buka rincian pencapaian MTD"><div class="l">MTD %</div><div class="v">' + fmtPct(d.mtdPct) + '</div></button>' + ringSVG(d.achv === null ? 0 : d.achv, {
                     label: periodCompareLabel(),
                     sub: fmtPct(d.achv)
-                }) + '<div class="kpi-mini"><div class="l">Sisa Hari</div><div class="v">' + Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0) + '</div></div>' + '</div>' + '<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 6px 10px;">' + '<button type="button" class="yoy-kpi-trigger mom-kpi-trigger' + (state.momStoreDetailOpen ? ' active' : '') + '" onclick="openMomStoreDetail()" aria-label="Buka detail MoM per toko" aria-pressed="' + state.momStoreDetailOpen + '"><span class="yoy-kpi-label">MoM</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.mom : null) + '</span></button>' + '<button type="button" class="yoy-kpi-trigger" onclick="openYoyStoreDetail()" aria-label="Buka detail YoY per toko"><span class="yoy-kpi-label">YoY</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.yoy : null) + '</span></button>' + '</div>' + ((state.selectedArea || chainFilterOn()) ? ((!d.trend || d.trend.mom === null || d.trend.yoy === null) ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY untuk ' + (state.selectedArea ? 'area' : 'channel') + ' terpilih dihitung dari transaksi Master Data; tampil "-" bila data bulan pembanding tidak ada</div>' : '') : (state.selectedStore ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY tetap performa keseluruhan cabang (Riwayat Bulanan belum per toko)</div>' : '')) + '<div class="kpi-target">Target <span style="display:inline-block;margin-left:4px;">' + editableNum(d.targetFull, canEditTargets(), 'overall', 'overall') + '</span>' + periodNote + '</div>' + '<div class="kpi-rows">' + '<div class="kv-row"><span class="k">MTD</span><span class="v">' + fmt(d.mtd) + '</span></div>' + '<div class="kv-row"><span class="k">' + periodCompareLabel() + '</span><span class="v">' + fmt(d.est) + '</span></div>' + '<div class="kv-row"><span class="k">Deviasi</span><span class="v" style="color:' + (d.deviasi >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmt(d.deviasi) + '</span></div>' + (function() {
+                }) + '<div class="kpi-mini"><div class="l">Sisa Hari</div><div class="v">' + Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0) + '</div></div>' + '</div>' + '<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 6px 10px;">' + '<button type="button" class="yoy-kpi-trigger mom-kpi-trigger' + (state.momStoreDetailOpen ? ' active' : '') + '" onclick="openMomStoreDetail()" aria-label="Buka detail MoM per toko" aria-pressed="' + state.momStoreDetailOpen + '"><span class="yoy-kpi-label">MoM</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.mom : null) + '</span></button>' + '<button type="button" class="yoy-kpi-trigger" onclick="openYoyStoreDetail()" aria-label="Buka detail YoY per toko"><span class="yoy-kpi-label">YoY</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.yoy : null) + '</span></button>' + '</div>' + ((state.selectedArea || chainFilterOn()) ? ((!d.trend || d.trend.mom === null || d.trend.yoy === null) ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY untuk ' + (state.selectedArea ? 'area' : 'channel') + ' terpilih dihitung dari transaksi Master Data; tampil "-" bila data bulan pembanding tidak ada</div>' : '') : (state.selectedStore ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY tetap performa keseluruhan cabang (Riwayat Bulanan belum per toko)</div>' : ''                                )) + '<div class="kpi-target">Target <span style="display:inline-block;margin-left:4px;">' + editableNum(d.targetFull, canEditTargets(), 'overall', 'overall') + '</span>' + periodNote + '</div>' + '<div class="kpi-rows">' + '<button type="button" class="kv-row kv-row-clickable" onclick="openKpiTargetDetail(\'mtd\')" aria-label="Buka rincian nilai MTD"><span class="k">MTD</span><span class="v">' + fmt(d.mtd) + '</span></button>' + '<button type="button" class="kv-row kv-row-clickable" onclick="openKpiTargetDetail(\'est\')" aria-label="Buka rincian nilai EST"><span class="k">' + periodCompareLabel() + '</span><span class="v">' + fmt(d.est) + '</span></button>' + '<div class="kv-row"><span class="k">Deviasi</span><span class="v" style="color:' + (d.deviasi >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmt(d.deviasi) + '</span></div>' + (function() {
                     const sisa = Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0);
                     if (!(d.target > 0) || sisa <= 0)
                         return '';
@@ -60723,6 +60980,37 @@
                 return '<div class="group-pie-row" aria-label="Pencapaian DEVICE, ACC, dan VAS">' + groupHtml + '</div>';
             }
 
+            function categoryPeriodStats(d, category) {
+                const current = d.byCategory[category] || {qty: 0, omzet: 0};
+                const target = Number((getEffectiveTargets().category || {})[category]) || 0;
+                const period = periodPct(target, current.omzet, d);
+                const daysLeft = Math.max(
+                    (isProjectionMode() ? d.dim : d.periodCalDays) -
+                    (isProjectionMode() ? d.projectionDays : d.distinctDays),
+                    0
+                );
+                const growth = growthCalc(d, current, d.growth && d.growth.cat[category]);
+                return {
+                    momValue: growth.diff,
+                    mom: growth.val,
+                    momPct: growth.val,
+                    targetPerDay: period.target > 0 && daysLeft > 0
+                        ? Math.max(period.target - current.omzet, 0) / daysLeft
+                        : null,
+                    daysLeft: daysLeft
+                };
+            }
+
+            function categoryPeriodSummary(d, category) {
+                const stats = categoryPeriodStats(d, category);
+                return '<div class="week-detail-summary daily-detail-summary">' +
+                    '<div class="kv-tile"><span class="k">MoM Value</span><span class="v">' + momValueSpan(stats.momValue) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">MoM %</span><span class="v">' + trendPctSpan(stats.momPct) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Target / hari</span><span class="v">' + (stats.targetPerDay === null ? '-' : 'Rp ' + fmt(stats.targetPerDay)) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Sisa hari</span><span class="v">' + stats.daysLeft + '</span></div>' +
+                    '</div>';
+            }
+
             function renderCategoryCard(d) {
                 let cards = '';
                 d.categories.forEach(cat => {
@@ -60742,12 +61030,13 @@
                 let rows = '';
                 d.categories.forEach(cat => {
                     const t = getEffectiveTargets().category[cat] || 0;
-                    const {compareValue} = periodPct(t, d.byCategory[cat].omzet, d);
-                    rows += '<tr class="cat-row-click' + (state.catDetailKey === cat ? ' cat-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))toggleCategoryDetail(\'' + escapeHtml(cat).replace(/'/g, '&#39;') + '\')" title="Klik untuk lihat pencapaian by Store &amp; by ERO"><td style="text-align:left;">' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</td>' + '<td style="text-align:center;color:var(--green);font-weight:800;">' + editableNum(t, canEditTargets(), 'category', cat) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(d.byCategory[cat].omzet) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(compareValue) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + ((isProjectionMode() ? d.projectionDays : d.distinctDays) > 0 ? fmt(d.byCategory[cat].omzet / (isProjectionMode() ? d.projectionDays : d.distinctDays)) : '-') + '</td>' + '<td style="text-align:center;white-space:nowrap;">' + trendPctSpan(growthCalc(d, d.byCategory[cat], d.growth && d.growth.cat[cat]).val) + '</td></tr>';
+                    const period = periodPct(t, d.byCategory[cat].omzet, d);
+                    const stats = categoryPeriodStats(d, cat);
+                    rows += '<tr class="cat-row-click' + (state.catDetailKey === cat ? ' cat-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))toggleCategoryDetail(\'' + escapeHtml(cat).replace(/'/g, '&#39;') + '\')" title="Klik untuk lihat pencapaian by Store &amp; by ERO"><td style="text-align:left;">' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</td>' + '<td style="text-align:center;color:var(--green);font-weight:800;">' + editableNum(t, canEditTargets(), 'category', cat) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(d.byCategory[cat].omzet) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(period.compareValue) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + ((isProjectionMode() ? d.projectionDays : d.distinctDays) > 0 ? fmt(d.byCategory[cat].omzet / (isProjectionMode() ? d.projectionDays : d.distinctDays)) : '-') + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + (stats.targetPerDay === null ? '-' : fmt(stats.targetPerDay)) + '</td>' + '<td style="text-align:center;white-space:nowrap;">' + trendPctSpan(stats.momPct) + '</td></tr>';
                 }
                 );
 
-                let theadHtml = '<tr><th>Kategori</th><th>Target</th><th>MTD</th><th>' + periodCompareLabel() + '</th><th title=\"Rata-rata penjualan per hari = MTD / jumlah hari berjalan\">Daily Sales</th><th title="Pertumbuhan / penurunan dibanding bulan lalu">Growth vs Bln Lalu</th></tr>';
+                let theadHtml = '<tr><th>Kategori</th><th>Target</th><th>MTD</th><th>' + periodCompareLabel() + '</th><th title=\"Rata-rata penjualan per hari = MTD / jumlah hari berjalan\">Daily Sales</th><th title="(Target periode - MTD) / sisa hari">Target / Hari</th><th title="Perubahan estimasi bulan ini dibanding bulan lalu">MoM</th></tr>';
                 if (state.catMetric === 'qty') {
                     // Tampilan by Qty: porsi qty tiap kategori terhadap total qty (target hanya tersedia dalam Value).
                     const totQty = d.categories.reduce(function(a, c) {
@@ -60761,6 +61050,7 @@
                     d.categories.forEach(cat => {
                         const q = d.byCategory[cat].qty || 0
                           , sh = shareOf(q);
+                        const stats = categoryPeriodStats(d, cat);
                         const clk = 'toggleCategoryDetail(\'' + escapeHtml(cat).replace(/'/g, '&#39;') + '\')';
                         cards += '<div class="cat-item clickable' + (state.catDetailKey === cat ? ' cat-active' : '') + '" onclick="' + clk + '" title="Klik untuk lihat pencapaian by Store &amp; by ERO">' + '<div class="icon">' + (CATEGORY_SVG[cat] || '📦') + '</div>' + '<div class="lbl">' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</div>' + ringSVG(sh === null ? 0 : Math.max(0, sh), {
                             size: 40,
@@ -60768,7 +61058,7 @@
                             label: '',
                             sub: ''
                         }) + '<div class="pct" style="color:var(--text-strong);">' + fmt(q) + '</div>' + '</div>';
-                        rows += '<tr class="cat-row-click' + (state.catDetailKey === cat ? ' cat-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))' + clk + '" title="Klik untuk lihat pencapaian by Store &amp; by ERO"><td style="text-align:left;">' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</td>' + '<td style="text-align:center;color:var(--green);font-weight:800;">' + fmt(q) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmtPct(sh) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(d.byCategory[cat].omzet) + '</td>' + '<td style="text-align:center;white-space:nowrap;">' + trendPctSpan(growthCalc(d, d.byCategory[cat], d.growth && d.growth.cat[cat]).qty) + '</td></tr>';
+                        rows += '<tr class="cat-row-click' + (state.catDetailKey === cat ? ' cat-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))' + clk + '" title="Klik untuk lihat pencapaian by Store &amp; by ERO"><td style="text-align:left;">' + escapeHtml(CATEGORY_LABEL[cat] || cat) + '</td>' + '<td style="text-align:center;color:var(--green);font-weight:800;">' + fmt(q) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmtPct(sh) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + fmt(d.byCategory[cat].omzet) + '</td>' + '<td style="text-align:center;color:var(--text-strong);">' + (stats.targetPerDay === null ? '-' : fmt(stats.targetPerDay)) + '</td>' + '<td style="text-align:center;white-space:nowrap;">' + trendPctSpan(stats.momPct) + '</td></tr>';
                     }
                     );
                     const _gTotCur = d.categories.reduce(function(a, c) {
@@ -60793,10 +61083,20 @@
                         qty: 0,
                         omzet: 0
                     }) : null;
-                    rows += '<tr style="font-weight:800;"><td style="text-align:left;">TOTAL</td><td style="text-align:center;">' + fmt(totQty) + '</td><td style="text-align:center;">' + (totQty > 0 ? fmtPct(100) : '-') + '</td><td style="text-align:center;">' + fmt(d.categories.reduce(function(a, c) {
+                    const totalStats = categoryPeriodStats(d, d.categories[0]);
+                    const totalActual = d.categories.reduce(function(a, c) {
                         return a + (d.byCategory[c].omzet || 0);
-                    }, 0)) + '</td><td style="text-align:center;white-space:nowrap;">' + trendPctSpan(growthCalc(d, _gTotCur, _gTotPrev).qty) + '</td></tr>';
-                    theadHtml = '<tr><th>Kategori</th><th>Qty</th><th>Kontribusi Qty</th><th>Value (MTD)</th><th title="Pertumbuhan / penurunan Qty dibanding bulan lalu">Growth Qty vs Bln Lalu</th></tr>';
+                    }, 0);
+                    const totalTarget = d.categories.reduce(function(a, c) {
+                        return a + (Number((getEffectiveTargets().category || {})[c]) || 0);
+                    }, 0);
+                    const totalPeriodTarget = periodPct(totalTarget, totalActual, d).target;
+                    const totalDaysLeft = totalStats.daysLeft;
+                    const totalDailyTarget = totalPeriodTarget > 0 && totalDaysLeft > 0
+                        ? Math.max(totalPeriodTarget - totalActual, 0) / totalDaysLeft
+                        : null;
+                    rows += '<tr style="font-weight:800;"><td style="text-align:left;">TOTAL</td><td style="text-align:center;">' + fmt(totQty) + '</td><td style="text-align:center;">' + (totQty > 0 ? fmtPct(100) : '-') + '</td><td style="text-align:center;">' + fmt(totalActual) + '</td><td style="text-align:center;">' + (totalDailyTarget === null ? '-' : fmt(totalDailyTarget)) + '</td><td style="text-align:center;white-space:nowrap;">' + trendPctSpan(growthCalc(d, _gTotCur, _gTotPrev).val) + '</td></tr>';
+                    theadHtml = '<tr><th>Kategori</th><th>Qty</th><th>Kontribusi Qty</th><th>Value (MTD)</th><th>Target / Hari</th><th>MoM Value</th></tr>';
                 }
                 const key = 'category';
                 const collapsed = !!state.collapsed[key];
@@ -60980,6 +61280,7 @@
                     '<div class="cat-detail">' +
                     '<div class="cat-detail-title"><span>' + escapeHtml(title) + ' ' + escapeHtml(label) + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' +
                     categoryDetailSubmenu() +
+                    categoryPeriodSummary(d, cat) +
                     '<h4>' + (isBrand ? '🏷️ BY BRAND' : '📦 BY TIPE TERJUAL') + '</h4>' +
                     view +
                     '<div class="cat-note">' + note + '</div>' +
@@ -61081,7 +61382,9 @@
                             '<div class="cat-store-metric"><span>MTD Value</span><strong>' + fmt(row.omzet) + '</strong></div>' +
                             '<div class="cat-store-metric"><span>Target periode</span><strong>' + (row.hasTarget ? fmt(row.pTarget) : '-') + '</strong></div>' +
                             '<div class="cat-store-metric"><span>' + escapeHtml(compareLabel) + ' Value</span><strong>' + fmt(row.estVal) + '</strong></div>' +
-                            '<div class="cat-store-metric"><span>Gap</span><strong class="' + (gap >= 0 ? 'positive' : 'negative') + '">' + gapText + '</strong></div></div>' +
+                            '<div class="cat-store-metric"><span>Gap</span><strong class="' + (gap >= 0 ? 'positive' : 'negative') + '">' + gapText + '</strong></div>' +
+                            '<div class="cat-store-metric"><span>Target / hari</span><strong>' + (row.targetPerDay === null ? '-' : fmt(row.targetPerDay)) + '</strong></div>' +
+                            '<div class="cat-store-metric"><span>MoM</span><strong>' + trendPctSpan(row.mom) + '</strong></div></div>' +
                             '<div class="cat-store-meta"><span>Qty ' + fmt(row.qty) + '</span><span>' + escapeHtml(compareLabel) + ' Qty ' + fmt(row.estQty) + '</span><span>Kontribusi ' + fmtPct(row.share) + '</span></div>' +
                             storeInsights(row) +
                             '<div class="cat-store-open"><span>' + (active ? 'Detail ERO terbuka' : 'Lihat pencapaian ERO') + '</span><span>' + (active ? '▲' : '▼') + '</span></div></button>' +
@@ -61148,6 +61451,37 @@
                 const totalOmzet = visibleStores.reduce((sum, s) => sum + agg[s.site_code].omzet, 0);
                 const totalQty = visibleStores.reduce((sum, s) => sum + agg[s.site_code].qty, 0);
                 const catStoreT = tg.catStore || {};
+                const daysLeft = categoryPeriodStats(d, cat).daysLeft;
+                const previousByStore = new Map();
+                const previousByEro = new Map();
+                if (d.growth && d.growth.from && d.growth.to) {
+                    ((state.raw && state.raw.records) || []).forEach(record => {
+                        if (record[0] < d.growth.from || record[0] > d.growth.to || record[2] !== cat)
+                            return;
+                        const store = byCode[record[1]];
+                        if (!store)
+                            return;
+                        const storeKey = String(store.site_code);
+                        const previous = previousByStore.get(storeKey) || {qty: 0, omzet: 0};
+                        previous.qty += Number(record[4]) || 0;
+                        previous.omzet += Number(record[5]) || 0;
+                        previousByStore.set(storeKey, previous);
+                        const eroName = String(record[6] == null ? '' : record[6]).trim();
+                        const eroKey = storeKey + '\u0001' + eroName;
+                        const previousEro = previousByEro.get(eroKey) || {qty: 0, omzet: 0};
+                        previousEro.qty += Number(record[4]) || 0;
+                        previousEro.omzet += Number(record[5]) || 0;
+                        previousByEro.set(eroKey, previousEro);
+                    });
+                }
+                function dailyTarget(periodTarget, actual) {
+                    return periodTarget > 0 && daysLeft > 0
+                        ? Math.max(periodTarget - actual, 0) / daysLeft
+                        : null;
+                }
+                function categoryMom(omzet, qty, previous) {
+                    return growthCalc(d, {omzet, qty}, previous).val;
+                }
                 function mk(name, omzet, qty, storeTarget, achvKey) {
                     const ovKey = achvKey + '|' + cat;
                     const hasOv = Object.prototype.hasOwnProperty.call(catStoreT, ovKey);
@@ -61164,6 +61498,8 @@
                         pct: pp.pct,
                         hasTarget: pp.hasTarget,
                         pTarget: pp.target,
+                        targetPerDay: dailyTarget(pp.target, omzet),
+                        mom: categoryMom(omzet, qty, previousByStore.get(String(achvKey))),
                         estVal: pp.compareValue,
                         estQty: isProjectionMode() ? Math.round(qty * (d.projectionDays > 0 ? d.dim / d.projectionDays : 0)) : qty
                     };
@@ -61179,13 +61515,25 @@
                 const selStore = selCode ? stores.find(s => s.site_code === selCode) : null;
                 const selTotalOmzet = selStore ? agg[selStore.site_code].omzet : 0;
                 const selTotalQty = selStore ? agg[selStore.site_code].qty : 0;
+                const selectedStoreStats = selStore ? storeRows.find(row => row.achvKey === selStore.site_code) : null;
                 const eroRows = selStore ? ((d.catAchvEroByStore || {})[selStore.site_code] || []).map(x => ({
                     name: x.name,
                     omzet: x.cat[cat] || 0,
                     qty: x.catQty[cat] || 0,
                     achv: x,
-                    share: selTotalOmzet > 0 ? (x.cat[cat] || 0) / selTotalOmzet * 100 : null
+                    share: selTotalOmzet > 0 ? (x.cat[cat] || 0) / selTotalOmzet * 100 : null,
+                    mom: categoryMom(
+                        x.cat[cat] || 0,
+                        x.catQty[cat] || 0,
+                        previousByEro.get(String(selStore.site_code) + '\u0001' + String(x.name == null ? '' : x.name).trim())
+                    )
                 })).filter(r => needArSob || r.omzet > 0 || r.qty > 0).sort( (a, b) => b.omzet - a.omzet) : [];
+                const eroTargetPerDay = selectedStoreStats && selectedStoreStats.targetPerDay !== null && eroRows.length
+                    ? selectedStoreStats.targetPerDay / eroRows.length
+                    : null;
+                eroRows.forEach(row => {
+                    row.targetPerDay = eroTargetPerDay;
+                });
                 // Kolom tambahan AR/SOB (rumus & ambang warna sama dgn slide Pencapaian Semua Kategori per Sales):
                 // Accessories -> AR Aksesoris + SOB Aksesoris; Repair Contract (Boltech) -> AR Boltech.
                 const extraCols = cat === 'Accessories' ? [['AR Aksesoris', 'ar'], ['SOB Aksesoris', 'sob']] : (cat === 'Repair Contract' ? [['AR Boltech', 'ar']] : []);
@@ -61253,6 +61601,22 @@
                     if (sel)
                         h += '<tr class="ero-expand-row"><td colspan="' + ((tr.match(/<td/g) || []).length) + '" style="padding:0 0 8px 0;text-align:left;white-space:normal;border-bottom:1px solid var(--border);">' + eroTypeBox(name) + '</td></tr>';
                     return h;
+                }
+                function eroPeriodSummary(rows) {
+                    if (!rows.length)
+                        return '';
+                    return '<div class="cat-ero-period-summary" style="margin:4px 0 8px;">' +
+                        '<div style="font-size:11px;font-weight:800;color:var(--text-strong);margin:0 0 5px;">MoM &amp; Target / Hari per ERO</div>' +
+                        '<div class="achv-table-wrap"><table><thead><tr><th class="cat-nm">Nama Sales (ERO)</th><th>MTD Value</th><th>MoM</th><th>Target / Hari per ERO</th></tr></thead><tbody>' +
+                        rows.map(function(row) {
+                            return '<tr><td class="cat-nm" style="font-weight:700;">' + escapeHtml(row.name) + '</td>' +
+                                '<td style="text-align:right;">' + fmt(row.omzet) + '</td>' +
+                                '<td style="text-align:right;white-space:nowrap;">' + trendPctSpan(row.mom) + '</td>' +
+                                '<td style="text-align:right;">' + (row.targetPerDay === null ? '-' : fmt(row.targetPerDay)) + '</td></tr>';
+                        }).join('') +
+                        '</tbody></table></div>' +
+                        '<div style="font-size:9.5px;color:var(--muted);margin-top:4px;">Target / Hari per ERO = target harian toko dibagi rata ke ' + rows.length + ' ERO.</div>' +
+                        '</div>';
                 }
                 function arSobCell(a, kind) {
                     if (!a)
@@ -61902,7 +62266,9 @@
                         name: 'TOTAL ' + selStore.site_desc
                     }), 'pv-total') + '</tfoot></table></div>' + '<div class="cat-hint x-note" style="margin-top:4px;">Lost RC = (Qty Device + Qty CE) &minus; Qty Repair Contract. Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. SoB = Value Repair Contract &divide; Value Device.' + rcIncNote() + '</div>';
                 }
+                const showEroSummary = !subBulk && !subTop && !subBrand && !subType;
                 const eroHtml = selStore ? '<div class="cat-ero-box" style="margin:4px 0 0 10px;padding:6px 0 2px 10px;border-left:3px solid var(--green);border-top:0;">' + subTabs +
+                    (showEroSummary ? eroPeriodSummary(eroRows) : '') +
                     (subBulk ? renderRcBulkInvoices(d, selStore) :
                         subTop ? renderStoreTop10(d, selStore) :
                             subBrand ? renderCategoryBrandView(d, cat, selStore) :
@@ -61912,7 +62278,7 @@
                                             eroRows.length ? tbl(eroRows, 'Nama Sales', false, {}, (d.catAchvByStore || {})[selStore.site_code], true, false, selTotalOmzet, selTotalQty) :
                                                 '<div class="cat-hint">Belum ada data sales untuk toko ini di rentang tanggal terpilih.</div>') +
                     '</div>' : '';
-                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Pencapaian ' + escapeHtml(label) + ' &ndash; by Store' + (selStore ? ' &rsaquo; by ERO' : '') + (cat === 'Repair Contract' && state.catRcTakeOut ? ' <span style="color:var(--yellow);font-size:.8em;">&middot; tanpa invoice borongan (&ge;3 HP)</span>' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.rcSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcSim()" title="Simulasi: Qty & Value Repair Contract yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)">\uD83C\uDFAF Simulasi AR</span>' : '') + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.catRcTakeOut ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcTakeOut()" title="Take out borongan: unit Device & CE pada invoice berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR Repair Contract (RC tetap dihitung)' + (state.catRcTakeOut ? ' (AKTIF - klik untuk matikan)' : '') + '">🚫</span>' : '') + ((cat === 'Accessories' || cat === 'Operator') ? '<span class="x" style="border:1px solid var(--border);' + (state.catSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleCatSim()" title="' + (cat === 'Operator' ? 'Simulasi: Qty & Value Operator yang dibutuhkan untuk mencapai Target Value (bisa pilih By Store / By TSH)' : 'Simulasi: Qty & Value Accessories yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)') + '">\uD83C\uDFAF Simulasi ' + (cat === 'Operator' ? 'Value' : 'AR') + '</span>' : '') + (cat === 'Operator' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatOperator()" title="Racing Operator (XL / Indosat / Telkomsel) per toko">🏁 Racing</span>' : '') + (RACING_CAT_KEY[cat] && state.raw ? '<span class="x" style="border:1px solid var(--border);" onclick="openRacing(\'' + RACING_CAT_KEY[cat] + '\',\'' + cat + '\')" title="Pencapaian Racing TecProtec by Store">🏁 Racing TecProtec</span>' : '') + (cat === 'Accessories' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatTop()" title="Top 15 barang Accessories paling banyak terjual">🏅 Top 15</span>' : '') + (hasCatPivot(cat) ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatPivot(\'' + catPivotModeOf(cat) + '\',null,\'' + cat + '\')" title="Tampilkan sebagai tabel pivot Store + ERO">📊 By ERO</span>' : '') + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (cat === 'Repair Contract' && state.rcSimOn ? rcSimHtml(d) : '') + ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn ? catSimHtml(d, cat, storeRows) : '') + ((cat === 'Repair Contract' && state.rcSimOn) || ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn) ? '' : (function() {
+                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' + '<div class="cat-detail">' + '<div class="cat-detail-title"><span>Pencapaian ' + escapeHtml(label) + ' &ndash; by Store' + (selStore ? ' &rsaquo; by ERO' : '') + (cat === 'Repair Contract' && state.catRcTakeOut ? ' <span style="color:var(--yellow);font-size:.8em;">&middot; tanpa invoice borongan (&ge;3 HP)</span>' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.rcSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcSim()" title="Simulasi: Qty & Value Repair Contract yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)">\uD83C\uDFAF Simulasi AR</span>' : '') + (cat === 'Repair Contract' ? '<span class="x" style="border:1px solid var(--border);' + (state.catRcTakeOut ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleRcTakeOut()" title="Take out borongan: unit Device & CE pada invoice berisi 3 unit Device (handphone) ke atas dikeluarkan dari penyebut AR Repair Contract (RC tetap dihitung)' + (state.catRcTakeOut ? ' (AKTIF - klik untuk matikan)' : '') + '">🚫</span>' : '') + ((cat === 'Accessories' || cat === 'Operator') ? '<span class="x" style="border:1px solid var(--border);' + (state.catSimOn ? 'background:rgba(255,200,60,.35);' : '') + '" onclick="toggleCatSim()" title="' + (cat === 'Operator' ? 'Simulasi: Qty & Value Operator yang dibutuhkan untuk mencapai Target Value (bisa pilih By Store / By TSH)' : 'Simulasi: Qty & Value Accessories yang dibutuhkan untuk mencapai target AR (bisa diisi bebas)') + '">\uD83C\uDFAF Simulasi ' + (cat === 'Operator' ? 'Value' : 'AR') + '</span>' : '') + (cat === 'Operator' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatOperator()" title="Racing Operator (XL / Indosat / Telkomsel) per toko">🏁 Racing</span>' : '') + (RACING_CAT_KEY[cat] && state.raw ? '<span class="x" style="border:1px solid var(--border);" onclick="openRacing(\'' + RACING_CAT_KEY[cat] + '\',\'' + cat + '\')" title="Pencapaian Racing TecProtec by Store">🏁 Racing TecProtec</span>' : '') + (cat === 'Accessories' ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatTop()" title="Top 15 barang Accessories paling banyak terjual">🏅 Top 15</span>' : '') + (hasCatPivot(cat) ? '<span class="x" style="border:1px solid var(--border);" onclick="openCatPivot(\'' + catPivotModeOf(cat) + '\',null,\'' + cat + '\')" title="Tampilkan sebagai tabel pivot Store + ERO">📊 By ERO</span>' : '') + '<span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' + categoryPeriodSummary(d, cat) + (cat === 'Repair Contract' && state.rcSimOn ? rcSimHtml(d) : '') + ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn ? catSimHtml(d, cat, storeRows) : '') + ((cat === 'Repair Contract' && state.rcSimOn) || ((cat === 'Accessories' || cat === 'Operator') && state.catSimOn) ? '' : (function() {
                     const controls = '<div class="pv-ctl">' + channelFilter +
                         (cat === 'Operator' ? '<span style="font-size:11px;color:var(--muted);">Vidio Lite:</span><button class="pv-btn' + (state.vlMode !== 'adj' ? ' on' : '') + '" onclick="setVlMode(\'real\')" title="Qty Vidio Lite / Qty Device (semua unit Device, Tablet ikut)">Real</button><button class="pv-btn' + (state.vlMode === 'adj' ? ' on' : '') + '" onclick="setVlMode(\'adj\')" title="Tablet di-take out; 1 invoice berisi lebih dari 1 Device tetap dihitung 1">Tanpa Tablet &amp; 1 invoice = 1</button>' : '') +
                         ((state.locked || cat === 'Accessories' || cat === 'Operator' || cat === 'Repair Contract') ? '' : '<button class="pv-btn' + (state.editing ? ' on' : '') + '" onclick="toggleEditing()">' + (state.editing ? '✓ Selesai Isi Target' : '✎ Isi / Edit Target per Toko') + '</button>') +
@@ -62945,13 +63311,32 @@
                     cell.q += r[4];
                     cell.v += racingOpVal(r);
                 });
+                const previous = {};
+                if (d.growth && d.growth.from && d.growth.to) {
+                    ((state.raw && state.raw.records) || []).forEach(function(r) {
+                        if (r[0] < d.growth.from || r[0] > d.growth.to || r[2] !== 'Operator')
+                            return;
+                        const st = byCode[r[1]];
+                        const provider = operatorBrandLabel(r[3]);
+                        if (!st || !OP_TABLE_GROUPS.some(group => group.key === provider) || !racingOpCounts(r))
+                            return;
+                        const agg = previous[st.site_code] || (previous[st.site_code] = {});
+                        const entry = agg[provider] || (agg[provider] = {v: 0});
+                        entry.v += racingOpVal(r);
+                    });
+                }
                 const factor = (isProjectionMode() && d.projectionDays > 0) ? d.dim / d.projectionDays : 1;
+                const daysLeft = categoryPeriodStats(d, 'Operator').daysLeft;
                 const editing = canEditTargets();
+                const hasPreviousPeriod = !!(d.growth && d.growth.hasData && d.growth.from && d.growth.to);
                 function calc(code, g) {
                     const a = agg[code][g.key];
                     const manualT = Number(opT[code + '|' + g.key]) || 0;
                     const tm = manualT > 0 ? manualT : opTargetSheetValue(code, g.key);
                     const pp = periodPct(tm, a.v, d);
+                    const prev = previous[code] && previous[code][g.key];
+                    const currentComparable = pp.compareValue;
+                    const previousValue = hasPreviousPeriod ? (prev ? prev.v : 0) : null;
                     return {
                         tm: tm,
                         t: pp.target,
@@ -62960,13 +63345,18 @@
                         eq: Math.round(a.q * factor),
                         ev: pp.compareValue,
                         gap: a.v - pp.target,
-                        pct: pp.hasTarget ? pp.pct : null
+                        pct: pp.hasTarget ? pp.pct : null,
+                        targetPerDay: pp.target > 0 && daysLeft > 0 ? Math.max(pp.target - a.v, 0) / daysLeft : null,
+                        previousValue: previousValue,
+                        momValue: previousValue !== null ? currentComparable - previousValue : null,
+                        momPct: previousValue !== null ? growthPct(currentComparable, previousValue) : null
                     };
                 }
                 const rows = stores.map(function(st) {
                     const o = {
                         name: st.site_desc,
                         code: st.site_code,
+                        leader: st.leader || 'Tanpa Leader',
                         g: {}
                     };
                     OP_TABLE_GROUPS.forEach(function(g) {
@@ -62974,9 +63364,73 @@
                     });
                     return o;
                 });
+                function aggregateOpRows(sourceRows, name) {
+                    const result = {
+                        name: name,
+                        g: {}
+                    };
+                    OP_TABLE_GROUPS.forEach(function(group) {
+                        const total = {
+                            t: 0,
+                            q: 0,
+                            v: 0,
+                            eq: 0,
+                            ev: 0,
+                            gap: 0,
+                            previousValue: 0,
+                            hasPrevious: false
+                        };
+                        sourceRows.forEach(function(row) {
+                            const cell = row.g[group.key];
+                            total.t += cell.t;
+                            total.q += cell.q;
+                            total.v += cell.v;
+                            total.eq += cell.eq;
+                            total.ev += cell.ev;
+                            if (cell.t > 0)
+                                total.gap += cell.gap;
+                            if (cell.previousValue !== null) {
+                                total.previousValue += cell.previousValue;
+                                total.hasPrevious = true;
+                            }
+                        });
+                        const previousValue = total.hasPrevious ? total.previousValue : null;
+                        result.g[group.key] = {
+                            tm: sourceRows.reduce(function(sum, row) {
+                                return sum + row.g[group.key].tm;
+                            }, 0),
+                            t: total.t,
+                            q: total.q,
+                            v: total.v,
+                            eq: total.eq,
+                            ev: total.ev,
+                            gap: total.gap,
+                            targetPerDay: total.t > 0 && daysLeft > 0 ? Math.max(total.t - total.v, 0) / daysLeft : null,
+                            pct: total.t > 0 ? total.ev / total.t * 100 : null,
+                            previousValue: previousValue,
+                            momValue: previousValue !== null ? total.ev - previousValue : null,
+                            momPct: previousValue !== null ? growthPct(total.ev, previousValue) : null
+                        };
+                    });
+                    return result;
+                }
+                const leaders = {};
+                rows.forEach(function(row) {
+                    const leaderName = row.leader;
+                    (leaders[leaderName] || (leaders[leaderName] = [])).push(row);
+                });
+                const leaderRows = Object.keys(leaders).sort(function(a, b) {
+                    return a.localeCompare(b, 'id');
+                }).map(function(leaderName) {
+                    return aggregateOpRows(leaders[leaderName], leaderName);
+                });
                 const scales = {};
+                const leaderScales = {};
                 OP_TABLE_GROUPS.forEach(function(g) {
                     scales[g.key] = makeColorScale(rows.map(function(r) {
+                        return r.g[g.key].pct;
+                    }));
+                    leaderScales[g.key] = makeColorScale(leaderRows.map(function(r) {
                         return r.g[g.key].pct;
                     }));
                 });
@@ -62984,10 +63438,11 @@
                     return fmt(n);
                 }
                 let body = '';
-                const totCols = 1 + OP_TABLE_GROUPS.length * 7;
+                const totCols = 2 + OP_TABLE_GROUPS.length * 11;
                 // Baris judul TSH/Area (subtotal) - sama seperti tabel racing lain; format kolom tetap
                 function tshHdr(g) {
                     let h = '<tr class="area-hdr"><td class="cat-nm" style="text-align:left;">' + racingAreaLabel(g) + '</td>';
+                    let totalTargetPerDay = 0;
                     OP_TABLE_GROUPS.forEach(function(gr) {
                         const t = {
                             t: 0,
@@ -62995,7 +63450,11 @@
                             v: 0,
                             eq: 0,
                             ev: 0,
-                            gap: 0
+                            gap: 0,
+                            targetPerDay: 0,
+                            currentComparable: 0,
+                            previousValue: 0,
+                            hasPrevious: false
                         };
                         g.idx.forEach(function(i) {
                             const c = rows[i].g[gr.key];
@@ -63004,14 +63463,23 @@
                             t.v += c.v;
                             t.eq += c.eq;
                             t.ev += c.ev;
+                            t.targetPerDay += c.targetPerDay || 0;
+                            if (c.previousValue !== null) {
+                                t.currentComparable += c.ev;
+                                t.previousValue += c.previousValue;
+                                t.hasPrevious = true;
+                            }
                             if (c.t > 0)
                                 t.gap += c.gap;
                         });
+                        totalTargetPerDay += t.targetPerDay;
                         const pct = t.t > 0 ? t.ev / t.t * 100 : null
-                          , B = ' style="font-weight:800;"';
-                        h += '<td' + B + '>' + num(t.t) + '</td><td' + B + '>' + num(t.q) + '</td><td' + B + '>' + num(t.v) + '</td><td' + B + '>' + num(t.eq) + '</td><td' + B + '>' + num(t.ev) + '</td><td' + B + '>' + (t.t > 0 ? num(t.gap) : '-') + '</td><td' + B + '>' + (pct === null ? '-' : fmtPct(pct)) + '</td>';
+                          , B = ' style="font-weight:800;"'
+                          , momValue = t.hasPrevious ? t.currentComparable - t.previousValue : null
+                          , momPct = t.hasPrevious ? growthPct(t.currentComparable, t.previousValue) : null;
+                        h += '<td' + B + '>' + num(t.t) + '</td><td' + B + '>' + num(t.q) + '</td><td' + B + '>' + num(t.v) + '</td><td' + B + '>' + num(t.eq) + '</td><td' + B + '>' + num(t.ev) + '</td><td' + B + '>' + (t.t > 0 ? num(t.gap) : '-') + '</td><td' + B + '>' + (pct === null ? '-' : fmtPct(pct)) + '</td><td' + B + '>' + (t.targetPerDay > 0 ? num(t.targetPerDay) : '-') + '</td><td' + B + '>' + (t.hasPrevious ? num(t.previousValue) : '-') + '</td><td' + B + '>' + momValueSpan(momValue) + '</td><td' + B + '>' + trendPctSpan(momPct) + '</td>';
                     });
-                    return h + '</tr>';
+                    return h.replace('</td>', '</td><td style="font-weight:800;">' + (totalTargetPerDay > 0 ? num(totalTargetPerDay) : '-') + '</td>') + '</tr>';
                 }
                 racingRowsWithAreas(rows, function(r) {
                     return r.name;
@@ -63021,16 +63489,20 @@
                         return;
                     }
                     const opSelOn = state.opSel === r.code;
-                    body += '<tr class="op-store store-row-click' + (opSelOn ? ' store-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))selectOpStore(\'' + String(r.code).replace(/'/g, "\\'") + '\')" title="Klik untuk lihat pencapaian by ERO &amp; barang terjual by Tipe toko ini"><td' + (opSelOn ? ' style="background:rgba(255,200,60,.28);font-weight:800;"' : '') + '>' + escapeHtml(r.name) + '</td>';
+                    let storeTargetPerDay = 0;
+                    OP_TABLE_GROUPS.forEach(function(g) {
+                        storeTargetPerDay += r.g[g.key].targetPerDay || 0;
+                    });
+                    body += '<tr class="op-store store-row-click' + (opSelOn ? ' store-row-active' : '') + '" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))selectOpStore(\'' + String(r.code).replace(/'/g, "\\'") + '\')" title="Klik untuk lihat pencapaian by ERO &amp; barang terjual by Tipe toko ini"><td' + (opSelOn ? ' style="background:rgba(255,200,60,.28);font-weight:800;"' : '') + '>' + escapeHtml(r.name) + '</td><td style="font-weight:800;">' + (storeTargetPerDay > 0 ? num(storeTargetPerDay) : '-') + '</td>';
                     OP_TABLE_GROUPS.forEach(function(g) {
                         const c = r.g[g.key];
                         const tCell = editing ? editableNum(c.tm, true, 'opStore', r.code + '|' + g.key) : num(c.t);
                         const bg = scales[g.key](c.pct);
-                        body += '<td>' + tCell + '</td><td>' + num(c.q) + '</td><td>' + num(c.v) + '</td><td>' + num(c.eq) + '</td><td>' + num(c.ev) + '</td><td>' + (c.t > 0 ? num(c.gap) : '-') + '</td>' + '<td' + (bg ? ' style="background:' + bg + ';font-weight:800;"' : ' style="font-weight:800;"') + '>' + (c.pct === null ? '-' : fmtPct(c.pct)) + '</td>';
+                        body += '<td>' + tCell + '</td><td>' + num(c.q) + '</td><td>' + num(c.v) + '</td><td>' + num(c.eq) + '</td><td>' + num(c.ev) + '</td><td>' + (c.t > 0 ? num(c.gap) : '-') + '</td>' + '<td' + (bg ? ' style="background:' + bg + ';font-weight:800;"' : ' style="font-weight:800;"') + '>' + (c.pct === null ? '-' : fmtPct(c.pct)) + '</td><td>' + (c.targetPerDay === null ? '-' : num(c.targetPerDay)) + '</td><td>' + (c.previousValue === null ? '-' : num(c.previousValue)) + '</td><td>' + momValueSpan(c.momValue) + '</td><td>' + trendPctSpan(c.momPct) + '</td>';
                     });
                     body += '</tr>';
                     if (opSelOn) {
-                        body += '<tr class="ero-expand-row"><td colspan="' + (1 + OP_TABLE_GROUPS.length * 7) + '" style="padding:0 0 8px 0;text-align:left;white-space:normal;">' + racingOpStoreBox({
+                        body += '<tr class="ero-expand-row"><td colspan="' + totCols + '" style="padding:0 0 8px 0;text-align:left;white-space:normal;">' + racingOpStoreBox({
                             site_code: r.code,
                             site_desc: r.name
                         }, d.filtered, 'Operator', state.opSub, 'setOpSub', OP_TABLE_GROUPS.map(function(g) {
@@ -63039,6 +63511,13 @@
                     }
                 });
                 let foot = '<tr class="pv-total"><td style="background:var(--sub);">Grand Total</td>';
+                let grandTargetPerDay = 0;
+                rows.forEach(function(row) {
+                    OP_TABLE_GROUPS.forEach(function(group) {
+                        grandTargetPerDay += row.g[group.key].targetPerDay || 0;
+                    });
+                });
+                foot += '<td style="background:var(--sub);">' + (grandTargetPerDay > 0 ? num(grandTargetPerDay) : '-') + '</td>';
                 OP_TABLE_GROUPS.forEach(function(g) {
                     const t = {
                         tm: 0,
@@ -63047,7 +63526,11 @@
                         v: 0,
                         eq: 0,
                         ev: 0,
-                        gap: 0
+                        gap: 0,
+                        targetPerDay: 0,
+                        currentComparable: 0,
+                        previousValue: 0,
+                        hasPrevious: false
                     };
                     rows.forEach(function(r) {
                         const c = r.g[g.key];
@@ -63057,22 +63540,60 @@
                         t.v += c.v;
                         t.eq += c.eq;
                         t.ev += c.ev;
+                        t.targetPerDay += c.targetPerDay || 0;
+                        if (c.previousValue !== null) {
+                            t.currentComparable += c.ev;
+                            t.previousValue += c.previousValue;
+                            t.hasPrevious = true;
+                        }
                         if (c.t > 0)
                             t.gap += c.gap;
                     });
                     const pct = t.t > 0 ? t.ev / t.t * 100 : null;
                     const st = 'background:' + g.bg + ';color:' + g.fg + ';';
-                    foot += '<td style="' + st + '">' + num(editing ? t.tm : t.t) + '</td><td style="' + st + '">' + num(t.q) + '</td><td style="' + st + '">' + num(t.v) + '</td><td style="' + st + '">' + num(t.eq) + '</td><td style="' + st + '">' + num(t.ev) + '</td><td style="' + st + '">' + num(t.gap) + '</td><td style="' + st + '">' + (pct === null ? '-' : fmtPct(pct)) + '</td>';
+                    const momValue = t.hasPrevious ? t.currentComparable - t.previousValue : null;
+                    const momPct = t.hasPrevious ? growthPct(t.currentComparable, t.previousValue) : null;
+                    foot += '<td style="' + st + '">' + num(editing ? t.tm : t.t) + '</td><td style="' + st + '">' + num(t.q) + '</td><td style="' + st + '">' + num(t.v) + '</td><td style="' + st + '">' + num(t.eq) + '</td><td style="' + st + '">' + num(t.ev) + '</td><td style="' + st + '">' + num(t.gap) + '</td><td style="' + st + '">' + (pct === null ? '-' : fmtPct(pct)) + '</td><td style="' + st + '">' + (t.targetPerDay > 0 ? num(t.targetPerDay) : '-') + '</td><td style="' + st + '">' + (t.hasPrevious ? num(t.previousValue) : '-') + '</td><td style="' + st + '">' + momValueSpan(momValue) + '</td><td style="' + st + '">' + trendPctSpan(momPct) + '</td>';
                 });
                 foot += '</tr>';
-                const gh = '<th rowspan="2" style="background:var(--sub);min-width:170px;">STORE</th>' + OP_TABLE_GROUPS.map(function(g) {
+                const gh = '<th rowspan="2" style="background:var(--sub);min-width:170px;">STORE</th><th rowspan="2" style="background:var(--sub);">TOTAL TARGET / HARI</th>' + OP_TABLE_GROUPS.map(function(g) {
                     const st = 'background:' + g.bg + ';color:' + g.fg + ';';
-                    return '<th rowspan="2" style="' + st + '">Target ' + g.label + '</th><th colspan="2" style="' + st + '">MTD</th><th colspan="2" style="' + st + '">Estimasi</th><th rowspan="2" style="' + st + '">GAP</th><th rowspan="2" style="' + st + '">%</th>';
+                    return '<th rowspan="2" style="' + st + '">Target ' + g.label + '</th><th colspan="2" style="' + st + '">MTD</th><th colspan="2" style="' + st + '">Estimasi</th><th rowspan="2" style="' + st + '">GAP</th><th rowspan="2" style="' + st + '">%</th><th rowspan="2" style="' + st + '">Target / Hari</th><th rowspan="2" style="' + st + '">Pencapaian LM Value</th><th rowspan="2" style="' + st + '">MoM Value</th><th rowspan="2" style="' + st + '">MoM %</th>';
                 }).join('');
                 const sub = OP_TABLE_GROUPS.map(function(g) {
                     const st = 'background:' + g.bg + ';color:' + g.fg + ';';
                     return '<th style="' + st + '">QTY</th><th style="' + st + '">VALUE</th><th style="' + st + '">QTY</th><th style="' + st + '">VALUE</th>';
                 }).join('');
+                let leaderBody = '';
+                leaderRows.forEach(function(row) {
+                    let targetPerDay = 0;
+                    OP_TABLE_GROUPS.forEach(function(group) {
+                        targetPerDay += row.g[group.key].targetPerDay || 0;
+                    });
+                    leaderBody += '<tr class="op-store"><td class="cat-nm">' + escapeHtml(row.name) + '</td><td style="font-weight:800;">' + (targetPerDay > 0 ? num(targetPerDay) : '-') + '</td>';
+                    OP_TABLE_GROUPS.forEach(function(group) {
+                        const cell = row.g[group.key];
+                        const pctBg = leaderScales[group.key](cell.pct);
+                        leaderBody += '<td>' + num(cell.t) + '</td><td>' + num(cell.q) + '</td><td>' + num(cell.v) + '</td><td>' + num(cell.eq) + '</td><td>' + num(cell.ev) + '</td><td>' + (cell.t > 0 ? num(cell.gap) : '-') + '</td><td' + (pctBg ? ' style="background:' + pctBg + ';font-weight:800;"' : ' style="font-weight:800;"') + '>' + (cell.pct === null ? '-' : fmtPct(cell.pct)) + '</td><td>' + (cell.targetPerDay > 0 ? num(cell.targetPerDay) : '-') + '</td><td>' + (cell.previousValue === null ? '-' : num(cell.previousValue)) + '</td><td>' + momValueSpan(cell.momValue) + '</td><td>' + trendPctSpan(cell.momPct) + '</td>';
+                    });
+                    leaderBody += '</tr>';
+                });
+                const leaderTotal = aggregateOpRows(leaderRows, 'Grand Total');
+                let leaderGrandTargetPerDay = 0;
+                OP_TABLE_GROUPS.forEach(function(group) {
+                    leaderTotal.g[group.key].targetPerDay = leaderRows.reduce(function(sum, row) {
+                        return sum + (row.g[group.key].targetPerDay || 0);
+                    }, 0);
+                    leaderGrandTargetPerDay += leaderTotal.g[group.key].targetPerDay;
+                });
+                let leaderFoot = '<tr class="pv-total"><td style="background:var(--sub);">Grand Total</td><td style="background:var(--sub);">' + (leaderGrandTargetPerDay > 0 ? num(leaderGrandTargetPerDay) : '-') + '</td>';
+                OP_TABLE_GROUPS.forEach(function(group) {
+                    const cell = leaderTotal.g[group.key];
+                    const st = 'background:' + group.bg + ';color:' + group.fg + ';';
+                    leaderFoot += '<td style="' + st + '">' + num(editing ? cell.tm : cell.t) + '</td><td style="' + st + '">' + num(cell.q) + '</td><td style="' + st + '">' + num(cell.v) + '</td><td style="' + st + '">' + num(cell.eq) + '</td><td style="' + st + '">' + num(cell.ev) + '</td><td style="' + st + '">' + num(cell.gap) + '</td><td style="' + st + '">' + (cell.pct === null ? '-' : fmtPct(cell.pct)) + '</td><td style="' + st + '">' + (cell.targetPerDay > 0 ? num(cell.targetPerDay) : '-') + '</td><td style="' + st + '">' + (cell.previousValue === null ? '-' : num(cell.previousValue)) + '</td><td style="' + st + '">' + momValueSpan(cell.momValue) + '</td><td style="' + st + '">' + trendPctSpan(cell.momPct) + '</td>';
+                });
+                leaderFoot += '</tr>';
+                const leaderGh = gh.replace('>STORE</th>', '>STORE LEADER</th>');
                 const ctl = '<div class="pv-ctl">' + (state.locked ? '' : '<button class="pv-btn' + (state.editing ? ' on' : '') + '" onclick="toggleEditing()">' + (state.editing ? '✓ Selesai Isi Target' : '✎ Isi Target per Operator') + '</button>') + (!state.locked && state.editing && isMultiMonthRange() ? '<span style="font-size:10.5px;color:var(--yellow);">Target hanya bisa diisi saat rentang dalam 1 bulan</span>' : '') + '</div>';
                 const anyTarget = rows.some(function(r) {
                     return OP_TABLE_GROUPS.some(function(g) {
@@ -63080,9 +63601,9 @@
                     });
                 });
                 const hint = anyTarget ? '' : '<div class="cat-hint">ℹ Target per operator per toko belum diisi: klik <b>✎ Isi Target per Operator</b> lalu isi kolom Target (tersimpan otomatis di browser ini). Sebelum diisi, GAP dan % belum bermakna.</div>';
-                const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan. Warna % memakai skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per operator.';
+                const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. Pencapaian LM Value = aktual operator pada periode pembanding bulan lalu; MoM Value = Estimasi &minus; Pencapaian LM. Target / Hari dihitung dari sisa target dibagi sisa hari. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan. Warna % memakai skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per operator.';
                 const opPanel = (rows.length && !state.opSel) ? '<div class="cat-hint x-note" style="margin-top:6px;">👆 Klik nama toko untuk melihat pencapaian by ERO &amp; barang terjual by Tipe tepat di bawah nama toko tersebut.</div>' : '';
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail racing-operator-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail racing-operator-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + categoryPeriodSummary(d, 'Operator') + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div><h3 style="margin:14px 0 6px;">BY STORE LEADER</h3><div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + leaderGh + '</tr><tr>' + sub + '</tr></thead><tbody>' + leaderBody + '</tbody><tfoot>' + leaderFoot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
             }
 
             // Growth (%) nilai saat ini vs bulan lalu; null bila bulan lalu tidak ada datanya (tidak bisa dibagi nol).
@@ -63119,6 +63640,13 @@
                 const color = v >= 0 ? 'var(--green)' : 'var(--red)';
                 const arrow = v >= 0 ? '▲' : '▼';
                 return '<span style="color:' + color + ';font-weight:800;">' + arrow + ' ' + pf(Math.abs(v)) + '%</span>';
+            }
+            function momValueSpan(v) {
+                if (v === null || v === undefined || !isFinite(v))
+                    return '<span style="color:var(--muted);">-</span>';
+                const color = v > 0 ? 'var(--green)' : v < 0 ? 'var(--red)' : 'var(--text-strong)';
+                const sign = v > 0 ? '+' : v < 0 ? '-' : '';
+                return '<span style="color:' + color + ';font-weight:800;">' + sign + 'Rp ' + fmt(Math.abs(v)) + '</span>';
             }
 
             function weeklyRangeControls() {
@@ -65003,10 +65531,10 @@
             }
             // Value racing brand (Oppo, Vivo, dst.) = kolom total_nett_amount_with_tax (record index 8 = withTax; fallback ke omzet bila kosong).
             // Value racing non-brand (Operator = price, Repair Contract = with_tax) = record index 9; fallback ke omzet (index 5).
-            // Racing Operator: Indosat hanya artikel berawalan "INDOSAT-PLATINUM", "IM3 PLATINUM" atau "ESIM-INDOSAT-PLATINUM" (eSIM Platinum ikut dihitung); paket 25GB TIDAK dihitung; provider lain semua.
+            // Racing Operator: Indosat hanya artikel berawalan "INDOSAT-PLATINUM", "IM3 PLATINUM" atau eSIM Indosat Platinum; paket 25GB TIDAK dihitung; provider lain semua.
             function indosatRacingOk(s) {
                 s = String(s == null ? '' : s);
-                return /^\s*(INDOSAT-PLATINUM|IM3[\s-]*PLATINUM|ESIM-INDOSAT-PLATINUM|PLATINUM\s*\d+-\d+_[PE]SIM)/i.test(s) && !/25\s*GB/i.test(s);
+                return /^\s*(INDOSAT-PLATINUM|IM3[\s-]*PLATINUM|E[\s-]?SIM[\s-]*INDOSAT[\s-]*PLATINUM|PLATINUM\s*\d+-\d+_[PE]SIM)/i.test(s) && !/25\s*GB/i.test(s);
             }
             // + paket Platinum format baru "PLATINUM 50-12_PSIM IOH-ANNIV-59" / "PLATINUM 100-12_PSIM OPPO FIND X10" (mulai 20 Nov 2026)
             function racingOpCounts(r) {
@@ -65043,7 +65571,7 @@
                 // Vivo 3Juta+: batas value TANPA pajak (exc_tax) di atas 2.999.999, sama dengan laporan (tidak diubah)
                 if (item.key === 'indosat')
                     return operatorBrandLabel(r[3]) === 'Indosat' && indosatRacingOk(r[7]);
-                // Racing Indosat: hanya artikel berawalan "INDOSAT-PLATINUM" , "IM3 PLATINUM" atau "ESIM-INDOSAT-PLATINUM" (eSIM Platinum ikut dihitung); eSIM, Platinum Plus & Nomor Baru/prepaid tidak dihitung. Value = kolom price per baris.
+                // Racing Indosat: hanya artikel Indosat/IM3 Platinum (termasuk eSIM dengan eSIM/E-SIM/E SIM); eSIM non-Platinum, Platinum Plus & Nomor Baru/prepaid tidak dihitung. Value = kolom price per baris.
                 if (item.key === 'xl')
                     return operatorBrandLabel(r[3]) === 'XL Axiata';
                 if (item.key === 'telkomsel')
@@ -65390,6 +65918,215 @@
                     q: operatorTarget.BoltechQty != null ? (Number(operatorTarget.BoltechQty) || 0) : (Number(fallback.q) || 0)
                 };
             }
+            function racingBoltechSummaryTable(d, c) {
+                const raw = state.rawFull || state.raw || {};
+                const previousMonth = shiftMonthISO(c.start, -1).slice(0, 7);
+                const currentMonth = c.start.slice(0, 7);
+                const estimateFactor = c.factor > 0
+                    ? c.factor
+                    : c.hasPeriod ? 0 : (isProjectionMode() && d.projectionDays > 0 ? d.dim / d.projectionDays : 1);
+                const previousStart = previousMonth + '-01';
+                const previousEnd = previousMonth + '-' + String(daysInMonth(previousStart)).padStart(2, '0');
+                const currentStart = c.start;
+                const currentEnd = c.asOf || c.end;
+                const previousTargets = (raw.targetsByMonth || {})[previousMonth];
+                const storeInfo = {};
+                const byName = {};
+                (raw.stores || d.stores || []).forEach(function(store) {
+                    byName[store.site_code] = store;
+                    byName[store.site_desc] = store;
+                });
+                c.rows.forEach(function(row) {
+                    const store = byName[row.code] || byName[row.name] || {};
+                    storeInfo[row.code] = {
+                        code: row.code,
+                        name: row.name,
+                        leader: store.leader || 'Tanpa Leader',
+                        targetDec: row.tv || 0,
+                        boltechDecQty: row.aq || 0,
+                        boltechDecValue: row.av || 0,
+                        estimate: row.av * estimateFactor,
+                        deviceNovQty: 0,
+                        deviceNovValue: 0,
+                        boltechNovTarget: null,
+                        boltechNovQty: 0,
+                        boltechNovValue: 0,
+                        deviceDecQty: 0,
+                        deviceDecValue: 0,
+                        denomDecQty: 0,
+                        denomNovQty: 0
+                    };
+                });
+                const codeByName = {};
+                Object.keys(storeInfo).forEach(function(code) {
+                    codeByName[code] = code;
+                    codeByName[storeInfo[code].name] = code;
+                });
+                const records = raw.records || [];
+                records.forEach(function(record) {
+                    const code = codeByName[record[1]];
+                    const row = code && storeInfo[code];
+                    if (!row)
+                        return;
+                    const category = record[2];
+                    const qty = Number(record[4]) || 0;
+                    const value = Number(record[5]) || 0;
+                    if (record[0] >= previousStart && record[0] <= previousEnd) {
+                        if (category === 'Device') {
+                            row.deviceNovQty += qty;
+                            row.deviceNovValue += value;
+                            row.denomNovQty += qty;
+                        } else if (category === 'CE') {
+                            row.denomNovQty += qty;
+                        } else if (category === 'Repair Contract' && !isRcZeroExcluded(record)) {
+                            row.boltechNovValue += racingVal(record);
+                            row.boltechNovQty += qty;
+                        }
+                    }
+                    if (record[0] >= currentStart && record[0] <= currentEnd) {
+                        if (category === 'Device') {
+                            row.deviceDecQty += qty;
+                            row.deviceDecValue += value;
+                            row.denomDecQty += qty;
+                        } else if (category === 'CE') {
+                            row.denomDecQty += qty;
+                        }
+                    }
+                });
+                const previousCategoryTarget = previousTargets && previousTargets.category
+                    ? Number(previousTargets.category['Repair Contract']) || 0
+                    : 0;
+                const previousOverallTarget = previousTargets ? Number(previousTargets.overall) || 0 : 0;
+                const previousCatTargets = (previousTargets && previousTargets.catStore) || {};
+                Object.keys(storeInfo).forEach(function(code) {
+                    const row = storeInfo[code];
+                    const key = row.name + '|Repair Contract';
+                    if (Object.prototype.hasOwnProperty.call(previousCatTargets, key)) {
+                        row.boltechNovTarget = Number(previousCatTargets[key]) || 0;
+                    } else if (previousOverallTarget > 0 && previousCategoryTarget > 0) {
+                        const storeTarget = Number(((previousTargets.store || {})[row.name])) || 0;
+                        row.boltechNovTarget = storeTarget * previousCategoryTarget / previousOverallTarget;
+                    }
+                });
+                const storeRows = Object.keys(storeInfo).map(function(code) {
+                    return storeInfo[code];
+                });
+                function aggregate(rows, name) {
+                    const out = {
+                        name: name,
+                        deviceNovQty: 0,
+                        deviceNovValue: 0,
+                        targetDec: 0,
+                        boltechNovTarget: 0,
+                        hasNovTarget: false,
+                        boltechDecQty: 0,
+                        boltechDecValue: 0,
+                        estimate: 0,
+                        boltechNovQty: 0,
+                        boltechNovValue: 0,
+                        deviceDecQty: 0,
+                        deviceDecValue: 0,
+                        denomDecQty: 0,
+                        denomNovQty: 0
+                    };
+                    rows.forEach(function(row) {
+                        ['deviceNovQty', 'deviceNovValue', 'targetDec', 'boltechDecQty', 'boltechDecValue', 'estimate', 'boltechNovQty', 'boltechNovValue', 'deviceDecQty', 'deviceDecValue', 'denomDecQty', 'denomNovQty'].forEach(function(key) {
+                            out[key] += row[key] || 0;
+                        });
+                        const hasTarget = row.hasNovTarget === undefined
+                            ? row.boltechNovTarget !== null
+                            : row.hasNovTarget;
+                        if (hasTarget) {
+                            out.boltechNovTarget += row.boltechNovTarget;
+                            out.hasNovTarget = true;
+                        }
+                    });
+                    out.arDec = out.denomDecQty > 0 ? out.boltechDecQty / out.denomDecQty * 100 : null;
+                    out.arNov = out.denomNovQty > 0 ? out.boltechNovQty / out.denomNovQty * 100 : null;
+                    out.gapAr = out.arDec !== null && out.arNov !== null ? out.arDec - out.arNov : null;
+                    out.gapLastMonth = out.estimate - out.boltechNovValue;
+                    out.gapTarget = out.estimate - out.targetDec;
+                    out.vsLastMonth = out.boltechNovValue > 0 ? out.gapLastMonth / out.boltechNovValue * 100 : null;
+                    out.pctCurrentTarget = out.targetDec > 0 ? out.estimate / out.targetDec * 100 : null;
+                    out.pctPreviousTarget = out.hasNovTarget && out.boltechNovTarget > 0 ? out.estimate / out.boltechNovTarget * 100 : null;
+                    return out;
+                }
+                const leaderMap = {};
+                storeRows.forEach(function(row) {
+                    const leader = row.leader || 'Tanpa Leader';
+                    (leaderMap[leader] || (leaderMap[leader] = [])).push(row);
+                });
+                const leaderRows = Object.keys(leaderMap).sort(function(a, b) {
+                    return a.localeCompare(b, 'id');
+                }).map(function(leader) {
+                    return aggregate(leaderMap[leader], leader);
+                });
+                const num = value => fmt(value || 0);
+                const pct = value => value === null ? '-' : fmtPct(value);
+                const pctGap = value => value === null ? '-' : (value > 0 ? '+' : '') + fmtPct(value);
+                const signedValue = value => value === null ? '-' : (value > 0 ? '+' : value < 0 ? '-' : '') + 'Rp ' + fmt(Math.abs(value));
+                function summaryCard(row, isTotal, scope) {
+                    const scoreStyle = row.pctCurrentTarget === null
+                        ? 'color:var(--muted);'
+                        : row.pctCurrentTarget >= 100 ? 'color:var(--green);' : row.pctCurrentTarget >= 60 ? 'color:var(--yellow);' : 'color:var(--red);';
+                    const progress = row.pctCurrentTarget === null ? 0 : Math.max(0, Math.min(100, row.pctCurrentTarget));
+                    const kpi = function(label, value, style) {
+                        return '<div class="racing-leader-kpi"><span>' + label + '</span><strong' + (style ? ' style="' + style + '"' : '') + '>' + value + '</strong></div>';
+                    };
+                    const detail = function(label, value, style) {
+                        return '<div class="racing-leader-detail"><span>' + label + '</span><strong' + (style ? ' style="' + style + '"' : '') + '>' + value + '</strong></div>';
+                    };
+                    const valuePair = function(qty, value) {
+                        return num(qty) + ' unit · Rp ' + num(value);
+                    };
+                    const details = [
+                        detail('DEVICE ' + monthKeyLabel(previousMonth), valuePair(row.deviceNovQty, row.deviceNovValue)),
+                        detail('TARGET BOLTEC ' + monthKeyLabel(previousMonth), row.hasNovTarget ? 'Rp ' + num(row.boltechNovTarget) : 'Target tidak tersedia'),
+                        detail('DEVICE ' + monthKeyLabel(currentMonth), valuePair(row.deviceDecQty, row.deviceDecValue)),
+                        detail('BOLTEC LM ACTUAL', valuePair(row.boltechNovQty, row.boltechNovValue)),
+                        detail('BOLTEC MTD', valuePair(row.boltechDecQty, row.boltechDecValue)),
+                        detail('% EST / TARGET LM', pct(row.pctPreviousTarget)),
+                        detail('% AR MTD', pct(row.arDec), row.arDec === null ? '' : (row.arDec >= 25 ? 'color:var(--green);' : row.arDec >= 20 ? 'color:var(--yellow);' : 'color:var(--red);')),
+                        detail('% AR LM', pct(row.arNov)),
+                        detail('GAP AR (MTD - LM)', pctGap(row.gapAr), row.gapAr === null ? '' : (row.gapAr >= 0 ? 'color:var(--green);' : 'color:var(--red);')),
+                        detail('EST - TARGET', signedValue(row.gapTarget), row.gapTarget >= 0 ? 'color:var(--green);' : 'color:var(--red);')
+                    ].join('');
+                    const title = isTotal
+                        ? (scope === 'store' ? 'TOTAL SELURUH STORE' : 'TOTAL SELURUH STORE LEADER')
+                        : (scope === 'store' ? '🏬 ' : '👤 ') + escapeHtml(row.name);
+                    return '<article class="racing-leader-card racing-boltech-card' + (isTotal ? ' is-total' : '') + '">' +
+                        '<div class="racing-leader-head"><div class="racing-leader-name">' + title + '</div>' +
+                        '<div class="racing-leader-score" style="' + scoreStyle + '">' + pct(row.pctCurrentTarget) + '<small>% EST / TARGET</small></div></div>' +
+                        '<div class="racing-leader-progress" aria-label="Pencapaian estimasi terhadap target"><span style="width:' + progress + '%;"></span></div>' +
+                        '<div class="racing-leader-kpis">' +
+                        kpi('TARGET ' + monthKeyLabel(currentMonth), row.targetDec > 0 ? 'Rp ' + num(row.targetDec) : '-') +
+                        kpi('BOLTEC MTD', 'Rp ' + num(row.boltechDecValue)) +
+                        kpi('ESTIMASI', 'Rp ' + num(row.estimate), 'color:var(--blue);') +
+                        '</div><div class="racing-mom-band">' +
+                        '<div class="racing-mom-item"><span>LM ACTUAL · ' + escapeHtml(monthKeyLabel(previousMonth)) + '</span><strong>Rp ' + num(row.boltechNovValue) + '</strong><small>Pencapaian bulan lalu</small></div>' +
+                        '<div class="racing-mom-item"><span>MOM VALUE (EST - LM)</span><strong style="color:' + (row.gapLastMonth >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + signedValue(row.gapLastMonth) + '</strong><small>Estimasi dikurangi pencapaian LM</small></div>' +
+                        '<div class="racing-mom-item"><span>MOM % ((EST - LM) / LM)</span><strong style="color:' + (row.vsLastMonth === null ? 'var(--muted)' : row.vsLastMonth >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + pctGap(row.vsLastMonth) + '</strong><small>Perubahan terhadap bulan lalu</small></div>' +
+                        '</div><div class="racing-leader-details">' + details + '</div></article>';
+                }
+                storeRows.sort(function(a, b) {
+                    return a.name.localeCompare(b.name, 'id');
+                });
+                const storeSummaryRows = storeRows.map(function(row) {
+                    return aggregate([row], row.name);
+                });
+                const totalStore = aggregate(storeRows, 'Grand Total');
+                const totalLeader = aggregate(leaderRows, 'Grand Total');
+                const storeCards = '<h4 style="margin:8px 0 4px;">BY STORE</h4>' +
+                    '<div class="racing-leader-grid">' + summaryCard(totalStore, true, 'store') + storeSummaryRows.map(function(row) {
+                        return summaryCard(row, false, 'store');
+                    }).join('') + '</div>';
+                const leaderCards = '<h4 style="margin:10px 0 4px;">BY STORE LEADER</h4>' +
+                    '<div class="racing-leader-grid">' + summaryCard(totalLeader, true, 'leader') + leaderRows.map(function(row) {
+                        return summaryCard(row, false, 'leader');
+                    }).join('') + '</div>';
+                const note = '<div class="cat-hint x-note" style="margin:5px 0 8px;">MoM memakai pencapaian Boltec aktual bulan lalu (LM) sebagai acuan: MoM Value = EST - LM; MoM % = (EST - LM) &divide; LM. Target Store Leader dijumlahkan dari target tiap toko dalam scope SL/JSL pada sheet STO.</div>';
+                return storeCards + leaderCards + note;
+            }
             function racingCompute(key, d) {
                 const raw = state.raw
                   , rc = raw && (raw.racing || {
@@ -65497,6 +66234,67 @@
                     showQ: total.tq > 0,
                     areaOnly: (sumStoreTv <= 0 && sumStoreTq <= 0 && (area.v > 0 || area.q > 0))
                 };
+            }
+
+            function racingStorePeriodStats(d, c) {
+                if (!c || !c.item || !c.rows.length)
+                    return null;
+                const estimateFactor = c.factor > 0
+                    ? c.factor
+                    : c.hasPeriod ? 0 : (isProjectionMode() && d.projectionDays > 0 ? d.dim / d.projectionDays : 1);
+                const daysLeft = c.byPeriod ? c.remain : categoryPeriodStats(d, c.item.cat).daysLeft;
+                const useQty = c.total.tv <= 0 && c.total.tq > 0;
+                const actual = useQty ? c.total.aq : c.total.av;
+                const target = useQty ? c.total.tq : c.total.tv;
+                const estimate = estimateFactor > 0 ? actual * estimateFactor : null;
+                const mtdPct = target > 0 ? actual / target * 100 : null;
+                const estimatePct = estimate !== null && target > 0 ? estimate / target * 100 : null;
+                const dailyValue = c.total.tv > 0 && daysLeft > 0
+                    ? Math.max(c.total.tv - c.total.av, 0) / daysLeft
+                    : null;
+                const dailyQty = dailyValue === null && c.total.tq > 0 && daysLeft > 0
+                    ? Math.max(c.total.tq - c.total.aq, 0) / daysLeft
+                    : null;
+                const targetPerDay = dailyValue !== null
+                    ? 'Rp ' + fmt(dailyValue)
+                    : dailyQty !== null ? fmt(dailyQty) + ' unit' : '-';
+                return {
+                    useQty: useQty,
+                    mtd: actual,
+                    mtdPct: mtdPct,
+                    estimate: estimate,
+                    estimatePct: estimatePct,
+                    gapMtd: target > 0 ? actual - target : null,
+                    gapEstimate: estimate === null || target <= 0 ? null : estimate - target,
+                    targetPerDay: targetPerDay
+                };
+            }
+            function racingPerformanceSummary(d, c) {
+                const stats = racingStorePeriodStats(d, c);
+                if (!stats)
+                    return '';
+                const amount = function(value) {
+                    if (value === null)
+                        return '-';
+                    return stats.useQty ? fmt(value) + ' unit' : 'Rp ' + fmt(value);
+                };
+                const signedValue = function(value) {
+                    if (value === null)
+                        return '-';
+                    const sign = value > 0 ? '+' : value < 0 ? '-' : '';
+                    return sign + (stats.useQty ? fmt(Math.abs(value)) + ' unit' : 'Rp ' + fmt(Math.abs(value)));
+                };
+                const tile = function(label, value, note, color) {
+                    return '<div class="kv-tile"><span class="k">' + label + '</span><span class="v"' + (color ? ' style="color:' + color + ';"' : '') + '>' + value + '</span>' +
+                        (note ? '<small style="font-size:9px;color:var(--muted);">' + note + '</small>' : '') + '</div>';
+                };
+                return '<div class="week-detail-summary daily-detail-summary racing-performance-summary">' +
+                    tile('Pencapaian MTD', amount(stats.mtd), stats.mtdPct === null ? 'Persentase target: -' : 'Pencapaian ' + fmtPct(stats.mtdPct), 'var(--text-strong)') +
+                    tile('Estimasi', amount(stats.estimate), stats.estimatePct === null ? 'Persentase target: -' : fmtPct(stats.estimatePct) + ' dari target', 'var(--blue)') +
+                    tile('GAP (MTD - Target)', signedValue(stats.gapMtd), stats.gapMtd === null ? 'Target tidak tersedia' : stats.gapMtd < 0 ? 'Kekurangan pada MTD' : 'Target MTD tercapai/terlampaui', stats.gapMtd === null ? 'var(--muted)' : stats.gapMtd < 0 ? 'var(--red)' : 'var(--green)') +
+                    tile('Kekurangan Target (EST - TARGET)', signedValue(stats.gapEstimate), stats.gapEstimate === null ? 'Target/estimasi tidak tersedia' : stats.gapEstimate >= 0 ? 'Estimasi di atas target' : 'Estimasi masih di bawah target', stats.gapEstimate === null ? 'var(--muted)' : stats.gapEstimate >= 0 ? 'var(--green)' : 'var(--red)') +
+                    tile('Target / hari', stats.targetPerDay, 'Berdasarkan sisa hari', 'var(--text-strong)') +
+                    '</div>';
             }
 
             // Tampilan racing Oppo/Vivo = SAMA dengan popup "Pencapaian <Brand> - by Store" (SAP CODE | STORE NAME | TARGET |
@@ -65852,8 +66650,8 @@
                 render();
             }
 
-            // Tampilan racing Boltech = SAMA dengan tampilan awal tombol Repair Contract (SAP CODE | STORE NAME | TARGET | MTD qty/value |
-            // EST qty/value | GAP | % | AR Boltech). Klik toko -> By ERO (Sales/SPG) & By Tipe. Periode & target dari sheet "Target Racing".
+            // Ringkasan BY STORE dan BY STORE LEADER ditampilkan di atas tabel detail Racing Boltech.
+            // Klik toko pada tabel detail untuk membuka By ERO (Sales/SPG) dan By Tipe.
             function setRacingBoltView(v) {
                 state.racingBoltView = (v === 'insentif') ? 'insentif' : 'aktual';
                 render();
@@ -66230,7 +67028,7 @@
                 const footInc = '<tfoot><tr><td></td><td class="cat-nm" style="font-weight:800;color:var(--text-strong);">TOTAL</td><td style="font-weight:800;">' + (tot.tv > 0 ? fmt(tot.tv) : '-') + '</td><td style="font-weight:800;' + (tot.pct !== null && tot.pct < 100 ? lowStyle : '') + '">' + (tot.pct === null ? '-' : fmtPct(tot.pct)) + '</td>' + arCell(totRc, totDev) + incTotCells + '</tr></tfoot>';
                 const footAkt = '<tfoot><tr><td></td><td class="cat-nm" style="font-weight:800;color:var(--text-strong);">TOTAL</td><td style="font-weight:800;">' + (tot.tv > 0 ? fmt(tot.tv) : '-') + '</td>' + '<td style="font-weight:800;">' + fmt(tot.aq) + '</td><td style="font-weight:800;">' + fmt(tot.av) + '</td><td style="font-weight:800;">' + fmt(tot.eq) + '</td><td style="font-weight:800;">' + fmt(tot.ev) + '</td>' + mixCells(totMix) + '<td style="font-weight:800;">' + (tot.tv > 0 ? gapTxt(tot.gap) : '-') + '</td><td style="font-weight:800;' + (tot.pct !== null && tot.pct < 100 ? lowStyle : '') + '">' + (tot.pct === null ? '-' : fmtPct(tot.pct)) + '</td>' + qCells(tot, true) + arCell(totRc, totDev) + '</tr></tfoot>';
                 const viewBtns = '<div class="cap-hide" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px;"><span style="font-size:10.5px;color:var(--muted);font-weight:800;">Tampilan:</span>' + '<button class="pv-btn' + (isInc ? '' : ' on') + '" onclick="setRacingBoltView(\'aktual\')">📊 Capaian Racing</button>' + '<button class="pv-btn' + (isInc ? ' on' : '') + '" onclick="setRacingBoltView(\'insentif\')">💰 Estimasi Pendapatan Racing</button></div>';
-                return viewBtns + '<div class="achv-table-wrap"><table>' + (isInc ? headInc : head) + '<tbody>' + body + '</tbody>' + (isInc ? footInc : footAkt) + '</table></div>';
+                return viewBtns + racingBoltechSummaryTable(d, c) + '<h4 style="margin:8px 0 4px;">DETAIL RACING BOLTEC</h4>' + '<div class="achv-table-wrap"><table>' + (isInc ? headInc : head) + '<tbody>' + body + '</tbody>' + (isInc ? footInc : footAkt) + '</table></div>';
             }
             function hasItemNameCol() {
                 return !!(state.raw && state.raw.hasItemNameColumn);
@@ -66397,6 +67195,7 @@
                     info += chip(c.elapsed > 0 ? ('Hari ke-' + fmt(c.elapsed) + ' dari ' + fmt(c.totalDays) + ' &middot; sisa ' + fmt(c.remain) + ' hari') : ('Belum mulai &middot; ' + fmt(c.totalDays) + ' hari'), 'var(--blue)');
                 }
                 info += '</div>';
+                const performanceSummary = racingPerformanceSummary(d, c);
                 const noTarget = !c.showV && !c.showQ;
                 const targetHintSource = item.group === 'boltech'
                     ? 'Template TS2, sheet <b>Target Operator</b> (judul <b>BOLTECH</b>, kolom VALUE / QTY) atau sheet <b>Target Racing</b>'
@@ -66492,10 +67291,10 @@
                 }
                 const samOnly = item.key === 'b_SAMSUNG';
                 // tab Target Summit Samsung: hanya tabel TARGET SUMMIT (unit) BY TSH
-                const inner = samOnly ? (tabsHtml + samSummitHtml) : tabsHtml + info + hint + qtyHint + (item.group === 'brand' ? racingBrandTable(d, c) : (item.group === 'boltech' ? racingBoltechTable(d, c) : '<div class="achv-table-wrap"><table>' + head + '<tbody>' + body + '</tbody>' + foot + '</table></div>'));
+                const inner = samOnly ? (tabsHtml + performanceSummary + samSummitHtml) : tabsHtml + info + performanceSummary + hint + qtyHint + (item.group === 'brand' ? racingBrandTable(d, c) : (item.group === 'boltech' ? racingBoltechTable(d, c) : '<div class="achv-table-wrap"><table>' + head + '<tbody>' + body + '</tbody>' + foot + '</table></div>'));
                 if (opts.embed)
                     return inner;
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeRacing()">' + '<div class="cat-detail racing-detail" style="max-width:min(1300px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Pencapaian Racing ' + escapeHtml(item.label) + ' &ndash; by Store</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + back + '<span class="x cap-hide" onclick="closeRacing()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (samOnly ? '' : '<h4>🏬 BY STORE</h4>') + inner + '</div></div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeRacing()">' + '<div class="cat-detail racing-detail" style="max-width:min(' + (item.group === 'boltech' ? '1700px' : '1300px') + ',98vw);">' + '<div class="cat-detail-title"><span>🏁 Pencapaian Racing ' + escapeHtml(item.label) + ' &ndash; by Store</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span>' + back + '<span class="x cap-hide" onclick="closeRacing()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + (samOnly || item.group === 'boltech' ? '' : '<h4>🏬 BY STORE</h4>') + inner + '</div></div>';
             }
 
             // Tabel "Target, Pencapaian & Estimasi per Brand Device" untuk TOKO YANG DIPILIH (state.selectedStore).

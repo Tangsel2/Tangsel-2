@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07152d">
-<title>Tangsel 2 | Public PPT</title>
+<title>Tangsel 2 | PPT Publik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,36 +15,30 @@
 <div class="page-shell">
  <header class="topbar">
   <a class="brand" href="../"><span class="brand-mark">T2</span><span>Tangsel <b>2</b></span></a>
-  <div class="header-actions">
-   <a class="back-link" href="../">Back to Dashboard</a>
-   <select class="language-switch" id="uiLanguage" aria-label="Language">
-    <option value="en">English</option>
-    <option value="id">Indonesia</option>
-   </select>
-  </div>
+  <a class="back-link" href="../">Kembali ke Dashboard</a>
  </header>
  <main>
   <section class="intro">
-   <span class="eyebrow">PRESENTATIONS SEPARATE FROM REPORT YEARS</span>
-   <h1>Public PPT</h1>
-   <p>Published presentations are available for all visitors to view and download.</p>
+   <span class="eyebrow">PRESENTASI TERPISAH DARI REPORT YEARS</span>
+   <h1>PPT Publik</h1>
+   <p>Presentasi yang dipublikasikan dapat dilihat dan diunduh oleh semua pengunjung.</p>
   </section>
   <section class="panel upload-panel" aria-labelledby="uploadTitle">
-   <div class="panel-heading"><span class="panel-icon">⇧</span><div><h2 id="uploadTitle">Upload Presentation</h2><p id="adminStatus" role="status">Checking Admin access...</p></div></div>
+   <div class="panel-heading"><span class="panel-icon">⇧</span><div><h2 id="uploadTitle">Unggah Presentasi</h2><p id="adminStatus" role="status">Memeriksa akses Admin...</p></div></div>
    <form id="uploadForm" hidden>
-    <label class="field-label" for="pptTitle">Presentation title</label>
-    <input id="pptTitle" class="text-input" type="text" maxlength="160" placeholder="Example: 2026 Performance Presentation" required>
-    <label class="file-picker" for="pptFile"><span class="file-plus">＋</span><b>Choose a PowerPoint file</b><small id="fileName">.ppt or .pptx format</small><input id="pptFile" type="file" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required></label>
-    <button class="primary-button" id="uploadButton" type="submit">Upload & Publish</button>
+    <label class="field-label" for="pptTitle">Judul presentasi</label>
+    <input id="pptTitle" class="text-input" type="text" maxlength="160" placeholder="Contoh: Presentasi Kinerja 2026" required>
+    <label class="file-picker" for="pptFile"><span class="file-plus">＋</span><b>Pilih file PowerPoint</b><small id="fileName">Format .ppt atau .pptx</small><input id="pptFile" type="file" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required></label>
+    <button class="primary-button" id="uploadButton" type="submit">Unggah & Publikasikan</button>
     <div class="upload-message" id="uploadMessage" role="status"></div>
    </form>
   </section>
   <section class="gallery-section" aria-labelledby="galleryTitle">
-   <div class="section-heading"><div><h2 id="galleryTitle">Presentation List</h2><p>PowerPoint previews open in Microsoft Office Online.</p></div></div>
-   <div class="gallery" id="pptGallery" aria-live="polite"><div class="empty-state">Loading presentations...</div></div>
+   <div class="section-heading"><div><h2 id="galleryTitle">Daftar Presentasi</h2><p>Pratinjau PowerPoint dibuka melalui Microsoft Office Online.</p></div></div>
+   <div class="gallery" id="pptGallery" aria-live="polite"><div class="empty-state">Memuat presentasi...</div></div>
   </section>
  </main>
- <footer>Tangsel 2 · Public Presentations</footer>
+ <footer>Tangsel 2 · Presentasi Publik</footer>
 </div>
 <script src="../supabase-config.js"></script>
 <script src="app.js?v=public-ppt-v3"></script>
