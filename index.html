@@ -39857,6 +39857,139 @@
                 padding: 2px 4px;
             }
 
+            .op-ero-store-list {
+                display: grid;
+                gap: 12px;
+                margin-top: 10px;
+            }
+
+            .op-ero-store-card {
+                padding: 12px;
+                border: 2px solid var(--border);
+                border-radius: 12px;
+                background: var(--card);
+                box-shadow: 0 3px 12px rgba(0,0,0,.16);
+            }
+
+            .op-ero-store-title {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 9px;
+                color: var(--text-strong);
+                font-size: 13px;
+                font-weight: 800;
+                text-align: left;
+                cursor: pointer;
+                background: transparent;
+                border: 0;
+                padding: 2px 0;
+            }
+
+            .op-ero-store-title:hover {
+                color: var(--green);
+            }
+
+            .op-ero-brand-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+                gap: 8px;
+            }
+
+            .op-ero-summary,
+            .op-ero-cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+                gap: 9px;
+            }
+
+            .op-ero-summary {
+                grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+                margin-bottom: 9px;
+            }
+
+            .op-ero-metric-card,
+            .op-ero-person-card {
+                min-width: 0;
+                padding: 10px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--sub);
+            }
+
+            .op-ero-person-card {
+                cursor: pointer;
+                transition: border-color .15s ease, transform .15s ease;
+            }
+
+            .op-ero-person-card:hover,
+            .op-ero-person-card.selected {
+                border-color: var(--green);
+                transform: translateY(-1px);
+            }
+
+            .op-ero-person-name {
+                margin-bottom: 8px;
+                color: var(--text-strong);
+                font-size: 12px;
+                font-weight: 800;
+            }
+
+            .op-ero-metrics {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 7px;
+            }
+
+            .op-ero-metric-label {
+                display: block;
+                margin-bottom: 3px;
+                color: var(--muted);
+                font-size: 9px;
+            }
+
+            .op-ero-metric-value {
+                display: block;
+                overflow-wrap: anywhere;
+                color: var(--text-strong);
+                font-size: 11px;
+                font-weight: 800;
+            }
+
+            .op-ero-provider-values {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-top: 8px;
+            }
+
+            .op-ero-provider-chip {
+                display: inline-flex;
+                gap: 4px;
+                align-items: center;
+                padding: 3px 6px;
+                border-radius: 6px;
+                font-size: 9px;
+                font-weight: 700;
+            }
+
+            .op-ero-brand-card {
+                border-top: 3px solid var(--green);
+            }
+
+            @media (max-width: 640px) {
+                .op-ero-store-card {
+                    padding: 9px;
+                }
+
+                .op-ero-summary,
+                .op-ero-cards {
+                    grid-template-columns: 1fr;
+                }
+            }
+
             .pv-ctl {
                 display: flex;
                 flex-wrap: wrap;
@@ -44176,13 +44309,168 @@
                 margin: 4px 0 8px;
             }
 
+            .racing-operator-detail .op-racing-table-wrap {
+                width: 100%;
+                overflow-x: auto;
+                margin: 4px 0 12px;
+            }
+
+            .racing-operator-detail table.op-racing-table {
+                width: 100%;
+                min-width: 1120px;
+                border: 0;
+                border-collapse: separate;
+                border-spacing: 0 3px;
+                font-size: 10px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .racing-operator-detail table.op-racing-table th,
+            .racing-operator-detail table.op-racing-table td {
+                padding: 8px;
+                border: 0 !important;
+                box-shadow: none !important;
+                text-align: left !important;
+                vertical-align: top;
+            }
+
+            .racing-operator-detail table.op-racing-table th {
+                background: transparent !important;
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: .03em;
+                text-transform: uppercase;
+            }
+
+            .racing-operator-detail .op-racing-brand-heading {
+                display: inline-block;
+                padding: 4px 8px;
+                border-radius: 5px;
+                font-size: 10px;
+            }
+
+            .racing-operator-detail table.op-racing-table th:first-child,
+            .racing-operator-detail table.op-racing-table td:first-child {
+                width: 180px;
+                min-width: 180px;
+            }
+
+            .racing-operator-detail table.op-racing-table tbody tr:not(.op-racing-scope-row) td {
+                background: var(--sub);
+            }
+
+            .racing-operator-detail table.op-racing-table tbody tr.op-racing-total-row td {
+                color: var(--text-strong);
+                font-weight: 800;
+            }
+
+            .racing-operator-detail table.op-racing-table tbody tr.op-racing-scope-row td {
+                padding: 12px 8px 4px;
+                background: transparent !important;
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: .04em;
+            }
+
+            .racing-operator-detail .op-racing-table-toggle,
+            .racing-operator-detail .op-racing-table-brand {
+                padding: 0;
+                border: 0;
+                background: transparent;
+                color: var(--text-strong);
+                font: inherit;
+                font-weight: 800;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            .racing-operator-detail .op-racing-table-brand {
+                font-weight: 750;
+            }
+
+            .racing-operator-detail .op-racing-brand-dot {
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                margin-right: 5px;
+                border-radius: 50%;
+                vertical-align: 1px;
+            }
+
+            .racing-operator-detail .op-racing-brand-metrics {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px 8px;
+                margin-top: 7px;
+            }
+
+            .racing-operator-detail .op-racing-brand-metric {
+                min-width: 0;
+            }
+
+            .racing-operator-detail .op-racing-brand-metric span {
+                display: block;
+                color: var(--muted);
+                font-size: 8px;
+                font-weight: 700;
+            }
+
+            .racing-operator-detail .op-racing-brand-metric strong {
+                display: block;
+                margin-top: 2px;
+                color: var(--text-strong);
+                font-size: 10px;
+                font-weight: 800;
+                overflow-wrap: anywhere;
+            }
+
+            .racing-operator-detail .op-racing-attainment {
+                padding: 3px 4px;
+                border-radius: 4px;
+            }
+
+            .racing-operator-detail .op-racing-ero-subtable {
+                width: 100%;
+                min-width: 0;
+                margin-top: 8px;
+                border: 0;
+                border-collapse: collapse;
+                font-size: 9px;
+            }
+
+            .cat-detail.racing-operator-detail table.op-racing-ero-subtable th,
+            .cat-detail.racing-operator-detail table.op-racing-ero-subtable td {
+                padding: 4px 3px;
+                border: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                white-space: nowrap;
+            }
+
+            .cat-detail.racing-operator-detail table.op-racing-ero-subtable th {
+                font-size: 8px;
+            }
+
+            .cat-detail.racing-operator-detail table.op-racing-ero-subtable th:not(:first-child),
+            .cat-detail.racing-operator-detail table.op-racing-ero-subtable td:not(:first-child) {
+                text-align: right !important;
+            }
+
+            .racing-operator-detail .op-racing-ero-empty {
+                margin-top: 8px;
+                color: var(--muted);
+                font-size: 9px;
+            }
+
             .racing-detail .racing-leader-card {
                 min-width: 0;
                 padding: 12px;
-                border: 1px solid var(--border);
+                border: 2px solid var(--border);
                 border-radius: 12px;
                 background: linear-gradient(145deg, var(--card), var(--sub));
-                box-shadow: 0 5px 16px rgba(0,0,0,.12);
+                box-shadow: 0 5px 16px rgba(0,0,0,.18);
             }
 
             .racing-detail .racing-leader-card.is-total {
@@ -44191,9 +44479,9 @@
             }
 
             .racing-detail .racing-boltech-card {
-                border: 0;
+                border: 2px solid var(--border);
                 background: linear-gradient(145deg, var(--card), var(--sub));
-                box-shadow: 0 7px 22px rgba(0,0,0,.12);
+                box-shadow: 0 7px 22px rgba(0,0,0,.18);
             }
 
             .racing-detail .racing-boltech-card.is-total {
@@ -52263,6 +52551,9 @@
                 yoyStoreDetailOpen: false,
                 yoyStoreDetailFilter: 'all',
                 yoyStoreDetailChannel: '',
+                ytdDetailOpen: false,
+                ytdStoreStatusFilter: 'all',
+                ytdStoreChannelFilter: '',
                 momStoreDetailOpen: false,
                 momStoreDetailFilter: 'all',
                 momStoreDetailChannel: '',
@@ -52322,6 +52613,8 @@
                 // tampilan popup rincian kategori: 'store' (by Store/ERO) | 'type' (barang terjual by Tipe)
                 opSel: null,
                 opSub: 'ero',
+                opLeaderSel: null,
+                opCardEroSel: null,
                 // toko yang rincian By ERO / By Tipe-nya terbuka di popup Racing Operator
                 catSort: null,
                 // popup rincian Handphone: urutan kolom EST % / Omzet / Qty / Kontribusi {col, dir}; null = urutan asli (Omzet terbesar)
@@ -52444,6 +52737,61 @@
                 const k = storeNameKey(s);
                 const alias = STORE_ALIASES[k] || s;
                 return STORE_REFERENCE_NAME_BY_KEY[storeNameKey(alias)] || alias;
+            }
+            function ytdStoreNameKey(name) {
+                return canonStoreName(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+            }
+            function ytdStoreNameSimilarity(a, b) {
+                const left = ytdStoreNameKey(a);
+                const right = ytdStoreNameKey(b);
+                if (!left || !right)
+                    return 0;
+                const previous = Array.from({length: right.length + 1}, (_, i) => i);
+                for (let i = 1; i <= left.length; i++) {
+                    let diagonal = previous[0];
+                    previous[0] = i;
+                    for (let j = 1; j <= right.length; j++) {
+                        const above = previous[j];
+                        previous[j] = Math.min(previous[j] + 1, previous[j - 1] + 1, diagonal + (left[i - 1] === right[j - 1] ? 0 : 1));
+                        diagonal = above;
+                    }
+                }
+                return 1 - previous[right.length] / Math.max(left.length, right.length);
+            }
+            function canonicalYtdStoreName(name, candidates) {
+                const canonical = canonStoreName(name);
+                const key = ytdStoreNameKey(canonical);
+                if (!key)
+                    return canonical;
+                let bestName = '';
+                let bestScore = 0;
+                let secondScore = 0;
+                (candidates || []).forEach(function(candidate) {
+                    const candidateKey = ytdStoreNameKey(candidate);
+                    if (candidateKey === key) {
+                        bestName = candidate;
+                        bestScore = 1;
+                        secondScore = 1;
+                        return;
+                    }
+                    const score = ytdStoreNameSimilarity(canonical, candidate);
+                    if (score > bestScore) {
+                        secondScore = bestScore;
+                        bestScore = score;
+                        bestName = candidate;
+                    } else if (score > secondScore) {
+                        secondScore = score;
+                    }
+                });
+                return bestScore >= 0.9 && (bestScore === 1 || bestScore - secondScore >= 0.03) ? bestName : canonical;
+            }
+            function normalizeStoreActivityStatus(value) {
+                const status = String(value == null ? '' : value).trim().toLowerCase().replace(/[_-]+/g, ' ');
+                if (/tidak\s*aktif|tidak\s*active|non\s*aktif|non\s*active|not\s*active|inactive|closed|tutup/.test(status))
+                    return 'Tidak Aktif';
+                if (/aktif|active|open/.test(status))
+                    return 'Aktif';
+                return '';
             }
 
             // Kolom kode SAP toko di Master Data (opsional) - dipakai di kolom SAP CODE tabel pencapaian by Store.
@@ -53029,6 +53377,7 @@
                 const targetSheetNames = sheetNames.filter(n => n.toLowerCase().includes('target') && !/racing/i.test(n) && n !== operatorTargetSheetName && n !== brandTargetSheetName);
                 const stockSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'stock') || sheetNames.find(n => /stock/i.test(n) && !/target/i.test(n));
                 const historySheetName = sheetNames.find(n => n.trim().toLowerCase() === 'riwayat bulanan') || sheetNames.find(n => n.toLowerCase().includes('riwayat'));
+                const ytdSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'ytd');
                 const eroCountSheetName = sheetNames.find(n => n.trim().toLowerCase() === 'jumlah ero per toko');
                 const yoySheetName = sheetNames.find(n => n.trim().toLowerCase() === 'yoy');
 
@@ -53041,7 +53390,9 @@
                     siteCodeByName: Object.create(null),
                     tshByStore: Object.create(null),
                     storeLeaderByStore: Object.create(null),
-                    channelByStore: Object.create(null)
+                    channelByStore: Object.create(null),
+                    statusByStore: Object.create(null),
+                    statusByCode: Object.create(null)
                 };
                 if (storeReferenceSheetName) {
                     const referenceRows = XLSX.utils.sheet_to_json(wb.Sheets[storeReferenceSheetName], {
@@ -53083,6 +53434,28 @@
                                 storeReference.channelByStore[store] = channel;
                         }
                         break;
+                    }
+                    const stoSheet = wb.Sheets[storeReferenceSheetName];
+                    if (stoSheet && stoSheet['!ref']) {
+                        const stoRange = XLSX.utils.decode_range(stoSheet['!ref']);
+                        for (let r = stoRange.s.r; r <= stoRange.e.r; r++) {
+                            const sourceNameCell = stoSheet[XLSX.utils.encode_cell({r: r, c: 7})];
+                            const siteCodeCell = stoSheet[XLSX.utils.encode_cell({r: r, c: 8})];
+                            const statusCell = stoSheet[XLSX.utils.encode_cell({r: r, c: 9})];
+                            const status = statusCell ? normalizeStoreActivityStatus(statusCell.v) : '';
+                            if (!status)
+                                continue;
+                            const sourceName = sourceNameCell == null || sourceNameCell.v == null ? '' : String(sourceNameCell.v).trim();
+                            const siteCode = siteCodeCell == null || siteCodeCell.v == null ? '' : String(siteCodeCell.v).trim();
+                            const codeKey = storeSiteCodeKey(siteCode);
+                            const store = storeReference.nameByCode[codeKey] || canonStoreName(sourceName);
+                            if (sourceName)
+                                storeReference.statusByStore[canonStoreName(sourceName)] = status;
+                            if (store)
+                                storeReference.statusByStore[store] = status;
+                            if (codeKey)
+                                storeReference.statusByCode[codeKey] = status;
+                        }
                     }
                 }
 
@@ -53351,7 +53724,7 @@
                 // Area per toko: prioritas kolom 'by area' di Master Data; toko yang belum punya transaksi dilengkapi dari sheet
                 // pemetaan ('By Area ...': Nama Toko | Site Code | AREA); sisanya ditebak dari leader yang sama.
                 // Sheet pemetaan toko-AREA: 'By Area ...' diprioritaskan, lalu sheet lain (mis. 'Sheet1') selama kolom C berisi nama area sah.
-                const areaSheetNames = sheetNames.filter(n => /by\s*area/i.test(n)).concat(sheetNames.filter(n => !/by\s*area/i.test(n) && n !== dataSheetName && n !== racingSheetName && n !== operatorTargetSheetName && n !== brandTargetSheetName && n !== historySheetName && n !== stockSheetName && !/payment/i.test(n) && targetSheetNames.indexOf(n) === -1));
+                const areaSheetNames = sheetNames.filter(n => /by\s*area/i.test(n)).concat(sheetNames.filter(n => !/by\s*area/i.test(n) && n !== dataSheetName && n !== racingSheetName && n !== operatorTargetSheetName && n !== brandTargetSheetName && n !== historySheetName && n !== ytdSheetName && n !== stockSheetName && !/payment/i.test(n) && targetSheetNames.indexOf(n) === -1));
                 areaSheetNames.forEach(function(areaSheetName) {
                     const arows = XLSX.utils.sheet_to_json(wb.Sheets[areaSheetName], {
                         header: 1,
@@ -53437,6 +53810,91 @@
                                 total
                             });
                         }
+                    }
+                }
+                const ytdHistory = [];
+                const ytdStoreHistory = [];
+                if (ytdSheetName) {
+                    const yrows = XLSX.utils.sheet_to_json(wb.Sheets[ytdSheetName], {
+                        header: 1,
+                        defval: null,
+                        raw: true
+                    });
+                    const englishMonthToNum = {
+                        january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+                        july: 7, august: 8, september: 9, october: 10, november: 11, december: 12
+                    };
+                    for (let i = 0; i < Math.min(yrows.length, 20); i++) {
+                        const header = (yrows[i] || []).map(c => String(c == null ? '' : c).trim().toLowerCase().replace(/_/g, ' '));
+                        const monthCol = header.findIndex(c => c === 'month' || c === 'bulan');
+                        const storeCol = header.findIndex(c => c === 'site desc' || c === 'nama toko' || c === 'store');
+                        const codeCol = header.findIndex(c => c === 'site code' || c === 'kode toko');
+                        const yearCols = header.map((label, col) => {
+                            const match = label.match(/^(?:ytd\s*)?(20\d{2})$/);
+                            return match ? {col: col, year: Number(match[1])} : null;
+                        }).filter(Boolean);
+                        if (monthCol === -1 || (storeCol === -1 && codeCol === -1) || !yearCols.length)
+                            continue;
+                        const totals = {};
+                        const entries = {};
+                        const storeTotals = {};
+                        const canonicalStoreNames = [];
+                        const storeNameByCode = {};
+                        for (let j = i + 1; j < yrows.length; j++) {
+                            const row = yrows[j] || [];
+                            const monthLabel = String(row[monthCol] == null ? '' : row[monthCol]).trim().toLowerCase();
+                            const month = Number.isInteger(Number(monthLabel)) && Number(monthLabel) >= 1 && Number(monthLabel) <= 12
+                                ? Number(monthLabel)
+                                : englishMonthToNum[monthLabel] || MONTH_NAME_TO_NUM[monthLabel];
+                            if (!month || (storeCol !== -1 && row[storeCol] == null && (codeCol === -1 || row[codeCol] == null)))
+                                continue;
+                            const siteCode = codeCol !== -1 && row[codeCol] != null ? String(row[codeCol]).trim() : '';
+                            const sourceName = storeCol !== -1 && row[storeCol] != null ? String(row[storeCol]).trim() : '';
+                            const codeKey = storeSiteCodeKey(siteCode);
+                            const mappedName = storeReference.nameByCode[codeKey] || canonStoreName(sourceName) || siteCode;
+                            const storeName = (codeKey && storeNameByCode[codeKey]) || canonicalYtdStoreName(mappedName, canonicalStoreNames);
+                            if (storeName && !canonicalStoreNames.some(name => ytdStoreNameKey(name) === ytdStoreNameKey(storeName)))
+                                canonicalStoreNames.push(storeName);
+                            if (codeKey)
+                                storeNameByCode[codeKey] = storeName;
+                            const storeKey = 'name:' + ytdStoreNameKey(storeName);
+                            yearCols.forEach(function(yearCol) {
+                                const rawValue = row[yearCol.col];
+                                if (rawValue === null || rawValue === undefined || rawValue === '')
+                                    return;
+                                const value = Number(rawValue);
+                                if (!Number.isFinite(value))
+                                    return;
+                                const key = yearCol.year + '-' + month;
+                                totals[key] = (totals[key] || 0) + value;
+                                entries[key] = (entries[key] || 0) + 1;
+                                const storeMonthKey = key + '|' + storeKey;
+                                const storeEntry = storeTotals[storeMonthKey] || (storeTotals[storeMonthKey] = {
+                                    year: yearCol.year,
+                                    month: month,
+                                    store: storeName,
+                                    siteCode: siteCode,
+                                    siteCodes: [],
+                                    total: 0
+                                });
+                                storeEntry.total += value;
+                                if (siteCode && storeEntry.siteCodes.indexOf(siteCode) === -1)
+                                    storeEntry.siteCodes.push(siteCode);
+                            });
+                        }
+                        Object.keys(totals).forEach(function(key) {
+                            const parts = key.split('-').map(Number);
+                            ytdHistory.push({
+                                year: parts[0],
+                                month: parts[1],
+                                total: totals[key],
+                                entries: entries[key]
+                            });
+                        });
+                        Object.keys(storeTotals).forEach(function(key) {
+                            ytdStoreHistory.push(storeTotals[key]);
+                        });
+                        break;
                     }
                 }
 
@@ -53616,9 +54074,14 @@
                     records,
                     stores,
                     channelByStore,
+                    storeStatusByStore: storeReference.statusByStore,
+                    storeStatusByCode: storeReference.statusByCode,
+                    storeStatusReferenceAvailable: Object.keys(storeReference.statusByStore).length > 0,
                     tshByStore: storeReference.tshByStore,
                     stock: stockObj,
                     monthlyHistory,
+                    ytdHistory: ytdSheetName ? ytdHistory : null,
+                    ytdStoreHistory: ytdSheetName ? ytdStoreHistory : null,
                     eroCountByStore,
                     brandTargetsByStore: brandTargetSheetName ? brandTargetResult.targets : null,
                     operatorTargets: operatorTargetSheetName ? parseOperatorTargetSheetRows(XLSX.utils.sheet_to_json(wb.Sheets[operatorTargetSheetName], {
@@ -59785,9 +60248,30 @@
                 // Riwayat Bulanan = total seluruh area (Pak Aris). MoM/YoY dihitung saat 'Semua Area'; bila satu area dipilih, histori tidak bisa dipakai (belum per area).
                 // Saat Area/Channel dipilih, Riwayat Bulanan (total seluruh cabang) tidak dipakai; MoM/YoY dihitung dari transaksi
                 // Master Data yang sudah tersaring (allRecords = view Area/Channel). Bila bulan pembandingnya tidak ada transaksinya -> '-'.
-                let trend = (state.selectedArea || chainFilterOn()) ? computeMonthlyTrend(Object.assign({}, raw, {
-                    monthlyHistory: []
-                }), allRecords) : computeMonthlyTrend(raw, allRecords);
+                const hasScopedYtd = !!(state.selectedArea || chainFilterOn() || state.selectedTsh);
+                let scopedYtdHistory = raw && raw.ytdHistory;
+                if (hasScopedYtd && raw && Array.isArray(raw.ytdStoreHistory)) {
+                    const allowedCodes = new Set((raw.stores || []).map(store => String(store.site_code || '').trim().toUpperCase()).filter(Boolean));
+                    const allowedNames = new Set((raw.stores || []).map(store => canonStoreName(store.site_desc)));
+                    const scopedTotals = {};
+                    raw.ytdStoreHistory.forEach(function(entry) {
+                        const code = String(entry.siteCode || '').trim().toUpperCase();
+                        const name = canonStoreName(entry.store);
+                        if (!(code && allowedCodes.has(code)) && !allowedNames.has(name))
+                            return;
+                        const key = Number(entry.year) + '-' + Number(entry.month);
+                        scopedTotals[key] = (scopedTotals[key] || 0) + (Number(entry.total) || 0);
+                    });
+                    scopedYtdHistory = Object.keys(scopedTotals).map(function(key) {
+                        const parts = key.split('-').map(Number);
+                        return {year: parts[0], month: parts[1], total: scopedTotals[key]};
+                    });
+                }
+                const trendRaw = hasScopedYtd ? Object.assign({}, raw, {
+                    monthlyHistory: [],
+                    ytdHistory: scopedYtdHistory
+                }) : raw;
+                let trend = computeMonthlyTrend(trendRaw, allRecords);
                 const yoyByStore = (state.rawFull && state.rawFull.yoyByStore) || {};
                 if (trend && !chainFilterOn() && stores.length) {
                     const viewYear = Number((state.dateTo || raw.date_max).slice(0, 4));
@@ -59992,20 +60476,33 @@
                 const yoyPrev = totalOf(curYear - 1, curMonth);
                 const yoy = (yoyPrev !== undefined && yoyPrev > 0) ? ((curTotal - yoyPrev) / yoyPrev) * 100 : null;
 
+                const hasYtdSheet = Array.isArray(raw.ytdHistory);
+                const ytdByKey = {};
+                (raw.ytdHistory || []).forEach(function(entry) {
+                    if (!entry || !Number.isFinite(Number(entry.year)) || !Number.isInteger(Number(entry.month)))
+                        return;
+                    ytdByKey[Number(entry.year) + '-' + Number(entry.month)] = Number(entry.total) || 0;
+                });
                 let ytdCur = 0
                   , ytdPrior = 0
+                  , ytdCurHasAll = true
                   , ytdPriorHasAll = true;
                 for (let m = 1; m <= curMonth; m++) {
-                    const cv = totalOf(curYear, m);
+                    const cv = m === curMonth
+                        ? curTotal
+                        : hasYtdSheet ? ytdByKey[curYear + '-' + m] : totalOf(curYear, m);
                     if (cv !== undefined)
                         ytdCur += cv;
-                    const pv = totalOf(curYear - 1, m);
+                    else
+                        ytdCurHasAll = false;
+                    const pv = hasYtdSheet ? ytdByKey[(curYear - 1) + '-' + m] : totalOf(curYear - 1, m);
                     if (pv !== undefined)
                         ytdPrior += pv;
                     else
                         ytdPriorHasAll = false;
                 }
-                const ytd = (ytdPriorHasAll && ytdPrior > 0) ? ((ytdCur - ytdPrior) / ytdPrior) * 100 : null;
+                const ytd = (ytdCurHasAll && ytdPriorHasAll && ytdPrior > 0) ? ((ytdCur - ytdPrior) / ytdPrior) * 100 : null;
+                const ytdDelta = ytdCurHasAll && ytdPriorHasAll ? ytdCur - ytdPrior : null;
 
                 // 12 bulan terakhir untuk chart, urut kronologis, bulan berjalan ditandai terakhir
                 const monthKeys = Object.keys(byKey).map(k => {
@@ -60024,11 +60521,17 @@
                     curMonth,
                     curTotal,
                     curMtd,
+                    curDays,
+                    curDim,
                     mom,
                     yoy,
                     ytd,
+                    ytdDelta,
                     ytdCur,
                     ytdPrior,
+                    ytdCurHasAll,
+                    ytdPriorHasAll,
+                    ytdSource: hasYtdSheet ? 'Sheet YTD' : (history.length ? 'Riwayat Bulanan / Master Data' : 'Master Data'),
                     last12
                 };
             }
@@ -60712,6 +61215,24 @@
                 state.momStoreDetailOpen = false;
                 render();
             }
+            function openYtdDetail() {
+                state.ytdDetailOpen = true;
+                state.ytdStoreStatusFilter = 'all';
+                state.ytdStoreChannelFilter = '';
+                render();
+            }
+            function closeYtdDetail() {
+                state.ytdDetailOpen = false;
+                render();
+            }
+            function setYtdStoreStatusFilter(filter) {
+                state.ytdStoreStatusFilter = ['active', 'inactive', 'unknown', 'all'].includes(filter) ? filter : 'all';
+                render();
+            }
+            function setYtdStoreChannelFilter(channel) {
+                state.ytdStoreChannelFilter = channel ? String(channel) : '';
+                render();
+            }
             function setMomStoreDetailFilter(filter) {
                 state.momStoreDetailFilter = ['channel', 'active', 'closed', 'all'].includes(filter) ? filter : 'all';
                 render();
@@ -60925,6 +61446,190 @@
                     renderYoyComparison(rows) +
                     content + '</div></div>';
             }
+            function ytdStoreDetailRows(trend) {
+                const rawFull = state.rawFull || {};
+                const raw = state.raw || rawFull;
+                const history = rawFull.ytdStoreHistory || raw.ytdStoreHistory || [];
+                const stores = rawFull.stores || raw.stores || [];
+                const storeByCode = {};
+                const storeByName = {};
+                const statusByName = {};
+                const channelByName = {};
+                const statusByCode = rawFull.storeStatusByCode || {};
+                const statusReference = rawFull.storeStatusByStore || {};
+                const channelReference = rawFull.channelByStore || {};
+                const currentStoreNames = stores.map(store => store.site_desc).filter(Boolean);
+                Object.keys(statusReference).forEach(function(name) {
+                    statusByName[canonStoreName(name)] = statusReference[name];
+                });
+                const statusStoreNames = Object.keys(statusByName);
+                Object.keys(channelReference).forEach(function(name) {
+                    channelByName[canonStoreName(name)] = channelReference[name];
+                });
+                stores.forEach(function(store) {
+                    if (store.site_code)
+                        storeByCode[String(store.site_code).trim().toUpperCase()] = store;
+                    if (store.site_desc)
+                        storeByName[canonStoreName(store.site_desc)] = store;
+                });
+                const selectedChains = state.selectedChains || [];
+                const allowedCodes = state.selectedArea || selectedChains.length || state.selectedTsh
+                    ? new Set((raw.stores || []).map(store => String(store.site_code || '').trim().toUpperCase()).filter(Boolean))
+                    : null;
+                const keyForStore = function(siteCode, name) {
+                    return 'name:' + ytdStoreNameKey(name);
+                };
+                const byStore = {};
+                const ytdNameByCode = {};
+                history.forEach(function(entry) {
+                    const code = String(entry.siteCode || '').trim();
+                    const name = entry.store || (storeByCode[code.toUpperCase()] || {}).site_desc || code;
+                    const currentStore = storeByCode[code.toUpperCase()] || storeByName[canonStoreName(name)];
+                    const siteCodes = (entry.siteCodes && entry.siteCodes.length ? entry.siteCodes : [code]).filter(Boolean);
+                    if (allowedCodes && !siteCodes.some(siteCode => allowedCodes.has(String(siteCode).trim().toUpperCase())))
+                        return;
+                    if (selectedChains.length && selectedChains.indexOf(chainOfStore(name)) === -1)
+                        return;
+                    const canonicalName = canonicalYtdStoreName(currentStore && currentStore.site_desc || name, Object.keys(byStore).map(key => byStore[key].name));
+                    const key = keyForStore('', canonicalName);
+                    const row = byStore[key] || (byStore[key] = {
+                        name: canonicalName,
+                        siteCode: code,
+                        siteCodes: [],
+                        currentYtd: 0,
+                        previousYtd: 0,
+                        currentMtd: 0,
+                        currentEst: 0
+                    });
+                    siteCodes.forEach(function(siteCode) {
+                        const normalizedCode = String(siteCode).trim().toUpperCase();
+                        if (row.siteCodes.indexOf(normalizedCode) === -1)
+                            row.siteCodes.push(normalizedCode);
+                        ytdNameByCode[normalizedCode] = canonicalName;
+                    });
+                    if (entry.year === trend.curYear && entry.month < trend.curMonth)
+                        row.currentYtd += Number(entry.total) || 0;
+                    else if (entry.year === trend.curYear - 1 && entry.month <= trend.curMonth)
+                        row.previousYtd += Number(entry.total) || 0;
+                });
+                const periodKey = trend.curYear + '-' + String(trend.curMonth).padStart(2, '0');
+                const currentRecords = (raw.records || []).filter(function(record) {
+                    return record[0].slice(0, 7) === periodKey && record[0] <= (state.dateTo || '9999-12-31') &&
+                        (!selectedChains.length || selectedChains.indexOf(chainOfStore(record[1])) !== -1);
+                });
+                currentRecords.forEach(function(record) {
+                    const store = storeByName[canonStoreName(record[1])];
+                    const code = store && store.site_code || '';
+                    const sourceName = store && store.site_desc || record[1];
+                    const name = ytdNameByCode[String(code).trim().toUpperCase()] || canonicalYtdStoreName(sourceName, Object.keys(byStore).map(key => byStore[key].name));
+                    const key = keyForStore('', name);
+                    const row = byStore[key] || (byStore[key] = {
+                        name: name,
+                        siteCode: code,
+                        siteCodes: code ? [String(code).trim().toUpperCase()] : [],
+                        currentYtd: 0,
+                        previousYtd: 0,
+                        currentMtd: 0,
+                        currentEst: 0
+                    });
+                    row.currentMtd += Number(record[5]) || 0;
+                });
+                const estimateFactor = trend.curDays > 0 ? trend.curDim / trend.curDays : 0;
+                return Object.keys(byStore).map(function(key) {
+                    const row = byStore[key];
+                    const normalizedCodes = row.siteCodes.map(storeSiteCodeKey);
+                    const matchedStatusName = canonicalYtdStoreName(row.name, statusStoreNames);
+                    const matchedCurrentName = canonicalYtdStoreName(row.name, currentStoreNames);
+                    const explicitStatus = normalizedCodes.map(code => statusByCode[code]).find(Boolean) ||
+                        statusByName[canonStoreName(row.name)] || statusByName[matchedStatusName];
+                    const isInCurrentRoster = currentStoreNames.some(name => ytdStoreNameKey(name) === ytdStoreNameKey(matchedCurrentName));
+                    const fallbackStatus = currentStoreNames.length ? (isInCurrentRoster ? 'Aktif' : 'Tidak Aktif') : '';
+                    const explicitChannel = channelByName[canonStoreName(row.name)] ||
+                        (storeByName[canonStoreName(row.name)] && channelByName[canonStoreName(storeByName[canonStoreName(row.name)].site_desc)]);
+                    row.status = explicitStatus || fallbackStatus || 'Belum diketahui';
+                    row.channel = String(explicitChannel || chainOfStore(row.name) || 'Lainnya').trim().toUpperCase();
+                    row.currentEst = row.currentMtd * estimateFactor;
+                    row.currentYtd += row.currentEst;
+                    row.delta = row.currentYtd - row.previousYtd;
+                    row.growth = row.previousYtd > 0 ? row.delta / row.previousYtd * 100 : null;
+                    return row;
+                }).sort(function(a, b) {
+                    return b.currentYtd - a.currentYtd || a.name.localeCompare(b.name, 'id');
+                });
+            }
+            function renderYtdStoreTable(trend) {
+                const rawFull = state.rawFull || {};
+                const rows = ytdStoreDetailRows(trend);
+                if (!rows.length)
+                    return '<div class="empty-note">Data YTD per toko tidak tersedia di sheet YTD.</div>';
+                const channels = [...new Set(rows.map(row => row.channel))].sort((a, b) => a.localeCompare(b, 'id'));
+                const selectedChannel = state.ytdStoreChannelFilter || '';
+                const channelRows = selectedChannel ? rows.filter(row => row.channel === selectedChannel) : rows;
+                const statusFilter = state.ytdStoreStatusFilter || 'all';
+                const activeCount = channelRows.filter(row => row.status === 'Aktif').length;
+                const inactiveCount = channelRows.filter(row => row.status === 'Tidak Aktif').length;
+                const unknownCount = channelRows.filter(row => row.status === 'Belum diketahui').length;
+                const visibleRows = statusFilter === 'active' ? channelRows.filter(row => row.status === 'Aktif')
+                    : statusFilter === 'inactive' ? channelRows.filter(row => row.status === 'Tidak Aktif')
+                        : statusFilter === 'unknown' ? channelRows.filter(row => row.status === 'Belum diketahui')
+                        : channelRows;
+                const channelOptions = ['<option value="">Semua Channel (' + rows.length + ')</option>'].concat(
+                    channels.map(function(channel) {
+                        const count = rows.filter(row => row.channel === channel).length;
+                        return '<option value="' + escapeHtml(channel) + '"' + (selectedChannel === channel ? ' selected' : '') + '>' + escapeHtml(channel) + ' (' + count + ')</option>';
+                    })
+                ).join('');
+                const filters = '<div class="pv-ctl" style="align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;">' +
+                    '<label style="display:flex;align-items:center;gap:6px;">Channel <select class="pv-btn" aria-label="Filter channel YTD" onchange="setYtdStoreChannelFilter(this.value)">' + channelOptions + '</select></label>' +
+                    '<button class="pv-btn' + (statusFilter === 'all' ? ' on' : '') + '" onclick="setYtdStoreStatusFilter(\'all\')">Semua (' + channelRows.length + ')</button>' +
+                    '<button class="pv-btn' + (statusFilter === 'active' ? ' on' : '') + '" onclick="setYtdStoreStatusFilter(\'active\')">Aktif (' + activeCount + ')</button>' +
+                    '<button class="pv-btn' + (statusFilter === 'inactive' ? ' on' : '') + '" onclick="setYtdStoreStatusFilter(\'inactive\')">Tidak Aktif (' + inactiveCount + ')</button>' +
+                    (unknownCount ? '<button class="pv-btn' + (statusFilter === 'unknown' ? ' on' : '') + '" onclick="setYtdStoreStatusFilter(\'unknown\')">Belum diketahui (' + unknownCount + ')</button>' : '') + '</div>';
+                const total = visibleRows.reduce(function(sum, row) {
+                    sum.currentMtd += row.currentMtd;
+                    sum.currentEst += row.currentEst;
+                    sum.currentYtd += row.currentYtd;
+                    sum.previousYtd += row.previousYtd;
+                    return sum;
+                }, {currentMtd: 0, currentEst: 0, currentYtd: 0, previousYtd: 0});
+                const totalDelta = total.currentYtd - total.previousYtd;
+                const totalGrowth = total.previousYtd > 0 ? totalDelta / total.previousYtd * 100 : null;
+                const body = visibleRows.map(function(row) {
+                    return '<tr><td>' + escapeHtml(row.name) + '</td><td>' + escapeHtml(row.channel) + '</td><td>' + escapeHtml(row.status) + '</td><td>Rp ' + fmt(row.currentMtd) + '</td><td>Rp ' + fmt(row.currentEst) + '</td><td>Rp ' + fmt(row.currentYtd) + '</td><td>Rp ' + fmt(row.previousYtd) + '</td><td>' + yoySignedAmountSpan(row.delta) + '</td><td>' + yoySignedPctSpan(row.growth) + '</td></tr>';
+                }).join('');
+                const totalRow = visibleRows.length ? '<tfoot><tr><td>Grand Total (' + visibleRows.length + ' toko)</td><td></td><td></td><td>Rp ' + fmt(total.currentMtd) + '</td><td>Rp ' + fmt(total.currentEst) + '</td><td>Rp ' + fmt(total.currentYtd) + '</td><td>Rp ' + fmt(total.previousYtd) + '</td><td>' + yoySignedAmountSpan(totalDelta) + '</td><td>' + yoySignedPctSpan(totalGrowth) + '</td></tr></tfoot>' : '';
+                return '<h4 style="margin:12px 0 6px;">BY STORE</h4>' + filters + '<div class="achv-table-wrap"><table><thead><tr><th>Store</th><th>Channel</th><th>Status</th><th>MTD Bulan Ini</th><th>EST Bulan Ini</th><th>YTD ' + trend.curYear + '</th><th>YTD ' + (trend.curYear - 1) + '</th><th>Selisih YTD</th><th>Growth YTD</th></tr></thead><tbody>' + (body || '<tr><td colspan="9" class="empty-note">Tidak ada toko pada filter ini.</td></tr>') + '</tbody>' + totalRow + '</table></div>' +
+                    (!rawFull.storeStatusReferenceAvailable
+                        ? '<div class="daily-detail-hint">Referensi status belum ditemukan pada kolom J sheet STO. Jika tidak ada kecocokan, status mengikuti daftar toko saat ini seperti menu YoY. Channel mengikuti pemetaan nama toko.</div>'
+                        : '<div class="daily-detail-hint">Status toko dibaca dari kolom J sheet STO, dicocokkan berdasarkan kode atau nama yang mirip. Jika tidak cocok, status mengikuti daftar toko saat ini seperti menu YoY. Channel mengikuti pemetaan nama toko.</div>');
+            }
+            function renderYtdDetail(d) {
+                if (!state.ytdDetailOpen)
+                    return '';
+                const trend = d.trend;
+                if (!trend)
+                    return '<div class="cat-overlay" onclick="if(event.target===this)closeYtdDetail()"><div class="cat-detail" role="dialog" aria-modal="true" aria-label="Detail YTD" style="max-width:min(1280px,96vw);"><div class="cat-detail-title"><span>📈 YTD &rsaquo; Year to Date</span><span class="x" onclick="closeYtdDetail()" title="Tutup">✕ Tutup</span></div><div class="empty-note">Data pencapaian bulanan belum tersedia.</div></div></div>';
+                const year = trend.curYear;
+                const previousYear = year - 1;
+                const month = trend.curMonth;
+                const monthName = new Date(year, month - 1, 1).toLocaleString('id-ID', {month: 'long'});
+                const period = 'Januari - ' + monthName;
+                const currentValue = trend.ytdCurHasAll ? trend.ytdCur : null;
+                const previousValue = trend.ytdPriorHasAll ? trend.ytdPrior : null;
+                const delta = trend.ytdDelta;
+                const complete = currentValue !== null && previousValue !== null;
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeYtdDetail()"><div class="cat-detail" role="dialog" aria-modal="true" aria-label="Detail YTD" style="max-width:min(1280px,96vw);">' +
+                    '<div class="cat-detail-title"><span>📈 YTD &rsaquo; ' + period + '</span><span class="x" onclick="closeYtdDetail()" title="Tutup">✕ Tutup</span></div>' +
+                    '<div class="daily-detail-hint">YTD ' + year + ' = pencapaian Januari hingga ' + monthName + ' (bulan ' + monthName + ' memakai EST). Dibandingkan dengan pencapaian Januari hingga ' + monthName + ' ' + previousYear + (month === 12 ? ' (setahun penuh).' : ' pada periode yang sama.') + ' Data bulan sebelumnya diambil dari ' + escapeHtml(trend.ytdSource || 'Sheet YTD') + '; EST bulan berjalan dihitung dari Master Data.</div>' +
+                    '<div class="week-detail-summary daily-detail-summary" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">' +
+                    '<div class="kv-tile"><span class="k">YTD ' + year + '</span><span class="v">' + (currentValue === null ? '-' : 'Rp ' + fmt(currentValue)) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">YTD ' + previousYear + '</span><span class="v">' + (previousValue === null ? '-' : 'Rp ' + fmt(previousValue)) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Selisih YTD</span><span class="v">' + (delta === null ? '-' : yoySignedAmountSpan(delta)) + '</span></div>' +
+                    '<div class="kv-tile"><span class="k">Growth YTD</span><span class="v">' + (complete ? yoySignedPctSpan(trend.ytd) : '-') + '</span></div></div>' +
+                    renderYtdStoreTable(trend) +
+                    (!complete ? '<div class="empty-note">Perhitungan YTD belum lengkap karena data satu atau lebih bulan pada periode pembanding tidak tersedia.</div>' : '') +
+                    '</div></div>';
+            }
             function renderKPI(d) {
                 const monthLabel = state.dateTo ? new Date(state.dateTo).toLocaleString('id-ID', {
                     month: 'long',
@@ -60940,7 +61645,7 @@
                 const body = '<div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Per ' + (isMultiMonthRange() ? (fmtDMY(state.dateFrom) + ' - ' + fmtDMY(state.dateTo)) : ((state.dateFrom ? state.dateFrom.slice(8, 10) : '-') + ' - ' + (state.dateTo ? state.dateTo.slice(8, 10) : '-') + ' ' + monthLabel)) + ' &middot; <span style="color:var(--green);">' + periodModeLabel() + '</span></div>' + '<div class="kpi-top">' + '<button type="button" class="kpi-mini kpi-mtd-trigger" onclick="openKpiTargetDetail(\'mtd\')" aria-label="Buka rincian pencapaian MTD"><div class="l">MTD %</div><div class="v">' + fmtPct(d.mtdPct) + '</div></button>' + ringSVG(d.achv === null ? 0 : d.achv, {
                     label: periodCompareLabel(),
                     sub: fmtPct(d.achv)
-                }) + '<div class="kpi-mini"><div class="l">Sisa Hari</div><div class="v">' + Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0) + '</div></div>' + '</div>' + '<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 6px 10px;">' + '<button type="button" class="yoy-kpi-trigger mom-kpi-trigger' + (state.momStoreDetailOpen ? ' active' : '') + '" onclick="openMomStoreDetail()" aria-label="Buka detail MoM per toko" aria-pressed="' + state.momStoreDetailOpen + '"><span class="yoy-kpi-label">MoM</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.mom : null) + '</span></button>' + '<button type="button" class="yoy-kpi-trigger" onclick="openYoyStoreDetail()" aria-label="Buka detail YoY per toko"><span class="yoy-kpi-label">YoY</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.yoy : null) + '</span></button>' + '</div>' + ((state.selectedArea || chainFilterOn()) ? ((!d.trend || d.trend.mom === null || d.trend.yoy === null) ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY untuk ' + (state.selectedArea ? 'area' : 'channel') + ' terpilih dihitung dari transaksi Master Data; tampil "-" bila data bulan pembanding tidak ada</div>' : '') : (state.selectedStore ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY tetap performa keseluruhan cabang (Riwayat Bulanan belum per toko)</div>' : ''                                )) + '<div class="kpi-target">Target <span style="display:inline-block;margin-left:4px;">' + editableNum(d.targetFull, canEditTargets(), 'overall', 'overall') + '</span>' + periodNote + '</div>' + '<div class="kpi-rows">' + '<button type="button" class="kv-row kv-row-clickable" onclick="openKpiTargetDetail(\'mtd\')" aria-label="Buka rincian nilai MTD"><span class="k">MTD</span><span class="v">' + fmt(d.mtd) + '</span></button>' + '<button type="button" class="kv-row kv-row-clickable" onclick="openKpiTargetDetail(\'est\')" aria-label="Buka rincian nilai EST"><span class="k">' + periodCompareLabel() + '</span><span class="v">' + fmt(d.est) + '</span></button>' + '<div class="kv-row"><span class="k">Deviasi</span><span class="v" style="color:' + (d.deviasi >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmt(d.deviasi) + '</span></div>' + (function() {
+                }) + '<div class="kpi-mini"><div class="l">Sisa Hari</div><div class="v">' + Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0) + '</div></div>' + '</div>' + '<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 6px 10px;">' + '<button type="button" class="yoy-kpi-trigger mom-kpi-trigger' + (state.momStoreDetailOpen ? ' active' : '') + '" onclick="openMomStoreDetail()" aria-label="Buka detail MoM per toko" aria-pressed="' + state.momStoreDetailOpen + '"><span class="yoy-kpi-label">MoM</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.mom : null) + '</span></button>' + '<button type="button" class="yoy-kpi-trigger" onclick="openYoyStoreDetail()" aria-label="Buka detail YoY per toko"><span class="yoy-kpi-label">YoY</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.yoy : null) + '</span></button>' + '<button type="button" class="yoy-kpi-trigger' + (state.ytdDetailOpen ? ' active' : '') + '" onclick="openYtdDetail()" aria-label="Buka detail YTD" aria-pressed="' + state.ytdDetailOpen + '"><span class="yoy-kpi-label">YTD</span><span class="yoy-kpi-value">' + trendPctSpan(d.trend ? d.trend.ytd : null) + '</span></button>' + '</div>' + ((state.selectedArea || chainFilterOn()) ? ((!d.trend || d.trend.mom === null || d.trend.yoy === null || d.trend.ytd === null) ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY/YTD untuk ' + (state.selectedArea ? 'area' : 'channel') + ' terpilih dihitung dari transaksi Master Data; tampil "-" bila data bulan pembanding tidak ada atau belum lengkap</div>' : '') : (state.selectedStore ? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY/YTD tetap performa keseluruhan cabang (Riwayat Bulanan belum per toko)</div>' : ''                                )) + '<div class="kpi-target">Target <span style="display:inline-block;margin-left:4px;">' + editableNum(d.targetFull, canEditTargets(), 'overall', 'overall') + '</span>' + periodNote + '</div>' + '<div class="kpi-rows">' + '<button type="button" class="kv-row kv-row-clickable" onclick="openKpiTargetDetail(\'mtd\')" aria-label="Buka rincian nilai MTD"><span class="k">MTD</span><span class="v">' + fmt(d.mtd) + '</span></button>' + '<button type="button" class="kv-row kv-row-clickable" onclick="openKpiTargetDetail(\'est\')" aria-label="Buka rincian nilai EST"><span class="k">' + periodCompareLabel() + '</span><span class="v">' + fmt(d.est) + '</span></button>' + '<div class="kv-row"><span class="k">Deviasi</span><span class="v" style="color:' + (d.deviasi >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmt(d.deviasi) + '</span></div>' + (function() {
                     const sisa = Math.max((isProjectionMode() ? d.dim : d.periodCalDays) - (isProjectionMode() ? d.projectionDays : d.distinctDays), 0);
                     if (!(d.target > 0) || sisa <= 0)
                         return '';
@@ -60949,7 +61654,7 @@
                 }
                 )() + '<div class="kv-row"><span class="k">AVG/Hari</span><span class="v">' + fmt(d.avgDay) + '</span></div>' + '<div class="kv-row"><span class="k" title="Value Device &divide; Qty Device">ASP Device</span><span class="v">' + fmt(d.asp) + '</span></div>' + '<div class="kv-row"><span class="k">Qty Terjual</span><span class="v">' + fmt(d.totals.qty) + '</span></div>' + '</div>' + yoyCoverageNote;
                 const detailButton = '<button class="pv-btn cap-hide" onclick="openKpiTargetDetail()">🎯 Details</button>';
-                return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, '<span style="color:var(--green);">' + title + '</span>', detailButton, false, 'kpi-title') + collapsibleBody(key, body) + '</div>' + renderKpiTargetDetail(d) + renderYoyStoreDetail() + renderMomStoreDetail();
+                return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, '<span style="color:var(--green);">' + title + '</span>', detailButton, false, 'kpi-title') + collapsibleBody(key, body) + '</div>' + renderKpiTargetDetail(d) + renderYoyStoreDetail() + renderMomStoreDetail() + renderYtdDetail(d);
             }
 
             function renderGroupPies(d) {
@@ -61617,6 +62322,122 @@
                         '</tbody></table></div>' +
                         '<div style="font-size:9.5px;color:var(--muted);margin-top:4px;">Target / Hari per ERO = target harian toko dibagi rata ke ' + rows.length + ' ERO.</div>' +
                         '</div>';
+                }
+                function laminaCutEroSummary() {
+                    if (cat !== 'Accessories' || !selStore)
+                        return '';
+                    if (!(state.raw && state.raw.hasItemNameColumn))
+                        return '<div class="cat-hint">Kolom nama barang belum tersedia; sales Lamina Cut tidak bisa dirinci.</div>';
+                    const productOf = function(itemName, brandName) {
+                        const name = String(itemName == null ? '' : itemName).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+                        const brand = String(brandName == null ? '' : brandName).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+                        if (!/\bLAMINA\b/.test(name) && !/\bLAMINA\b/.test(brand))
+                            return '';
+                        if (/\bNEO\s*FLEX\b/.test(name))
+                            return 'Lamina Neo Flex';
+                        if (/\bPRO\s*FLEX\b/.test(name))
+                            return 'Lamina Pro Flex';
+                        return '';
+                    };
+                    const current = new Map();
+                    const previous = new Map();
+                    const addSale = function(target, record) {
+                        const product = productOf(record[7], record[3]);
+                        if (!product || record[2] !== 'Accessories' ||
+                            (record[1] !== selStore.site_code && record[1] !== selStore.site_desc))
+                            return;
+                        const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                        const key = eroName + '\u0001' + product;
+                        const sale = target.get(key) || {eroName, product, qty: 0, value: 0};
+                        sale.qty += Number(record[4]) || 0;
+                        sale.value += Number(record[5]) || 0;
+                        target.set(key, sale);
+                    };
+                    (d.filtered || []).forEach(function(record) {
+                        addSale(current, record);
+                    });
+                    if (d.growth && d.growth.from && d.growth.to) {
+                        ((state.raw && state.raw.records) || []).forEach(function(record) {
+                            if (record[0] >= d.growth.from && record[0] <= d.growth.to)
+                                addSale(previous, record);
+                        });
+                    }
+                    const eroNames = new Set(eroRows.map(function(row) {
+                        return row.name;
+                    }));
+                    current.forEach(function(sale) {
+                        eroNames.add(sale.eroName);
+                    });
+                    previous.forEach(function(sale) {
+                        eroNames.add(sale.eroName);
+                    });
+                    if (!eroNames.size)
+                        return '';
+                    const factor = isProjectionMode() && d.projectionDays > 0
+                        ? d.dim / d.projectionDays
+                        : 1;
+                    const products = ['Lamina Neo Flex', 'Lamina Pro Flex'];
+                    const rows = [];
+                    const totals = new Map(products.map(function(product) {
+                        return [product, {currentQty: 0, currentValue: 0, previousQty: 0, previousValue: 0}];
+                    }));
+                    Array.from(eroNames).sort(function(a, b) {
+                        return a.localeCompare(b, 'id');
+                    }).forEach(function(eroName) {
+                        products.forEach(function(product) {
+                            const key = eroName + '\u0001' + product;
+                            const now = current.get(key) || {qty: 0, value: 0};
+                            const before = previous.get(key) || {qty: 0, value: 0};
+                            const currentQty = isProjectionMode() ? Math.round(now.qty * factor) : now.qty;
+                            const currentValue = isProjectionMode() ? now.value * factor : now.value;
+                            const total = totals.get(product);
+                            total.currentQty += currentQty;
+                            total.currentValue += currentValue;
+                            total.previousQty += before.qty;
+                            total.previousValue += before.value;
+                            rows.push({
+                                eroName,
+                                product,
+                                currentQty,
+                                currentValue,
+                                previousQty: before.qty,
+                                previousValue: before.value
+                            });
+                        });
+                    });
+                    const currentMonth = monthKeyLabel(state.activeMonthKey || (state.dateTo || '').slice(0, 7));
+                    const previousMonth = d.growth && d.growth.label ? d.growth.label : 'Bulan lalu';
+                    const valueCell = function(value) {
+                        return value ? fmt(value) : '-';
+                    };
+                    const pctCell = function(currentValue, previousValue) {
+                        if (previousValue > 0)
+                            return trendPctSpan((currentValue - previousValue) / previousValue * 100);
+                        return currentValue > 0 ? '<span style="color:var(--blue);font-weight:800;">Baru</span>' : '-';
+                    };
+                    const body = rows.map(function(row) {
+                        return '<tr><td class="cat-nm">' + escapeHtml(row.eroName) + '</td><td class="cat-nm">' + escapeHtml(row.product) + '</td>' +
+                            '<td>' + fmt(row.currentQty) + '</td><td>' + valueCell(row.currentValue) + '</td>' +
+                            '<td>' + fmt(row.previousQty) + '</td><td>' + valueCell(row.previousValue) + '</td>' +
+                            '<td>' + momValueSpan(row.currentValue - row.previousValue) + '</td>' +
+                            '<td>' + pctCell(row.currentValue, row.previousValue) + '</td></tr>';
+                    }).join('');
+                    const foot = products.map(function(product) {
+                        const total = totals.get(product);
+                        return '<tr><td class="cat-nm" colspan="2">Total ' + escapeHtml(product) + '</td>' +
+                            '<td>' + fmt(total.currentQty) + '</td><td>' + valueCell(total.currentValue) + '</td>' +
+                            '<td>' + fmt(total.previousQty) + '</td><td>' + valueCell(total.previousValue) + '</td>' +
+                            '<td>' + momValueSpan(total.currentValue - total.previousValue) + '</td>' +
+                            '<td>' + pctCell(total.currentValue, total.previousValue) + '</td></tr>';
+                    }).join('');
+                    return '<div class="cat-ero-period-summary lamina-cut-ero-summary" style="margin:8px 0;">' +
+                        '<div style="font-size:11px;font-weight:800;color:var(--text-strong);margin:0 0 5px;">Penjualan Lamina Cut per ERO</div>' +
+                        '<div class="achv-table-wrap"><table><thead><tr><th rowspan="2" class="cat-nm">Nama Sales (ERO)</th><th rowspan="2" class="cat-nm">Produk</th>' +
+                        '<th colspan="2">' + escapeHtml(currentMonth) + ' (' + escapeHtml(periodCompareLabel()) + ')</th>' +
+                        '<th colspan="2">' + escapeHtml(previousMonth) + '</th><th colspan="2">Perbandingan</th></tr>' +
+                        '<tr><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th><th>Selisih Value</th><th>Growth</th></tr></thead><tbody>' +
+                        body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' +
+                        '<div style="font-size:9.5px;color:var(--muted);margin-top:4px;">Mencakup Lamina Neo Flex dan Lamina Pro Flex. Nilai bulan ini mengikuti mode dashboard; EST diproyeksikan pada mode Bulan Ini. Perbandingan mengikuti rentang bulan lalu yang sama dengan MoM dashboard.</div></div>';
                 }
                 function arSobCell(a, kind) {
                     if (!a)
@@ -62632,6 +63453,94 @@
                 function val(n) {
                     return n ? num(n) : '-';
                 }
+                function renderOperatorCards() {
+                    const targetOverrides = getEffectiveTargets().opStore || {};
+                    const daysLeft = categoryPeriodStats(d, 'Operator').daysLeft;
+                    const stats = function(actual, target) {
+                        const comparison = periodPct(target, actual, d);
+                        return {
+                            target: comparison.target,
+                            est: comparison.compareValue,
+                            shortage: Math.max(comparison.target - comparison.compareValue, 0),
+                            targetPerDay: comparison.target > 0 && daysLeft > 0
+                                ? Math.max(comparison.target - actual, 0) / daysLeft
+                                : null
+                        };
+                    };
+                    const metricCard = function(title, values, group) {
+                        const metrics = [
+                            ['Target', values.target],
+                            ['EST', values.est],
+                            ['Kekurangan', values.shortage],
+                            ['Target / hari', values.targetPerDay]
+                        ];
+                        const style = group ? ' style="border-top:3px solid ' + group.bg + ';"' : '';
+                        return '<div class="op-ero-metric-card op-ero-brand-card"' + style + '><div class="op-ero-person-name">' + escapeHtml(title) + '</div><div class="op-ero-metrics">' +
+                            metrics.map(function(metric) {
+                                return '<div><span class="op-ero-metric-label">' + metric[0] + '</span><span class="op-ero-metric-value">' +
+                                    (metric[1] === null || metric[1] === undefined ? '-' : 'Rp ' + fmt(metric[1])) + '</span></div>';
+                            }).join('') + '</div></div>';
+                    };
+                    const getStoreTargets = function(entry) {
+                        const result = {};
+                        OP_TABLE_GROUPS.forEach(function(group) {
+                            const manualTarget = Number(targetOverrides[entry.code + '|' + group.key]) || 0;
+                            result[group.key] = manualTarget > 0 ? manualTarget : opTargetSheetValue(entry.code, group.key);
+                        });
+                        return result;
+                    };
+                    const grandTargets = {};
+                    const grandActuals = {};
+                    OP_TABLE_GROUPS.forEach(function(group) {
+                        grandTargets[group.key] = 0;
+                        grandActuals[group.key] = 0;
+                    });
+                    let cards = '';
+                    entries.forEach(function(entry) {
+                        const eroCount = entry.eros.length || 1;
+                        const storeTargets = getStoreTargets(entry);
+                        const expanded = state.catPivotStore === entry.code;
+                        let storeBrandCards = '';
+                        let eroCards = '';
+                        OP_TABLE_GROUPS.forEach(function(group) {
+                            const actual = Number((entry.p.pr[group.key] || {}).v || 0);
+                            grandTargets[group.key] += storeTargets[group.key];
+                            grandActuals[group.key] += actual;
+                            storeBrandCards += metricCard(group.label, stats(actual, storeTargets[group.key]), group);
+                            if (expanded) {
+                                const targetPerEro = storeTargets[group.key] / eroCount;
+                                const eroItems = entry.eros.map(function(ero) {
+                                    const eroActual = Number((ero.p.pr[group.key] || {}).v || 0);
+                                    const values = stats(eroActual, targetPerEro);
+                                    const key = entry.code + '||' + ero.name;
+                                    const selected = state.catPivotEro === key;
+                                    const detail = selected ? eroTypeBoxGen(d, entry.code, entry.name, ero.name, cat) : '';
+                                    return '<div><div class="op-ero-person-card' + (selected ? ' selected' : '') + '" data-key="' + escapeHtml(key) +
+                                        '" onclick="selectCatPivotEro(this.dataset.key)" title="Klik untuk melihat rincian barang ERO ini"><div class="op-ero-person-name">' +
+                                        escapeHtml(ero.name) + '</div>' + metricCard(group.label, values, group) + '</div>' + detail + '</div>';
+                                }).join('');
+                                if (!eroCards)
+                                    eroCards = '<div class="op-ero-brand-grid">';
+                                eroCards += '<div class="op-ero-brand-card"><div class="op-ero-person-name">' + escapeHtml(group.label) +
+                                    ' — Target / ERO</div><div class="op-ero-cards">' + (eroItems || '<div class="cat-hint">Belum ada data ERO.</div>') + '</div></div>';
+                            }
+                        });
+                        if (eroCards)
+                            eroCards += '</div>';
+                        const storeKey = String(entry.code || '');
+                        cards += '<section class="op-ero-store-card"><button type="button" class="op-ero-store-title" data-code="' + escapeHtml(storeKey) +
+                            '" onclick="selectCatPivotStore(this.dataset.code)" aria-expanded="' + expanded + '"><span>' + (expanded ? '▾ ' : '▸ ') +
+                            escapeHtml(entry.name) + '</span><span>' + (expanded ? 'Tutup ERO' : 'Lihat ERO (' + entry.eros.length + ')') +
+                            '</span></button><div class="op-ero-brand-grid">' + storeBrandCards + '</div>' +
+                            (expanded ? (eroCards || '<div class="cat-hint">Belum ada data ERO.</div>') : '') + '</section>';
+                    });
+                    const grandTotalCards = OP_TABLE_GROUPS.map(function(group) {
+                        return metricCard(group.label, stats(grandActuals[group.key], grandTargets[group.key]), group);
+                    }).join('');
+                    return '<div class="op-ero-summary">' + grandTotalCards + '</div>' +
+                        '<div class="op-ero-store-list">' + (cards || '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + '</div>' +
+                        '<div class="cat-hint x-note" style="margin-top:8px;">Target, EST, kekurangan, dan target per hari ditampilkan terpisah untuk Indosat, XL, dan Telkomsel. Pilih toko untuk membuka rincian ERO; target tiap brand dibagi rata ke jumlah ERO terdaftar. EST diproyeksikan sampai akhir bulan pada mode Bulan Ini; target per hari dihitung dari kekurangan aktual dibagi sisa hari.</div>';
+                }
                 function pctTd(v, dec, scale, bold) {
                     if (v === null || v === undefined || !isFinite(v))
                         return '<td>-</td>';
@@ -62651,10 +63560,13 @@
                 });
                 const foot = totP ? row('Grand Total', totP, 'pv-total', false) : '';
                 const head = isDev ? '<thead><tr><th rowspan="2" style="min-width:190px;">Row Labels</th><th colspan="2">Handphone</th><th rowspan="2">Kontribusi</th></tr><tr><th>Qty</th><th>Value</th></tr></thead>' : isOp ? '<thead><tr><th rowspan="2" style="min-width:190px;">Row Labels</th>' + opEroHeadTop() + '</tr><tr>' + opEroHeadSub() + '</tr></thead>' : '<thead><tr><th rowspan="2" style="min-width:190px;">Row Labels</th><th colspan="2">' + escapeHtml(catName) + '</th></tr><tr><th>Qty</th><th>Value</th></tr></thead>';
-                const ctl = '<div class="pv-ctl"><span class="lbl">ERO:</span><button class="pv-btn' + (showEro ? ' on' : '') + '" onclick="toggleCatPivotEro()">' + (showEro ? 'Tampil' : 'Sembunyi') + '</button></div>';
+                const ctl = isOp
+                    ? '<div class="pv-ctl"><span class="lbl">Pilih toko untuk melihat target per brand dan rincian ERO.</span></div>'
+                    : '<div class="pv-ctl"><span class="lbl">ERO:</span><button class="pv-btn' + (showEro ? ' on' : '') + '" onclick="toggleCatPivotEro()">' + (showEro ? 'Tampil' : 'Sembunyi') + '</button></div>';
                 const note = isDev ? 'Kontribusi toko = Value Handphone toko &divide; total Value Handphone semua toko; Kontribusi ERO = Value Handphone ERO &divide; Value Handphone toko-nya. Warna: skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi).' : isOp ? 'Qty &amp; Value Operator per provider (Indosat, XL, Telkomsel, Vidio, Vidio Lite) per toko dan per ERO pada rentang tanggal terpilih.' : 'Qty &amp; Value ' + escapeHtml(catName) + ' per toko dan per ERO pada rentang tanggal terpilih.';
                 const table = entries.length ? '<div class="pivot-wrap"><table class="pivot-tbl">' + head + '<tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>';
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatPivot()">' + '<div class="cat-detail" style="max-width:' + (isDev ? '760px' : isOp ? '1000px' : '900px') + ';">' + '<div class="cat-detail-title"><span>📊 By ERO &ndash; ' + escapeHtml(label) + ' (Store' + (showEro ? ' + ERO' : '') + ')</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar" aria-label="Capture">📸</span>' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="backToCatDetail(\'' + cat + '\')" title="Kembali ke rincian per kategori">←</span>' + '<span class="x cap-hide" onclick="closeCatPivot()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + table + '<div class="cat-note">' + note + '</div>' + '</div></div>';
+                const content = isOp ? renderOperatorCards() : table;
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatPivot()">' + '<div class="cat-detail" style="max-width:' + (isDev ? '760px' : isOp ? '1100px' : '900px') + ';">' + '<div class="cat-detail-title"><span>📊 By ERO &ndash; ' + escapeHtml(label) + ' (Store' + (showEro ? ' + ERO' : '') + ')</span><span style="display:flex;gap:6px;align-items:center;">' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar" aria-label="Capture">📸</span>' + '<span class="x cap-hide" style="border:1px solid var(--border);" onclick="backToCatDetail(\'' + cat + '\')" title="Kembali ke rincian per kategori">←</span>' + '<span class="x cap-hide" onclick="closeCatPivot()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + content + (isOp ? '' : '<div class="cat-note">' + note + '</div>') + '</div></div>';
             }
             // Tipe yang tidak ikut dihitung di semua ranking Top (Top 15 Accessories, Top 10 by Tipe per toko, Top 10 penjualan ERO).
             const TOP_EXCLUDE_RE = /shopping\s*bag\s*reguler/i;
@@ -62938,10 +63850,89 @@
                     p: pv(d.catAchvByStore[s.site_code]),
                     eros: ((d.catAchvEroByStore || {})[s.site_code] || []).map(e => ({
                         name: e.name,
+                        code: s.site_code,
                         p: pv(e),
                         rcVal: e.rcVal || 0
                     }))
                 }));
+                const laminaCutByStore = new Map();
+                if (mode === 'acc') {
+                    entries.forEach(function(entry) {
+                        const storeData = {
+                            store: {qty: 0, value: 0},
+                            eros: new Map()
+                        };
+                        laminaCutByStore.set(String(entry.code), storeData);
+                        laminaCutByStore.set(String(entry.name), storeData);
+                    });
+                    function laminaCutProduct(record) {
+                        const item = String(record[7] == null ? '' : record[7]).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+                        const brand = String(record[3] == null ? '' : record[3]).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+                        if (!/\bLAMINA\b/.test(item) && !/\bLAMINA\b/.test(brand))
+                            return false;
+                        return /\b(?:NEO\s*FLEX|PRO\s*FLEX)\b/.test(item);
+                    }
+                    function addLaminaCutRecord(record, periodKey) {
+                        if (record[2] !== 'Accessories' || !laminaCutProduct(record))
+                            return;
+                        const storeData = laminaCutByStore.get(String(record[1]));
+                        if (!storeData)
+                            return;
+                        const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                        const sale = storeData.eros.get(eroName) || {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}};
+                        const value = sale[periodKey];
+                        value.qty += Number(record[4]) || 0;
+                        value.value += Number(record[5]) || 0;
+                        storeData.eros.set(eroName, sale);
+                        if (periodKey === 'current') {
+                            storeData.store.qty += Number(record[4]) || 0;
+                            storeData.store.value += Number(record[5]) || 0;
+                        }
+                    }
+                    if (state.raw && state.raw.hasItemNameColumn) {
+                        (d.filtered || []).forEach(function(record) {
+                            addLaminaCutRecord(record, 'current');
+                        });
+                        if (d.growth && d.growth.from && d.growth.to) {
+                            ((state.raw && state.raw.records) || []).forEach(function(record) {
+                                if (record[0] >= d.growth.from && record[0] <= d.growth.to)
+                                    addLaminaCutRecord(record, 'previous');
+                            });
+                        }
+                    }
+                }
+                function laminaCutValues(storeCode, eroName) {
+                    const storeData = laminaCutByStore.get(String(storeCode));
+                    const empty = {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}};
+                    if (!storeData)
+                        return empty;
+                    if (eroName === null)
+                        return {current: storeData.store, previous: Array.from(storeData.eros.values()).reduce(function(total, sale) {
+                            total.qty += sale.previous.qty;
+                            total.value += sale.previous.value;
+                            return total;
+                        }, {qty: 0, value: 0})};
+                    return storeData.eros.get(String(eroName)) || empty;
+                }
+                const laminaCutFactor = isProjectionMode() && d.projectionDays > 0 ? d.dim / d.projectionDays : 1;
+                const laminaCutStoreTarget = 100;
+                function laminaCutCells(values, targetQty) {
+                    if (mode !== 'acc')
+                        return '';
+                    const currentQty = values.current.qty;
+                    const estimatedQty = isProjectionMode() ? currentQty * laminaCutFactor : currentQty;
+                    const currentValue = values.current.value * laminaCutFactor;
+                    const previousQty = values.previous.qty;
+                    const previousValue = values.previous.value;
+                    const achievement = targetQty > 0 ? estimatedQty / targetQty * 100 : null;
+                    const mom = previousValue > 0 ? trendPctSpan((currentValue - previousValue) / previousValue * 100)
+                        : currentValue > 0 ? '<span style="color:var(--blue);font-weight:800;">Baru</span>' : '-';
+                    return '<td>' + num(targetQty) + '</td><td>' + num(currentQty) + '</td><td>' +
+                        num(estimatedQty) + '</td><td>' + (achievement === null ? '-' : fmtPct(achievement)) +
+                        '</td><td>' + val(values.current.value) + '</td><td>' + val(currentValue) +
+                        '</td><td>' + num(previousQty) + '</td><td>' +
+                        val(previousValue) + '</td><td>' + mom + '</td>';
+                }
                 if (mode === 'rc')
                     entries.forEach(function(e) {
                         const sObj = stores.find(function(x) {
@@ -63029,16 +64020,20 @@
                     const bg = st === 'green' ? 'rgba(74,222,156,.16)' : st === 'yellow' ? 'rgba(255,194,77,.18)' : 'rgba(255,122,92,.16)';
                     return '<td style="background:' + bg + ';color:var(--' + st + ');font-weight:800;">' + pf(v) + '%</td>';
                 }
-                function row(name, p, cls, scaled, inc, ins, tgt) {
+                function row(name, p, cls, scaled, inc, ins, tgt, laminaCut) {
                     const tgtV = tgt !== undefined ? tgt : (inc ? inc.target : null);
-                    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + escapeHtml(name) + '</td>' + (mode === 'rc' ? rcTgtTd(tgtV) : '') + '<td>' + num(p.dq) + '</td><td>' + num(p.dv) + '</td><td>' + num(p.cq) + '</td><td>' + val(p.cv) + '</td>' + (mode === 'rc' ? '<td style="font-weight:800;">' + val(Math.round((p.cv || 0) * estF)) + '</td>' : '') + (mode === 'acc' ? '<td>' + val(p.mq) + '</td><td>' + val(p.mv) + '</td>' : '') + arTd(p.ar) + (mode === 'rc' ? estPctTd(Math.round((p.cv || 0) * estF), tgtV) : sobStdTd(p.sob, 'acc')) + (mode === 'rc' ? rcIncTds(inc, ins, cls !== 'pv-ero') : '') + '</tr>';
+                    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + escapeHtml(name) + '</td>' + (mode === 'rc' ? rcTgtTd(tgtV) : '') + '<td>' + num(p.dq) + '</td><td>' + num(p.dv) + '</td><td>' + num(p.cq) + '</td><td>' + val(p.cv) + '</td>' + (mode === 'rc' ? '<td style="font-weight:800;">' + val(Math.round((p.cv || 0) * estF)) + '</td>' : '') + (mode === 'acc' ? '<td>' + val(p.mq) + '</td><td>' + val(p.mv) + '</td>' : '') + (mode === 'acc' ? laminaCutCells(laminaCut || {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}}, tgtV) : '') + arTd(p.ar) + (mode === 'rc' ? estPctTd(Math.round((p.cv || 0) * estF), tgtV) : sobStdTd(p.sob, 'acc')) + (mode === 'rc' ? rcIncTds(inc, ins, cls !== 'pv-ero') : '') + '</tr>';
                 }
                 let body = '';
                 entries.forEach(function(e) {
-                    body += row(String(e.name).toUpperCase(), e.p, 'pv-store', true, e.inc, e.ins);
+                    const eroCount = e.eros.length;
+                    body += row(String(e.name).toUpperCase(), e.p, 'pv-store', true, e.inc, e.ins, mode === 'acc' ? laminaCutStoreTarget : undefined, laminaCutValues(e.code, null));
                     if (showEro)
-                        e.eros.forEach(function(r) {
-                            body += pivEroWrap(d, row(r.name, r.p, 'pv-ero', true, e.inc, r.ins), e.code, e.name, r.name, mode === 'acc' ? 'Accessories' : 'Repair Contract');
+                        e.eros.forEach(function(r, eroIndex) {
+                            const eroTarget = mode === 'acc' && eroCount > 0
+                                ? Math.floor(laminaCutStoreTarget / eroCount) + (eroIndex < laminaCutStoreTarget % eroCount ? 1 : 0)
+                                : 0;
+                            body += pivEroWrap(d, row(r.name, r.p, 'pv-ero', true, e.inc, r.ins, eroTarget, laminaCutValues(e.code, r.name)), e.code, e.name, r.name, mode === 'acc' ? 'Accessories' : 'Repair Contract');
                         });
                 });
                 const grandIns = mode === 'rc' && entries.some(function(e) {
@@ -63049,15 +64044,177 @@
                 const grandTgt = mode === 'rc' ? entries.reduce(function(a, e) {
                     return a + ((e.inc && e.inc.target) || 0);
                 }, 0) : undefined;
-                const foot = d.catAchvTotal ? row('Grand Total', pv(d.catAchvTotal), 'pv-total', false, null, grandIns, grandTgt) : '';
+                const grandLaminaTarget = mode === 'acc' ? entries.length * laminaCutStoreTarget : undefined;
+                const totalLaminaCut = mode === 'acc' ? entries.reduce(function(total, entry) {
+                    const values = laminaCutValues(entry.code, null);
+                    total.current.qty += values.current.qty;
+                    total.current.value += values.current.value;
+                    total.previous.qty += values.previous.qty;
+                    total.previous.value += values.previous.value;
+                    return total;
+                }, {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}}) : null;
+                const foot = d.catAchvTotal ? row('Grand Total', pv(d.catAchvTotal), 'pv-total', false, null, grandIns, mode === 'acc' ? grandLaminaTarget : grandTgt, totalLaminaCut) : '';
+                function laminaCutPivotTable() {
+                    if (mode !== 'acc')
+                        return '';
+                    if (!(state.raw && state.raw.hasItemNameColumn))
+                        return '<div class="cat-hint">Kolom nama barang belum tersedia; sales Lamina Cut tidak bisa dirinci.</div>';
+                    const products = ['Lamina Neo Flex', 'Lamina Pro Flex'];
+                    const byStore = new Map();
+                    entries.forEach(function(entry) {
+                        byStore.set(String(entry.code), {
+                            entry: entry,
+                            eros: new Map(),
+                            totals: new Map(products.map(function(product) {
+                                return [product, {qty: 0, value: 0}];
+                            }))
+                        });
+                    });
+                    function productOf(record) {
+                        const name = String(record[7] == null ? '' : record[7]).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+                        const brand = String(record[3] == null ? '' : record[3]).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+                        if (!/\bLAMINA\b/.test(name) && !/\bLAMINA\b/.test(brand))
+                            return '';
+                        if (/\bNEO\s*FLEX\b/.test(name))
+                            return products[0];
+                        if (/\bPRO\s*FLEX\b/.test(name))
+                            return products[1];
+                        return '';
+                    }
+                    function addRecord(record) {
+                        if (record[2] !== 'Accessories')
+                            return;
+                        const storeData = byStore.get(String(record[1]));
+                        const product = productOf(record);
+                        if (!storeData || !product)
+                            return;
+                        const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                        const ero = storeData.eros.get(eroName) || new Map(products.map(function(name) {
+                            return [name, {qty: 0, value: 0}];
+                        }));
+                        const sale = ero.get(product);
+                        sale.qty += Number(record[4]) || 0;
+                        sale.value += Number(record[5]) || 0;
+                        storeData.eros.set(eroName, ero);
+                        const total = storeData.totals.get(product);
+                        total.qty += Number(record[4]) || 0;
+                        total.value += Number(record[5]) || 0;
+                    }
+                    (d.filtered || []).forEach(addRecord);
+                    const previousByStore = new Map();
+                    if (d.growth && d.growth.from && d.growth.to) {
+                        entries.forEach(function(entry) {
+                            previousByStore.set(String(entry.code), new Map());
+                        });
+                        ((state.raw && state.raw.records) || []).forEach(function(record) {
+                            if (record[0] < d.growth.from || record[0] > d.growth.to || record[2] !== 'Accessories')
+                                return;
+                            const storeData = byStore.get(String(record[1]));
+                            const product = productOf(record);
+                            if (!storeData || !product)
+                                return;
+                            const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                            const previous = previousByStore.get(String(record[1]));
+                            const ero = previous.get(eroName) || new Map(products.map(function(name) {
+                                return [name, {qty: 0, value: 0}];
+                            }));
+                            const sale = ero.get(product);
+                            sale.qty += Number(record[4]) || 0;
+                            sale.value += Number(record[5]) || 0;
+                            previous.set(eroName, ero);
+                        });
+                    }
+                    const factor = isProjectionMode() && d.projectionDays > 0 ? d.dim / d.projectionDays : 1;
+                    const currentLabel = monthKeyLabel(state.activeMonthKey || (state.dateTo || '').slice(0, 7));
+                    const previousLabel = d.growth && d.growth.label ? d.growth.label : 'Bulan lalu';
+                    const rows = [];
+                    function addLaminaRows(storeData) {
+                        const previous = previousByStore.get(String(storeData.entry.code)) || new Map();
+                        const eroNames = new Set(storeData.eros.keys());
+                        if (showEro)
+                            previous.forEach(function(_sales, eroName) {
+                                eroNames.add(eroName);
+                            });
+                        const sources = showEro
+                            ? Array.from(eroNames).sort(function(a, b) { return a.localeCompare(b, 'id'); }).map(function(eroName) {
+                                return {name: eroName, current: storeData.eros.get(eroName), previous: previous.get(eroName)};
+                            })
+                            : [{name: '', current: null, previous: null}];
+                        products.forEach(function(product) {
+                            const currentStore = storeData.totals.get(product);
+                            const previousStore = {qty: 0, value: 0};
+                            previous.forEach(function(sales) {
+                                previousStore.qty += sales.get(product).qty;
+                                previousStore.value += sales.get(product).value;
+                            });
+                            rows.push({
+                                store: storeData.entry.name,
+                                ero: '',
+                                product: product,
+                                currentQty: Math.round(currentStore.qty * factor),
+                                currentValue: currentStore.value * factor,
+                                previousQty: previousStore.qty,
+                                previousValue: previousStore.value,
+                                isStore: true
+                            });
+                        });
+                        sources.forEach(function(source) {
+                            products.forEach(function(product) {
+                                const current = source.current ? source.current.get(product) : null;
+                                const before = source.previous ? source.previous.get(product) : null;
+                                if ((!current || (!current.qty && !current.value)) && (!before || (!before.qty && !before.value)))
+                                    return;
+                                rows.push({
+                                    store: storeData.entry.name,
+                                    ero: source.name,
+                                    product: product,
+                                    currentQty: current ? Math.round(current.qty * factor) : 0,
+                                    currentValue: current ? current.value * factor : 0,
+                                    previousQty: before ? before.qty : 0,
+                                    previousValue: before ? before.value : 0,
+                                    isStore: false
+                                });
+                            });
+                        });
+                    }
+                    byStore.forEach(addLaminaRows);
+                    function valueCell(value) {
+                        return value ? num(value) : '-';
+                    }
+                    function growthCell(currentValue, previousValue) {
+                        if (previousValue > 0)
+                            return trendPctSpan((currentValue - previousValue) / previousValue * 100);
+                        return currentValue > 0 ? '<span style="color:var(--blue);font-weight:800;">Baru</span>' : '-';
+                    }
+                    const body = rows.map(function(item) {
+                        const delta = item.currentValue - item.previousValue;
+                        return '<tr class="' + (item.isStore ? 'pv-store' : 'pv-ero') + '">' +
+                            '<td style="text-align:left;' + (item.isStore ? 'font-weight:800;' : 'padding-left:22px !important;') + '">' +
+                            (item.isStore ? escapeHtml(String(item.store).toUpperCase()) : '↳ ' + escapeHtml(item.ero)) + '</td>' +
+                            '<td style="text-align:left;">' + escapeHtml(item.product) + '</td>' +
+                            '<td>' + num(item.currentQty) + '</td><td>' + valueCell(item.currentValue) + '</td>' +
+                            '<td>' + num(item.previousQty) + '</td><td>' + valueCell(item.previousValue) + '</td>' +
+                            '<td>' + momValueSpan(delta) + '</td><td>' + growthCell(item.currentValue, item.previousValue) + '</td></tr>';
+                    }).join('');
+                    const noRows = rows.some(function(item) {
+                        return !item.isStore && (item.currentQty || item.currentValue || item.previousQty || item.previousValue);
+                    }) ? '' : '<tr><td colspan="8" class="empty-note">Belum ada penjualan Lamina Neo Flex atau Lamina Pro Flex di bulan ini maupun bulan pembanding.</td></tr>';
+                    return '<div class="pivot-wrap lamina-cut-pivot-wrap"><h4 style="margin:12px 0 6px;">PENJUALAN LAMINA CUT PER STORE &amp; ERO</h4>' +
+                        '<table class="pivot-tbl pv-hp lamina-cut-pivot"><thead><tr><th rowspan="2" style="min-width:190px;">Store / ERO</th><th rowspan="2">Produk</th>' +
+                        '<th colspan="2">' + escapeHtml(currentLabel) + ' (' + escapeHtml(periodCompareLabel()) + ')</th><th colspan="2">' + escapeHtml(previousLabel) +
+                        '</th><th colspan="2">Perbandingan</th></tr><tr><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th><th>Selisih Value</th><th>Growth</th></tr></thead><tbody>' +
+                        (body || noRows) + '</tbody></table><div class="cat-hint x-note" style="margin-top:4px;">EST diproyeksikan pada mode Bulan Ini. Perbandingan menggunakan rentang bulan lalu sesuai periode pembanding dashboard.</div></div>';
+                }
                 const grp = mode === 'acc' ? ['Device', 'Accessories'] : ['Device + CE', 'Repair Contract'];
+                const laminaCurrentLabel = monthKeyLabel(state.activeMonthKey || (d.dateTo || '').slice(0, 7));
+                const laminaPreviousLabel = d.growth && d.growth.label ? d.growth.label : 'Bulan lalu';
                 function seg(m, label) {
                     return '<button class="pv-btn' + (mode === m ? ' on' : '') + '" onclick="setCatPivotMode(\'' + m + '\')">' + label + '</button>';
                 }
                 const ctl = '<div class="pv-ctl">' + '<span class="lbl">ERO:</span><button class="pv-btn' + (showEro ? ' on' : '') + '" onclick="toggleCatPivotEro()">' + (showEro ? 'Tampil' : 'Sembunyi') + '</button>' + (mode === 'rc' ? '<span class="lbl" style="margin-left:10px;">Tampilan:</span><button class="pv-btn' + (state.rcIncShow ? ' on' : '') + '" onclick="setRcIncShow(true)" title="Tampilkan kolom % Ach Revenue, % Insentif, Est. Insentif ERO">💰</button><button class="pv-btn' + (state.rcIncShow ? '' : ' on') + '" onclick="setRcIncShow(false)" title="Tampilan standar tanpa kolom insentif">📋</button>' : '') + '</div>';
-                const note = mode === 'acc' ? 'Ar = Qty Aksesoris (hanya transaksi bernilai &gt; Rp10.000) &divide; Qty Device. SoB = Value Aksesoris (semua transaksi) &divide; Value Device. Kolom kiri = Device (Qty &amp; Value). Medpoin = tipe aksesoris Medpoin (Qty &amp; Value per toko dan per ERO); Value Medpoin diambil dari kolom <b>total_nett_amount_with_tax</b> master data.' : 'Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). % Estimasi = Estimasi Value &divide; Target (hijau &ge;100%, kuning &ge;80%, merah &lt;80%; baris ERO dibandingkan dengan target toko). Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. Estimasi Value = Value Repair Contract diproyeksikan akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan) pada mode Bulan Ini; pada mode lain sama dengan aktual.' + rcIncNote();
-                const table = entries.length ? '<div class="pivot-wrap"><table class="pivot-tbl"><thead>' + '<tr><th rowspan="2" style="min-width:190px;">Row Labels</th>' + (mode === 'rc' ? RC_TGT_TH : '') + '<th colspan="2">' + grp[0] + '</th><th colspan="2">' + grp[1] + '</th>' + (mode === 'rc' ? RC_EST_TH : '') + (mode === 'acc' ? '<th colspan="2" style="background:#7a3b00;color:#fff;">Medpoin</th>' : '') + '<th rowspan="2">Ar</th>' + (mode === 'rc' ? '<th rowspan="2" title="Estimasi Value &divide; Target">%<br>Estimasi</th>' : '<th rowspan="2">SoB</th>') + (mode === 'rc' ? rcIncTh() : '') + '</tr>' + '<tr><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th>' + (mode === 'acc' ? '<th style="background:#7a3b00;color:#fff;">Qty</th><th style="background:#7a3b00;color:#fff;">Value</th>' : '') + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>';
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatPivot()">' + '<div class="cat-detail" style="max-width:' + (mode === 'acc' ? '1020px' : (state.rcIncShow ? '1260px' : '960px')) + ';">' + '<div class="cat-detail-title"><span>📊 Tabel Pivot Pencapaian &ndash; Store' + (showEro ? ' + ERO' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'' + (mode === 'acc' ? 'Accessories' : 'Repair Contract') + '\')" title="Kembali ke rincian per kategori">←</span><span class="x" onclick="closeCatPivot()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + table + '<div class="cat-note">' + note + (mode === 'rc' ? '' : ' Warna Ar &amp; SoB: skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per kolom.') + '</div>' + '</div></div>';
+                const note = mode === 'acc' ? 'Ar = Qty Aksesoris (hanya transaksi bernilai &gt; Rp10.000) &divide; Qty Device. SoB = Value Aksesoris (semua transaksi) &divide; Value Device. Kolom kiri = Device (Qty &amp; Value). Medpoin = tipe aksesoris Medpoin (Qty &amp; Value per toko dan per ERO); Value Medpoin diambil dari kolom <b>total_nett_amount_with_tax</b> master data. Lamina Cut di sebelah Medpoin menggabungkan Lamina Neo Flex + Lamina Pro Flex; target 100 pcs per toko dibagi rata sesuai jumlah ERO di toko. EST Qty diproyeksikan pada mode Bulan Ini; Achv. Est / Target = EST Qty &divide; Target.' : 'Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). % Estimasi = Estimasi Value &divide; Target (hijau &ge;100%, kuning &ge;80%, merah &lt;80%; baris ERO dibandingkan dengan target toko). Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. Estimasi Value = Value Repair Contract diproyeksikan akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan) pada mode Bulan Ini; pada mode lain sama dengan aktual.' + rcIncNote();
+                const table = entries.length ? '<div class="pivot-wrap"><table class="pivot-tbl"><thead>' + '<tr><th rowspan="2" style="min-width:190px;">Row Labels</th>' + (mode === 'rc' ? RC_TGT_TH : '') + '<th colspan="2">' + grp[0] + '</th><th colspan="2">' + grp[1] + '</th>' + (mode === 'rc' ? RC_EST_TH : '') + (mode === 'acc' ? '<th colspan="2" style="background:#7a3b00;color:#fff;">Medpoin</th><th colspan="9" style="background:#0f766e;color:#fff;">Lamina Cut &middot; ' + escapeHtml(laminaCurrentLabel) + ' vs ' + escapeHtml(laminaPreviousLabel) + '</th>' : '') + '<th rowspan="2">Ar</th>' + (mode === 'rc' ? '<th rowspan="2" title="Estimasi Value &divide; Target">%<br>Estimasi</th>' : '<th rowspan="2">SoB</th>') + (mode === 'rc' ? rcIncTh() : '') + '</tr>' + '<tr><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th>' + (mode === 'acc' ? '<th style="background:#7a3b00;color:#fff;">Qty</th><th style="background:#7a3b00;color:#fff;">Value</th><th style="background:#0f766e;color:#fff;">Target pcs</th><th style="background:#0f766e;color:#fff;">MTD Qty</th><th style="background:#0f766e;color:#fff;">EST Qty</th><th style="background:#0f766e;color:#fff;">Achv. Est / Target</th><th style="background:#0f766e;color:#fff;">MTD Value</th><th style="background:#0f766e;color:#fff;">EST Value</th><th style="background:#0f766e;color:#fff;">Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#0f766e;color:#fff;">Value ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#0f766e;color:#fff;">MoM %</th>' : '') + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>';
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatPivot()">' + '<div class="cat-detail" style="max-width:' + (mode === 'acc' ? 'min(1500px,98vw)' : (state.rcIncShow ? '1260px' : '960px')) + ';">' + '<div class="cat-detail-title"><span>📊 Tabel Pivot Pencapaian &ndash; Store' + (showEro ? ' + ERO' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'' + (mode === 'acc' ? 'Accessories' : 'Repair Contract') + '\')" title="Kembali ke rincian per kategori">←</span><span class="x" onclick="closeCatPivot()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + table + '<div class="cat-note">' + note + (mode === 'rc' ? '' : ' Warna Ar &amp; SoB: skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per kolom.') + '</div>' + '</div></div>';
             }
 
             // Popup TABEL OPERATOR: pencapaian per toko untuk XL / Indosat / Telkomsel, tiap operator berisi
@@ -63129,6 +64286,16 @@
                                 block: 'nearest'
                             });
                     }, 60);
+            }
+            function selectOpCardBrand(storeCode, brandKey) {
+                const key = String(storeCode) + '||' + String(brandKey);
+                state.opCardEroSel = state.opCardEroSel === key ? null : key;
+                render();
+            }
+            function selectOpLeader(leaderName) {
+                state.opLeaderSel = state.opLeaderSel === leaderName ? null : leaderName;
+                state.opCardEroSel = null;
+                render();
             }
             function setOpSub(v) {
                 state.opSub = (v === 'type') ? 'type' : 'ero';
@@ -63602,8 +64769,113 @@
                 });
                 const hint = anyTarget ? '' : '<div class="cat-hint">ℹ Target per operator per toko belum diisi: klik <b>✎ Isi Target per Operator</b> lalu isi kolom Target (tersimpan otomatis di browser ini). Sebelum diisi, GAP dan % belum bermakna.</div>';
                 const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. Pencapaian LM Value = aktual operator pada periode pembanding bulan lalu; MoM Value = Estimasi &minus; Pencapaian LM. Target / Hari dihitung dari sisa target dibagi sisa hari. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan. Warna % memakai skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per operator.';
-                const opPanel = (rows.length && !state.opSel) ? '<div class="cat-hint x-note" style="margin-top:6px;">👆 Klik nama toko untuk melihat pencapaian by ERO &amp; barang terjual by Tipe tepat di bawah nama toko tersebut.</div>' : '';
-                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail racing-operator-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + categoryPeriodSummary(d, 'Operator') + ctl + hint + (rows.length ? '<div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + gh + '</tr><tr>' + sub + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div><h3 style="margin:14px 0 6px;">BY STORE LEADER</h3><div class="pivot-wrap"><table class="pivot-tbl op-tbl"><thead><tr>' + leaderGh + '</tr><tr>' + sub + '</tr></thead><tbody>' + leaderBody + '</tbody><tfoot>' + leaderFoot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
+                const opPanel = rows.length ? '<div class="cat-hint x-note" style="margin-top:6px;">👆 Indosat, XL, dan Telkomsel ditampilkan berdampingan. Klik nama operator pada tabel BY STORE untuk membuka rincian ERO. Klik nama Store Leader untuk menampilkan toko-toko dalam scope-nya.</div>' : '';
+                const racingDisplayGroups = OP_TABLE_GROUPS.slice().sort(function(a, b) {
+                    if (a.key === 'Indosat')
+                        return -1;
+                    if (b.key === 'Indosat')
+                        return 1;
+                    return 0;
+                });
+                const tableHead = '<thead><tr><th>STORE / LEADER</th>' + racingDisplayGroups.map(function(group) {
+                    return '<th><span class="op-racing-brand-heading" style="background:' + group.bg + ';color:' + group.fg + ';">' + escapeHtml(group.label) + '</span></th>';
+                }).join('') + '</tr></thead>';
+                function operatorEroTable(row, group, cell) {
+                    const storeEros = (d.catAchvEroByStore || {})[row.code] || [];
+                    if (!storeEros.length)
+                        return '<div class="op-racing-ero-empty">Belum ada data ERO untuk operator ini.</div>';
+                    const eroRows = storeEros.map(function(ero) {
+                        const providerValues = opEroProv(ero);
+                        const actual = Number((providerValues[group.key] || {}).v || 0);
+                        const qty = Number((providerValues[group.key] || {}).q || 0);
+                        const comparison = periodPct(Number(cell.tm || 0) / Math.max(storeEros.length, 1), actual, d);
+                        const shortfall = Math.max(comparison.target - comparison.compareValue, 0);
+                        const targetPerDay = comparison.target > 0 && daysLeft > 0
+                            ? Math.max(comparison.target - actual, 0) / daysLeft
+                            : null;
+                        return '<tr><td>' + escapeHtml(ero.name) + '</td><td>' + num(comparison.target) + '</td>' +
+                            '<td>' + num(actual) + '</td><td>' + num(comparison.compareValue) + '</td>' +
+                            '<td>' + num(shortfall) + '</td><td>' + (targetPerDay === null ? '-' : num(targetPerDay)) +
+                            '</td><td>' + num(qty) + '</td></tr>';
+                    }).join('');
+                    return '<table class="op-racing-ero-subtable"><thead><tr><th>ERO</th><th>Target</th><th>MTD</th><th>EST</th><th>Kekurangan</th><th>Target / Hari</th><th>Qty</th></tr></thead><tbody>' + eroRows + '</tbody></table>';
+                }
+                function operatorBrandCell(row, group, options) {
+                    options = options || {};
+                    const cell = row.g[group.key];
+                    const isTotal = !!options.isTotal;
+                    const code = row.code;
+                    const expanded = !isTotal && !options.leader && (options.expandEros || state.opCardEroSel === String(code) + '||' + group.key);
+                    const pctBg = scales[group.key](cell.pct);
+                    const brandTitle = !isTotal && !options.expandEros && !options.leader
+                        ? '<button type="button" class="op-racing-table-brand" data-store-code="' + escapeHtml(code) +
+                            '" data-brand="' + escapeHtml(group.key) + '" onclick="selectOpCardBrand(this.dataset.storeCode,this.dataset.brand)" aria-expanded="' + expanded + '">' +
+                            '<span class="op-racing-brand-dot" style="background:' + group.bg + ';"></span>' + escapeHtml(group.label) + (expanded ? '  ▾' : '  ›') + '</button>'
+                        : '<span class="op-racing-table-brand"><span class="op-racing-brand-dot" style="background:' + group.bg + ';"></span>' + escapeHtml(group.label) + '</span>';
+                    const target = editing && !isTotal && !options.expandEros && !options.leader
+                        ? editableNum(cell.tm, true, 'opStore', code + '|' + group.key)
+                        : num(cell.t);
+                    const metrics = [
+                        ['EST / Target', cell.pct === null ? '-' : fmtPct(cell.pct)],
+                        ['Target', target],
+                        ['MTD Value', num(cell.v)],
+                        ['EST Value', num(cell.ev)],
+                        ['Gap', cell.t > 0 ? (cell.gap < 0 ? '(' + num(-cell.gap) + ')' : num(cell.gap)) : '-'],
+                        ['MTD Qty', num(cell.q) + ' qty'],
+                        ['EST Qty', num(cell.eq) + ' qty'],
+                        ['Target / Hari', cell.targetPerDay > 0 ? num(cell.targetPerDay) : '-'],
+                        ['LM Value', cell.previousValue === null ? '-' : num(cell.previousValue)],
+                        ['MoM Value', momValueSpan(cell.momValue)],
+                        ['MoM %', trendPctSpan(cell.momPct)]
+                    ];
+                    const metricHtml = metrics.map(function(metric, index) {
+                        const attainment = index === 0 && pctBg ? ' op-racing-attainment' : '';
+                        const style = index === 0 && pctBg ? ' style="background:' + pctBg + ';"' : '';
+                        return '<div class="op-racing-brand-metric' + attainment + '"' + style + '><span>' + metric[0] +
+                            '</span><strong>' + metric[1] + '</strong></div>';
+                    }).join('');
+                    return '<td><div class="op-racing-brand-cell">' + brandTitle +
+                        '<div class="op-racing-brand-metrics">' + metricHtml + '</div>' +
+                        (expanded ? operatorEroTable(row, group, cell) : '') + '</div></td>';
+                }
+                function operatorRows(row, options) {
+                    options = options || {};
+                    const isTotal = !!options.isTotal;
+                    const storeLabel = options.leader
+                        ? '<button type="button" class="op-racing-table-toggle" data-leader="' + escapeHtml(row.name) +
+                            '" onclick="selectOpLeader(this.dataset.leader)" aria-expanded="' + (state.opLeaderSel === row.name) + '">' +
+                            (state.opLeaderSel === row.name ? '▾ ' : '▸ ') + escapeHtml(row.name) + '</button>'
+                        : escapeHtml(row.name);
+                    const className = isTotal ? 'op-racing-total-row' : (options.leader ? 'op-racing-leader-row' : 'op-racing-store-row');
+                    return '<tr class="' + className + '"><td>' + storeLabel + '</td>' +
+                        racingDisplayGroups.map(function(group) {
+                            return operatorBrandCell(row, group, options);
+                        }).join('') + '</tr>';
+                }
+                function operatorTable(rowsHtml, label) {
+                    return '<h3 style="margin:12px 0 6px;">' + label + '</h3><div class="op-racing-table-wrap"><table class="op-racing-table">' +
+                        tableHead + '<tbody>' + rowsHtml + '</tbody></table></div>';
+                }
+                const totalRow = aggregateOpRows(rows, 'Grand Total');
+                const storeRows = operatorRows(totalRow, {isTotal: true}) + rows.map(function(row) {
+                    return operatorRows(row);
+                }).join('');
+                const totalLeaderRow = aggregateOpRows(leaderRows, 'Grand Total');
+                let leaderTableRows = operatorRows(totalLeaderRow, {isTotal: true});
+                leaderRows.forEach(function(row) {
+                    const expanded = state.opLeaderSel === row.name;
+                    leaderTableRows += operatorRows(row, {leader: true});
+                    if (expanded) {
+                        const childStores = leaders[row.name] || [];
+                        leaderTableRows += '<tr class="op-racing-scope-row"><td colspan="4">TOKO DALAM SCOPE ' + escapeHtml(row.name) + '</td></tr>';
+                        leaderTableRows += childStores.map(function(store) {
+                            return operatorRows(store, {expandEros: true});
+                        }).join('');
+                    }
+                });
+                const storeTableHtml = operatorTable(storeRows, 'BY STORE');
+                const leaderTableHtml = operatorTable(leaderTableRows, 'BY STORE LEADER');
+                return '<div class="cat-overlay" onclick="if(event.target===this)closeCatOperator()">' + '<div class="cat-detail racing-operator-detail" style="max-width:min(1700px,98vw);">' + '<div class="cat-detail-title"><span>🏁 Racing Operator per Store &ndash; XL / Indosat / Telkomsel</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="backToCatDetail(\'Operator\')" title="Kembali ke rincian per kategori">⬅ Rincian</span><span class="x" onclick="closeCatOperator()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + categoryPeriodSummary(d, 'Operator') + ctl + hint + (rows.length ? storeTableHtml + leaderTableHtml : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + opPanel + '<div class="cat-note">' + note + '</div>' + '</div></div>';
             }
 
             // Growth (%) nilai saat ini vs bulan lalu; null bila bulan lalu tidak ada datanya (tidak bisa dibagi nol).
