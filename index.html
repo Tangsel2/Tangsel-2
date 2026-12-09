@@ -41932,6 +41932,195 @@
                 gap: 6px;
             }
 
+            .daily-sales-pivot-wrap {
+                max-height: 430px;
+                overflow: auto;
+                border: 1px solid var(--border);
+                border-radius: 9px;
+                background: var(--card);
+            }
+
+            .daily-sales-pivot {
+                width: max-content;
+                min-width: 100%;
+                border-collapse: separate;
+                border-spacing: 0;
+                font-size: 10px;
+                white-space: nowrap;
+            }
+
+            .daily-sales-pivot th,
+            .daily-sales-pivot td {
+                padding: 6px 8px;
+                border-right: 1px solid var(--border);
+                border-bottom: 1px solid var(--border);
+                text-align: right;
+            }
+
+            .daily-sales-pivot thead th {
+                position: sticky;
+                z-index: 3;
+                text-align: center;
+                font-weight: 800;
+            }
+
+            .daily-sales-pivot thead tr:nth-child(1) th {
+                top: 0;
+                height: 29px;
+                background: var(--sub);
+                color: var(--text-strong);
+            }
+
+            .daily-sales-pivot thead tr:nth-child(2) th {
+                top: 29px;
+                height: 25px;
+                background: var(--track);
+                color: var(--text-mid);
+            }
+
+            .daily-sales-pivot thead tr:nth-child(3) th {
+                top: 54px;
+                height: 25px;
+                background: var(--sub);
+                color: var(--text-strong);
+            }
+
+            .daily-sales-pivot thead tr:nth-child(4) th {
+                top: 79px;
+                height: 23px;
+                background: var(--track);
+                color: var(--muted);
+                font-size: 9px;
+                text-transform: uppercase;
+            }
+
+            .daily-sales-pivot .daily-sales-label {
+                position: sticky;
+                left: 0;
+                z-index: 6;
+                min-width: 165px;
+                max-width: 220px;
+                text-align: left;
+                background: var(--sub) !important;
+                color: var(--text-strong);
+            }
+
+            .daily-sales-pivot .daily-sales-month {
+                color: var(--green) !important;
+                letter-spacing: .06em;
+            }
+
+            .daily-sales-pivot .daily-sales-weekday {
+                min-width: 112px;
+            }
+
+            .daily-sales-pivot .daily-sales-date {
+                padding: 2px 4px;
+                background: var(--sub) !important;
+            }
+
+            .daily-sales-date-btn {
+                width: 100%;
+                min-width: 42px;
+                padding: 4px 5px;
+                border: 0;
+                border-radius: 5px;
+                background: transparent;
+                color: var(--text-strong);
+                font: inherit;
+                font-weight: 800;
+                cursor: pointer;
+            }
+
+            .daily-sales-date-btn:hover,
+            .daily-sales-date-btn:focus-visible,
+            .daily-sales-date.is-selected .daily-sales-date-btn {
+                outline: none;
+                background: var(--green);
+                color: var(--card);
+            }
+
+            .daily-sales-date.is-best .daily-sales-date-btn:not(.daily-sales-date-btn:focus-visible) {
+                color: var(--green);
+            }
+
+            .daily-sales-pivot tbody th {
+                position: sticky;
+                left: 0;
+                z-index: 1;
+                min-width: 165px;
+                text-align: left;
+                background: var(--card);
+                color: var(--text-strong);
+            }
+
+            .daily-sales-pivot tbody td {
+                min-width: 56px;
+                color: var(--text);
+                font-variant-numeric: tabular-nums;
+            }
+
+            .daily-sales-pivot tbody tr:nth-child(even):not(.daily-sales-section):not(.daily-sales-grand-total) th,
+            .daily-sales-pivot tbody tr:nth-child(even):not(.daily-sales-section):not(.daily-sales-grand-total) td {
+                background: var(--sub);
+            }
+
+            .daily-sales-pivot tbody tr .is-selected {
+                background: rgba(74, 222, 156, .10) !important;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-section th {
+                position: static;
+                padding: 7px 10px;
+                background: var(--track);
+                color: var(--green);
+                text-align: left;
+                letter-spacing: .08em;
+                font-size: 9px;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-section td {
+                background: var(--track);
+                color: var(--text-strong);
+                font-weight: 800;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-grand-total th,
+            .daily-sales-pivot tbody .daily-sales-grand-total td {
+                background: var(--sub);
+                color: var(--text-strong);
+                font-weight: 800;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-grand-total th {
+                border-left: 3px solid var(--green);
+            }
+
+            .daily-sales-pivot tbody .daily-sales-category th {
+                color: var(--text-mid);
+            }
+
+            .daily-sales-pivot tbody .daily-sales-brand th {
+                padding-left: 18px;
+                font-weight: 700;
+            }
+
+            .daily-sales-pivot .daily-sales-empty {
+                text-align: center;
+                color: var(--muted);
+            }
+
+            @media (max-width: 600px) {
+                .daily-sales-pivot-wrap {
+                    max-height: 360px;
+                }
+
+                .daily-sales-pivot .daily-sales-label,
+                .daily-sales-pivot tbody th {
+                    min-width: 135px;
+                }
+            }
+
             .kv-tile {
                 display: flex;
                 flex-direction: column;
@@ -52605,6 +52794,8 @@
                 // 'rc' = Boltech (Repair Contract) | 'acc' = Aksesoris
                 catPivotShowEro: true,
                 // true = tampilkan baris ERO di bawah tiap toko
+                catPivotAccDetail: 'summary',
+                // Rincian Accessories: summary | Device | Accessories | Medpoin | IT | Loops | Lamina | all
                 catDetailStore: null,
                 // site_code toko yang diklik di popup rincian kategori (null = belum pilih toko) -> menampilkan pencapaian by ERO toko itu
                 catDetailChannel: '',
@@ -54656,6 +54847,10 @@
                 document.querySelectorAll('.cat-overlay .pivot-wrap > table').forEach(function(t) {
                     const wrap = t.parentNode;
                     t.style.zoom = '';
+                    if (t.classList.contains('accessory-brand-pivot')) {
+                        t.style.width = 'max-content';
+                        return;
+                    }
                     t.style.width = 'max-content';
                     const nat = t.offsetWidth;
                     t.style.width = '';
@@ -55697,6 +55892,12 @@
             }
             function setCatPivotMode(m) {
                 state.catPivotMode = m;
+                if (m === 'acc')
+                    state.catPivotAccDetail = 'summary';
+                render();
+            }
+            function setCatPivotAccDetail(detail) {
+                state.catPivotAccDetail = detail;
                 render();
             }
             function selectCatPivotStore(code) {
@@ -59987,6 +60188,15 @@
                     });
                     return out;
                 }
+                const catTargetByStore = {};
+                const categoryTargetBase = _getEffectiveTargetsBase() || emptyTargets();
+                stores.forEach(function(store) {
+                    const targets = storeCatTargets(categoryTargetBase, store.site_code);
+                    catTargetByStore[store.site_code] = {
+                        Device: targets.Device || 0,
+                        Accessories: targets.Accessories || 0
+                    };
+                });
                 function eroTargetMap(records) {
                     const base = _getEffectiveTargetsBase() || emptyTargets();
                     const byStore = {};
@@ -60393,6 +60603,7 @@
                     catAchvByStore,
                     catAchvEroRows,
                     catAchvEroByStore,
+                    catTargetByStore,
                     catAchvTotal,
                     catRecs
                 };
@@ -60721,7 +60932,7 @@
                 render();
             }
             function setKpiTargetDetailView(view) {
-                state.kpiTargetDetailView = (view === 'store' || view === 'ero') ? view : 'category';
+                state.kpiTargetDetailView = (view === 'store' || view === 'ero' || view === 'leader') ? view : 'category';
                 state.kpiTargetDetailKey = null;
                 state.kpiTargetDetailPath = [];
                 render();
@@ -60768,6 +60979,10 @@
                 function storeTarget(name, code) {
                     return Number(storeTargets[name] != null ? storeTargets[name] : storeTargets[code]) || 0;
                 }
+                function storeLeader(store) {
+                    const rawLeader = String(store && store.leader || '').trim();
+                    return rawLeader || 'Tanpa Leader';
+                }
                 function makeRow(key, label, store, ero, target) {
                     return {
                         key: String(key),
@@ -60781,6 +60996,7 @@
                     };
                 }
                 const map = {};
+                const storeRowsByCode = {};
                 if (view === 'category') {
                     const categories = (d.categories || []).slice();
                     Object.keys(categoryTargets).forEach(function(category) {
@@ -60796,6 +61012,20 @@
                         const name = store.site_desc || store.site_code;
                         const key = String(name || store.site_code);
                         map[key] = makeRow(key, name, '', '', storeTarget(name, store.site_code));
+                    });
+                } else if (view === 'leader') {
+                    (d.stores || []).forEach(function(store) {
+                        const name = store.site_desc || store.site_code;
+                        const leader = storeLeader(store);
+                        const storeKey = String(store.site_code || name);
+                        const child = makeRow(storeKey, name, '', '', storeTarget(name, store.site_code));
+                        child.storeCode = String(store.site_code || '');
+                        child.leader = leader;
+                        storeRowsByCode[String(store.site_code || '')] = child;
+                        storeRowsByCode[String(name)] = child;
+                        const row = map[leader] || (map[leader] = makeRow(leader, leader, '', '', 0));
+                        row.children.push(child);
+                        row.target += child.target;
                     });
                 }
                 const eroNamesByStore = {};
@@ -60817,6 +61047,26 @@
                         row = map[category] || (map[category] = makeRow(category, CATEGORY_LABEL[category] || category, '', '', categoryTargets[category]));
                     } else if (view === 'store') {
                         row = map[name] || (map[name] = makeRow(name, name, '', '', storeTarget(name, code)));
+                    } else if (view === 'leader') {
+                        let storeChild = storeRowsByCode[code] || storeRowsByCode[name];
+                        const leader = storeChild ? storeChild.leader : storeLeader(null);
+                        row = map[leader];
+                        if (!row) {
+                            row = map[leader] = makeRow(leader, leader, '', '', 0);
+                            row.children = [];
+                        }
+                        if (!storeChild) {
+                            const storeKey = String(name || code);
+                            storeChild = makeRow(storeKey, name, '', '', storeTarget(name, code));
+                            storeChild.storeCode = code;
+                            storeChild.leader = leader;
+                            row.children.push(storeChild);
+                            row.target += storeChild.target;
+                            storeRowsByCode[code] = storeChild;
+                            storeRowsByCode[name] = storeChild;
+                        }
+                        storeChild.value += Number(record[5]) || 0;
+                        storeChild.qty += Number(record[4]) || 0;
                     } else {
                         const key = JSON.stringify([name, ero]);
                         row = map[key];
@@ -60835,6 +61085,12 @@
                     return row.target > 0 || row.value !== 0 || row.qty !== 0;
                 });
                 rows.forEach(function(parent) {
+                    if (view === 'leader') {
+                        parent.children.sort(function(a, b) {
+                            return b.value - a.value || a.label.localeCompare(b.label, 'id');
+                        });
+                        return;
+                    }
                     const products = {};
                     records.forEach(function(record) {
                         const code = String(record[1] == null ? '' : record[1]);
@@ -60948,6 +61204,15 @@
                     daily: remainingDays > 0 ? shortage / remainingDays : null
                 };
             }
+            function kpiAchievementCellStyle(achievement) {
+                if (achievement === null || achievement === undefined || !isFinite(achievement))
+                    return '';
+                if (achievement >= 100)
+                    return 'background:rgba(74,222,156,.22);color:var(--green);font-weight:800;';
+                if (achievement >= 90)
+                    return 'background:rgba(255,194,77,.24);color:var(--yellow);font-weight:800;';
+                return 'background:rgba(255,122,92,.22);color:var(--red);font-weight:800;';
+            }
             function renderKpiTargetHierarchy(rows, path, remainingDays) {
                 const levels = ['Category', 'Brand', 'Store', 'ERO', 'Nama barang / tipe'];
                 const breadcrumb = path.length
@@ -60977,6 +61242,18 @@
                         '</div></div>';
                 }).join('');
                 return breadcrumb + '<div class="daily-hierarchy-list">' + items + '</div>';
+            }
+            function renderKpiTargetLeaderStores(leader, remainingDays) {
+                const children = leader.children || [];
+                const body = children.map(function(store) {
+                    const metrics = kpiTargetMetrics(store, remainingDays);
+                    return '<tr><td>' + escapeHtml(store.label) + '</td><td>Rp ' + fmt(store.target) + '</td><td>Rp ' + fmt(store.mtdValue) + '</td><td>Rp ' + fmt(store.value) + '</td>' +
+                        '<td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td>' +
+                        '<td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td style="' + kpiAchievementCellStyle(metrics.achievement) + '">' + fmtPct(metrics.achievement) + '</td>' +
+                        '<td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td><td>' + fmt(store.qty) + '</td></tr>';
+                }).join('');
+                return '<div class="daily-category-products"><div class="daily-category-products-title">Toko dalam scope Store Leader: ' + escapeHtml(leader.label) + '</div><div class="achv-table-wrap"><table><thead><tr><th>Store</th><th>Target</th><th>MTD</th><th>EST</th><th>GAP (EST - Target)</th><th>Kekurangan</th><th>% EST</th><th>Butuh / Hari</th><th>Qty</th></tr></thead><tbody>' +
+                    (body || '<tr><td colspan="9" class="empty-note">Belum ada toko dalam scope leader ini.</td></tr>') + '</tbody></table></div></div>';
             }
             function renderKpiTargetDetail(d) {
                 if (!state.kpiTargetDetailOpen)
@@ -61012,6 +61289,7 @@
                 const tabs = [
                     ['category', '🏷️ By Category'],
                     ['store', '🏬 By Store'],
+                    ['leader', '👥 By Store Leader'],
                     ['ero', '👤 By ERO']
                 ].map(function(tab) {
                     return '<button class="pv-btn' + (view === tab[0] ? ' on' : '') + '" onclick="setKpiTargetDetailView(\'' + tab[0] + '\')">' + tab[1] + '</button>';
@@ -61022,8 +61300,12 @@
                     const metrics = kpiTargetMetrics(row, remainingDays);
                     const label = '<button type="button" class="daily-detail-drill" data-key="' + escapeHtml(row.key) + '" onclick="toggleKpiTargetDetailRow(this)" aria-expanded="' + (expanded ? 'true' : 'false') + '">' + escapeHtml(row.label) + '<span aria-hidden="true">' + (expanded ? '⌄' : '›') + '</span></button>';
                     const detailCells = view === 'ero' ? '<td>' + escapeHtml(row.store) + '</td><td class="cat-nm">' + label + '</td>' : '<td class="cat-nm">' + label + '</td>';
-                    const detail = expanded ? '<tr class="kpi-target-products"><td colspan="' + (view === 'ero' ? 9 : 8) + '">' + renderKpiTargetProducts(row, remainingDays) + '</td></tr>' : '';
-                    return '<tr>' + detailCells + '<td>Rp ' + fmt(row.target) + '</td><td>Rp ' + fmt(row.mtdValue) + '</td><td>Rp ' + fmt(row.value) + '</td><td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td><td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td>' + fmtPct(metrics.achievement) + '</td><td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td></tr>' + detail;
+                    const detailContent = view === 'leader' ? renderKpiTargetLeaderStores(row, remainingDays) : renderKpiTargetProducts(row, remainingDays);
+                    const detail = expanded ? '<tr class="kpi-target-products"><td colspan="' + (view === 'ero' ? 9 : 8) + '">' + detailContent + '</td></tr>' : '';
+                    const achievementStyle = view === 'leader' || view === 'store'
+                        ? kpiAchievementCellStyle(metrics.achievement)
+                        : '';
+                    return '<tr>' + detailCells + '<td>Rp ' + fmt(row.target) + '</td><td>Rp ' + fmt(row.mtdValue) + '</td><td>Rp ' + fmt(row.value) + '</td><td style="color:' + (metrics.gap >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (metrics.gap > 0 ? '+' : '') + 'Rp ' + fmt(metrics.gap) + '</td><td style="color:' + (metrics.shortage > 0 ? 'var(--red)' : 'var(--green)') + ';">Rp ' + fmt(metrics.shortage) + '</td><td style="' + achievementStyle + '">' + fmtPct(metrics.achievement) + '</td><td>' + (metrics.daily === null ? '-' : 'Rp ' + fmt(metrics.daily)) + '</td></tr>' + detail;
                 }).join('');
                 const gapColor = totalMetrics.gap >= 0 ? 'var(--green)' : 'var(--red)';
                 const missingItemName = state.raw && !state.raw.hasItemNameColumn
@@ -61043,10 +61325,11 @@
                     '</div>' +
                     '<div class="pv-ctl week-detail-tabs" role="group" aria-label="Detail target Daily Sales">' + tabs + '</div>' +
                     missingItemName +
+                    (view === 'leader' ? '<div class="daily-detail-hint">Store Leader dan scope toko mengikuti sheet <b>STO</b> (kolom A&ndash;D; SL / JSL di kolom D). Klik nama leader untuk melihat target dan pencapaian toko-toko dalam scope-nya.</div>' : '') +
                     '<div class="daily-detail-hint">Target total pada rincian ini: Rp ' + fmt(totalTarget) + ' &middot; Value terkelompok: Rp ' + fmt(totalValue) + '</div>' +
                     (view === 'category'
                         ? renderKpiTargetHierarchy(rows, path, remainingDays)
-                        : (rows.length ? '<div class="achv-table-wrap"><table><thead><tr>' + (view === 'ero' ? '<th>Store</th><th>ERO</th>' : '<th>Store</th>') + '<th>Target</th><th>MTD</th><th>EST</th><th>GAP (EST - Target)</th><th>Kekurangan</th><th>% EST</th><th>Butuh / Hari</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<div class="empty-note">Tidak ada data untuk rincian ini.</div>')) +
+                        : (rows.length ? '<div class="achv-table-wrap"><table><thead><tr>' + (view === 'ero' ? '<th>Store</th><th>ERO</th>' : view === 'leader' ? '<th>Store Leader</th>' : '<th>Store</th>') + '<th>Target</th><th>MTD</th><th>EST</th><th>GAP (EST - Target)</th><th>Kekurangan</th><th>% EST</th><th>Butuh / Hari</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<div class="empty-note">Tidak ada data untuk rincian ini.</div>')) +
                     '</div></div>';
             }
             function renderKpiTargetProducts(parent, remainingDays) {
@@ -63461,6 +63744,7 @@
                         return {
                             target: comparison.target,
                             est: comparison.compareValue,
+                            achievement: comparison.hasTarget ? comparison.pct : null,
                             shortage: Math.max(comparison.target - comparison.compareValue, 0),
                             targetPerDay: comparison.target > 0 && daysLeft > 0
                                 ? Math.max(comparison.target - actual, 0) / daysLeft
@@ -63469,16 +63753,27 @@
                     };
                     const metricCard = function(title, values, group) {
                         const metrics = [
-                            ['Target', values.target],
-                            ['EST', values.est],
-                            ['Kekurangan', values.shortage],
-                            ['Target / hari', values.targetPerDay]
+                            ['Target Value', values.target, false],
+                            ['EST Value', values.est, false],
+                            ['Pencapaian EST / Target', values.achievement, true],
+                            ['Kekurangan', values.shortage, false],
+                            ['Target / hari', values.targetPerDay, false]
                         ];
                         const style = group ? ' style="border-top:3px solid ' + group.bg + ';"' : '';
                         return '<div class="op-ero-metric-card op-ero-brand-card"' + style + '><div class="op-ero-person-name">' + escapeHtml(title) + '</div><div class="op-ero-metrics">' +
                             metrics.map(function(metric) {
+                                const isAchievement = metric[2] && metric[1] !== null && metric[1] !== undefined;
+                                const achievementColor = isAchievement
+                                    ? metric[1] >= 100 ? 'var(--green)' : metric[1] >= 90 ? 'var(--yellow)' : 'var(--red)'
+                                    : '';
+                                const achievementBackground = isAchievement
+                                    ? metric[1] >= 100 ? 'rgba(74,222,156,.16)' : metric[1] >= 90 ? 'rgba(255,194,77,.18)' : 'rgba(255,122,92,.16)'
+                                    : '';
                                 return '<div><span class="op-ero-metric-label">' + metric[0] + '</span><span class="op-ero-metric-value">' +
-                                    (metric[1] === null || metric[1] === undefined ? '-' : 'Rp ' + fmt(metric[1])) + '</span></div>';
+                                    (metric[1] === null || metric[1] === undefined ? '-' : metric[2]
+                                        ? '<span style="display:inline-block;padding:2px 6px;border-radius:6px;color:' + achievementColor +
+                                            ';background:' + achievementBackground + ';">' + fmtPct(metric[1]) + '</span>'
+                                        : 'Rp ' + fmt(metric[1])) + '</span></div>';
                             }).join('') + '</div></div>';
                     };
                     const getStoreTargets = function(entry) {
@@ -63539,7 +63834,7 @@
                     }).join('');
                     return '<div class="op-ero-summary">' + grandTotalCards + '</div>' +
                         '<div class="op-ero-store-list">' + (cards || '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + '</div>' +
-                        '<div class="cat-hint x-note" style="margin-top:8px;">Target, EST, kekurangan, dan target per hari ditampilkan terpisah untuk Indosat, XL, dan Telkomsel. Pilih toko untuk membuka rincian ERO; target tiap brand dibagi rata ke jumlah ERO terdaftar. EST diproyeksikan sampai akhir bulan pada mode Bulan Ini; target per hari dihitung dari kekurangan aktual dibagi sisa hari.</div>';
+                        '<div class="cat-hint x-note" style="margin-top:8px;">Target Value, EST Value, pencapaian EST terhadap target (%), kekurangan, dan target per hari ditampilkan terpisah untuk Indosat, XL, dan Telkomsel. Pilih toko untuk membuka rincian ERO; target tiap brand dibagi rata ke jumlah ERO terdaftar. EST diproyeksikan sampai akhir bulan pada mode Bulan Ini; target per hari dihitung dari kekurangan aktual dibagi sisa hari.</div>';
                 }
                 function pctTd(v, dec, scale, bold) {
                     if (v === null || v === undefined || !isFinite(v))
@@ -63822,6 +64117,21 @@
                     return renderCategoryStoreOp(d);
                 const mode = state.catPivotMode === 'acc' ? 'acc' : 'rc';
                 const showEro = state.catPivotShowEro !== false;
+                const accDetail = state.catPivotAccDetail || 'summary';
+                const showMedpoin = mode === 'acc' && (accDetail === 'medpoin' || accDetail === 'all');
+                const showIt = mode === 'acc' && (accDetail === 'it' || accDetail === 'all');
+                const showLoops = mode === 'acc' && (accDetail === 'loops' || accDetail === 'all');
+                const showLamina = mode === 'acc' && (accDetail === 'lamina' || accDetail === 'all');
+                const focusDetail = mode === 'acc' && ['device', 'accessories', 'medpoin', 'it', 'loops', 'lamina'].includes(accDetail);
+                const showAllRatios = mode === 'acc' && accDetail === 'summary';
+                const focusDetailLabel = {
+                    device: 'Device',
+                    accessories: 'Accessories',
+                    medpoin: 'Medpoin',
+                    it: 'IT',
+                    loops: 'Loops',
+                    lamina: 'Lamina Cut'
+                }[accDetail] || '';
                 function pv(x) {
                     if (mode === 'acc')
                         return {
@@ -63847,6 +64157,7 @@
                 const entries = stores.map(s => ({
                     name: s.site_desc,
                     code: s.site_code,
+                    targets: (d.catTargetByStore || {})[s.site_code] || {},
                     p: pv(d.catAchvByStore[s.site_code]),
                     eros: ((d.catAchvEroByStore || {})[s.site_code] || []).map(e => ({
                         name: e.name,
@@ -63856,6 +64167,23 @@
                     }))
                 }));
                 const laminaCutByStore = new Map();
+                const accessoryBrandKeys = ['IT', 'Loops'];
+                const accessoryBrandByStore = new Map();
+                function emptyBrandPeriod() {
+                    return {qty: 0, value: 0};
+                }
+                function emptyBrandBucket() {
+                    return {
+                        device: {current: emptyBrandPeriod(), previous: emptyBrandPeriod()},
+                        accessories: {current: emptyBrandPeriod(), previous: emptyBrandPeriod()},
+                        medpoin: {current: emptyBrandPeriod(), previous: emptyBrandPeriod()},
+                        allValue: {current: 0, previous: 0},
+                        brands: {
+                            IT: {current: emptyBrandPeriod(), previous: emptyBrandPeriod()},
+                            Loops: {current: emptyBrandPeriod(), previous: emptyBrandPeriod()}
+                        }
+                    };
+                }
                 if (mode === 'acc') {
                     entries.forEach(function(entry) {
                         const storeData = {
@@ -63865,6 +64193,53 @@
                         laminaCutByStore.set(String(entry.code), storeData);
                         laminaCutByStore.set(String(entry.name), storeData);
                     });
+                    entries.forEach(function(entry) {
+                        const storeData = {all: emptyBrandBucket(), eros: new Map()};
+                        accessoryBrandByStore.set(String(entry.code), storeData);
+                        accessoryBrandByStore.set(String(entry.name), storeData);
+                    });
+                    function addBrandRecord(record, periodKey) {
+                        const storeData = accessoryBrandByStore.get(String(record[1]));
+                        if (!storeData)
+                            return;
+                        const category = String(record[2] == null ? '' : record[2]);
+                        const brand = String(record[3] == null ? '' : record[3]).trim().toLowerCase();
+                        const brandKey = brand === 'it' ? 'IT' : brand === 'loops' ? 'Loops' : '';
+                        const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                        const eroBucket = storeData.eros.get(eroName) || emptyBrandBucket();
+                        const qty = Number(record[4]) || 0;
+                        const value = Number(record[5]) || 0;
+                        const medpoinValue = Number(record[8] != null ? record[8] : record[5]) || 0;
+                        [storeData.all, eroBucket].forEach(function(bucket) {
+                            bucket.allValue[periodKey] += value;
+                            if (category === 'Device') {
+                                bucket.device[periodKey].qty += qty;
+                                bucket.device[periodKey].value += value;
+                            } else if (category === 'Accessories') {
+                                bucket.accessories[periodKey].value += value;
+                                if (Math.abs(value) > 10000)
+                                    bucket.accessories[periodKey].qty += qty;
+                                if (isMedpoinRec(record)) {
+                                    bucket.medpoin[periodKey].qty += qty;
+                                    bucket.medpoin[periodKey].value += medpoinValue;
+                                }
+                            }
+                            if (category === 'Accessories' && brandKey) {
+                                bucket.brands[brandKey][periodKey].qty += qty;
+                                bucket.brands[brandKey][periodKey].value += value;
+                            }
+                        });
+                        storeData.eros.set(eroName, eroBucket);
+                    }
+                    (d.filtered || []).forEach(function(record) {
+                        addBrandRecord(record, 'current');
+                    });
+                    if (d.growth && d.growth.from && d.growth.to) {
+                        ((state.raw && state.raw.records) || []).forEach(function(record) {
+                            if (record[0] >= d.growth.from && record[0] <= d.growth.to)
+                                addBrandRecord(record, 'previous');
+                        });
+                    }
                     function laminaCutProduct(record) {
                         const item = String(record[7] == null ? '' : record[7]).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
                         const brand = String(record[3] == null ? '' : record[3]).toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
@@ -63914,6 +64289,67 @@
                         }, {qty: 0, value: 0})};
                     return storeData.eros.get(String(eroName)) || empty;
                 }
+                function accessoryBrandValues(storeCode, eroName) {
+                    const storeData = accessoryBrandByStore.get(String(storeCode));
+                    if (!storeData)
+                        return emptyBrandBucket();
+                    return eroName === null ? storeData.all : (storeData.eros.get(String(eroName)) || emptyBrandBucket());
+                }
+                function accessoryBrandGrowthCell(current, previous) {
+                    if (current === null || current === undefined)
+                        return '-';
+                    if (previous > 0)
+                        return trendPctSpan(growthPct(current, previous));
+                    return current > 0 ? '<span style="color:var(--blue);font-weight:800;">Baru</span>' : '-';
+                }
+                function accessoryBrandCells(bucket, brandKey) {
+                    const sales = bucket.brands[brandKey];
+                    const current = sales.current;
+                    const previous = sales.previous;
+                    const estimatedQty = current.qty * estF;
+                    const estimatedValue = current.value * estF;
+                    return '<td>' + num(current.qty) + '</td><td>' + num(estimatedQty) + '</td>' +
+                        '<td>' + val(current.value) + '</td><td>' + val(estimatedValue) + '</td>' +
+                        '<td>' + num(previous.qty) + '</td><td>' + val(previous.value) + '</td>' +
+                        '<td>' + accessoryBrandGrowthCell(estimatedValue, previous.value) + '</td>';
+                }
+                function accessoryDetailGrowth(currentValue, previousValue) {
+                    const delta = currentValue - previousValue;
+                    const growth = growthPct(currentValue, previousValue);
+                    return '<span title="Perubahan Value EST dibanding bulan lalu">' + momValueSpan(delta) + '</span>' +
+                        (growth === null ? '' : '<br><span style="font-size:10px;">' + trendPctSpan(growth) + '</span>');
+                }
+                function accessoryFocusValues(bucket, detail, laminaValues) {
+                    if (detail === 'device')
+                        return bucket.device;
+                    if (detail === 'accessories')
+                        return bucket.accessories;
+                    if (detail === 'medpoin')
+                        return bucket.medpoin;
+                    if (detail === 'it' || detail === 'loops')
+                        return bucket.brands[detail === 'it' ? 'IT' : 'Loops'];
+                    return laminaValues;
+                }
+                function accessoryBrandGrandTotal() {
+                    const total = emptyBrandBucket();
+                    entries.forEach(function(entry) {
+                        const bucket = accessoryBrandValues(entry.code, null);
+                        ['current', 'previous'].forEach(function(periodKey) {
+                            total.device[periodKey].qty += bucket.device[periodKey].qty;
+                            total.device[periodKey].value += bucket.device[periodKey].value;
+                            total.accessories[periodKey].qty += bucket.accessories[periodKey].qty;
+                            total.accessories[periodKey].value += bucket.accessories[periodKey].value;
+                            total.medpoin[periodKey].qty += bucket.medpoin[periodKey].qty;
+                            total.medpoin[periodKey].value += bucket.medpoin[periodKey].value;
+                            total.allValue[periodKey] += bucket.allValue[periodKey];
+                            accessoryBrandKeys.forEach(function(brandKey) {
+                                total.brands[brandKey][periodKey].qty += bucket.brands[brandKey][periodKey].qty;
+                                total.brands[brandKey][periodKey].value += bucket.brands[brandKey][periodKey].value;
+                            });
+                        });
+                    });
+                    return total;
+                }
                 const laminaCutFactor = isProjectionMode() && d.projectionDays > 0 ? d.dim / d.projectionDays : 1;
                 const laminaCutStoreTarget = 100;
                 function laminaCutCells(values, targetQty) {
@@ -63933,8 +64369,55 @@
                         '</td><td>' + num(previousQty) + '</td><td>' +
                         val(previousValue) + '</td><td>' + mom + '</td>';
                 }
-                if (mode === 'rc')
+                let rcPreviousTotal = null;
+                if (mode === 'rc') {
+                    const previousByStore = new Map();
+                    const previousByEro = new Map();
+                    const entriesByStore = new Map(entries.map(function(entry) {
+                        const storeKey = String(entry.code);
+                        previousByStore.set(storeKey, {rcQty: 0, rcValue: 0, deviceQty: 0, ceQty: 0});
+                        return [storeKey, entry];
+                    }));
+                    if (d.growth && d.growth.from && d.growth.to) {
+                        ((state.raw && state.raw.records) || []).forEach(function(record) {
+                            if (record[0] < d.growth.from || record[0] > d.growth.to)
+                                return;
+                            const storeKey = String(record[1]);
+                            if (!entriesByStore.has(storeKey))
+                                return;
+                            const category = record[2];
+                            if (category !== 'Repair Contract' && category !== 'Device' && category !== 'CE')
+                                return;
+                            const eroName = String(record[6] == null ? '' : record[6]).trim() || 'Tanpa Nama ERO';
+                            const eroKey = storeKey + '\u0001' + eroName;
+                            const storePrevious = previousByStore.get(storeKey);
+                            const eroPrevious = previousByEro.get(eroKey) || {rcQty: 0, rcValue: 0, deviceQty: 0, ceQty: 0};
+                            if (category === 'Repair Contract' && !isRcZeroExcluded(record)) {
+                                storePrevious.rcQty += Number(record[4]) || 0;
+                                storePrevious.rcValue += Number(record[5]) || 0;
+                                eroPrevious.rcQty += Number(record[4]) || 0;
+                                eroPrevious.rcValue += Number(record[5]) || 0;
+                            } else if (category === 'Device') {
+                                storePrevious.deviceQty += Number(record[4]) || 0;
+                                eroPrevious.deviceQty += Number(record[4]) || 0;
+                            } else if (category === 'CE') {
+                                storePrevious.ceQty += Number(record[4]) || 0;
+                                eroPrevious.ceQty += Number(record[4]) || 0;
+                            }
+                            previousByEro.set(eroKey, eroPrevious);
+                        });
+                    }
+                    rcPreviousTotal = {rcQty: 0, rcValue: 0, deviceQty: 0, ceQty: 0};
                     entries.forEach(function(e) {
+                        const storeKey = String(e.code);
+                        e.previous = previousByStore.get(storeKey);
+                        Object.keys(rcPreviousTotal).forEach(function(key) {
+                            rcPreviousTotal[key] += e.previous[key];
+                        });
+                        e.eros.forEach(function(r) {
+                            const eroKey = storeKey + '\u0001' + String(r.name || '').trim();
+                            r.previous = previousByEro.get(eroKey) || {rcQty: 0, rcValue: 0, deviceQty: 0, ceQty: 0};
+                        });
                         const sObj = stores.find(function(x) {
                             return x.site_code === e.code;
                         });
@@ -63948,6 +64431,7 @@
                             return a + (r.ins || 0);
                         }, 0) : null;
                     });
+                }
                 function mkScale(vals) {
                     const a = vals.filter(v => v !== null && v !== undefined && isFinite(v)).sort( (x, y) => x - y);
                     if (!a.length)
@@ -64020,21 +64504,96 @@
                     const bg = st === 'green' ? 'rgba(74,222,156,.16)' : st === 'yellow' ? 'rgba(255,194,77,.18)' : 'rgba(255,122,92,.16)';
                     return '<td style="background:' + bg + ';color:var(--' + st + ');font-weight:800;">' + pf(v) + '%</td>';
                 }
-                function row(name, p, cls, scaled, inc, ins, tgt, laminaCut) {
+                const detailTargetAvailable = focusDetail && (
+                    accDetail === 'lamina' ||
+                    ((accDetail === 'device' || accDetail === 'accessories') && entries.some(function(entry) {
+                        return (Number(entry.targets[accDetail === 'device' ? 'Device' : 'Accessories']) || 0) > 0;
+                    }))
+                );
+                function row(name, p, cls, scaled, inc, ins, tgt, laminaCut, brandValues, detailTargetMonthly, previousRc) {
                     const tgtV = tgt !== undefined ? tgt : (inc ? inc.target : null);
-                    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + escapeHtml(name) + '</td>' + (mode === 'rc' ? rcTgtTd(tgtV) : '') + '<td>' + num(p.dq) + '</td><td>' + num(p.dv) + '</td><td>' + num(p.cq) + '</td><td>' + val(p.cv) + '</td>' + (mode === 'rc' ? '<td style="font-weight:800;">' + val(Math.round((p.cv || 0) * estF)) + '</td>' : '') + (mode === 'acc' ? '<td>' + val(p.mq) + '</td><td>' + val(p.mv) + '</td>' : '') + (mode === 'acc' ? laminaCutCells(laminaCut || {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}}, tgtV) : '') + arTd(p.ar) + (mode === 'rc' ? estPctTd(Math.round((p.cv || 0) * estF), tgtV) : sobStdTd(p.sob, 'acc')) + (mode === 'rc' ? rcIncTds(inc, ins, cls !== 'pv-ero') : '') + '</tr>';
+                    const brandBucket = brandValues || emptyBrandBucket();
+                    const laminaValues = laminaCut || {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}};
+                    const selectedDetail = focusDetail ? accessoryFocusValues(brandBucket, accDetail, laminaValues) : null;
+                    const selectedCurrent = selectedDetail ? selectedDetail.current : null;
+                    const selectedPrevious = selectedDetail ? selectedDetail.previous : null;
+                    const selectedEstQty = selectedCurrent ? selectedCurrent.qty * estF : 0;
+                    const selectedEstValue = selectedCurrent ? selectedCurrent.value * estF : 0;
+                    const selectedTarget = detailTargetAvailable && detailTargetMonthly > 0
+                        ? periodPct(detailTargetMonthly, selectedCurrent ? selectedCurrent.value : 0, d).target
+                        : null;
+                    const deviceCells = mode === 'acc'
+                        ? '<td>' + num(p.dq) + '</td><td>' + val(p.dv) + '</td><td>' + num(brandBucket.device.previous.qty) + '</td><td>' + val(brandBucket.device.previous.value) + '</td>'
+                        : '<td>' + num(p.dq) + '</td><td>' + num(p.dv) + '</td>';
+                    const accessoriesCells = mode === 'acc'
+                        ? '<td>' + num(p.cq) + '</td><td>' + val(p.cv) + '</td><td>' + num(brandBucket.accessories.previous.qty) + '</td><td>' + val(brandBucket.accessories.previous.value) + '</td>'
+                        : '<td>' + num(p.cq) + '</td><td>' + val(p.cv) + '</td>';
+                    const previousAr = brandBucket.device.previous.qty > 0
+                        ? brandBucket.accessories.previous.qty / brandBucket.device.previous.qty * 100
+                        : null;
+                    const previousSob = brandBucket.allValue.previous > 0
+                        ? brandBucket.accessories.previous.value / brandBucket.allValue.previous * 100
+                        : null;
+                    const medpoinCells = showMedpoin ? '<td>' + val(p.mq) + '</td><td>' + val(p.mv) + '</td><td>' +
+                        num(brandBucket.medpoin.previous.qty) + '</td><td>' + val(brandBucket.medpoin.previous.value) + '</td>' : '';
+                    const brandCells = (showIt ? accessoryBrandCells(brandBucket, 'IT') : '') +
+                        (showLoops ? accessoryBrandCells(brandBucket, 'Loops') : '');
+                    const laminaCells = showLamina ? laminaCutCells(laminaValues, tgtV) : '';
+                    const rcPreviousCells = mode === 'rc'
+                        ? (!d.growth || !d.growth.hasData
+                            ? '<td>-</td><td>-</td><td>-</td>'
+                            : (function() {
+                                const previous = previousRc || {rcQty: 0, rcValue: 0, deviceQty: 0, ceQty: 0};
+                                const previousDenominator = previous.deviceQty + previous.ceQty;
+                                const previousAr = previousDenominator > 0 ? previous.rcQty / previousDenominator * 100 : null;
+                                const estimatedValue = Math.round((p.cv || 0) * estF);
+                                return '<td>' + val(previous.rcValue) + '</td>' + arTd(previousAr) +
+                                    '<td>' + accessoryDetailGrowth(estimatedValue, previous.rcValue) + '</td>';
+                            })())
+                        : '';
+                    const focusCells = focusDetail
+                        ? (detailTargetAvailable ? '<td>' + (selectedTarget === null ? '-' : accDetail === 'lamina' ? num(selectedTarget) + ' pcs' : val(selectedTarget)) + '</td>' : '') +
+                            '<td>' + num(selectedCurrent ? selectedCurrent.qty : 0) + '</td>' +
+                            '<td>' + num(selectedEstQty) + '</td>' +
+                            '<td>' + val(selectedCurrent ? selectedCurrent.value : 0) + '</td>' +
+                            '<td>' + val(selectedEstValue) + '</td>' +
+                            '<td>' + num(selectedPrevious ? selectedPrevious.qty : 0) + '</td>' +
+                            '<td>' + val(selectedPrevious ? selectedPrevious.value : 0) + '</td>' +
+                            '<td>' + accessoryDetailGrowth(selectedEstValue, (selectedPrevious && selectedPrevious.value) || 0) + '</td>' +
+                            (detailTargetAvailable ? estPctTd(accDetail === 'lamina' ? selectedEstQty : selectedEstValue, selectedTarget) : '')
+                        : '';
+                    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + escapeHtml(name) + '</td>' + (mode === 'rc' ? rcTgtTd(tgtV) : '') +
+                        (focusDetail ? focusCells : deviceCells + accessoriesCells) +
+                        (mode === 'rc' ? '<td style="font-weight:800;">' + val(Math.round((p.cv || 0) * estF)) + '</td>' : '') +
+                        (focusDetail ? '' : medpoinCells + brandCells + laminaCells) +
+                        (showAllRatios ? arTd(p.ar) + arTd(previousAr) + sobStdTd(p.sob, 'acc') + sobStdTd(previousSob, 'acc') :
+                            mode === 'rc' ? arTd(p.ar) + estPctTd(Math.round((p.cv || 0) * estF), tgtV) + rcPreviousCells : '') +
+                        (mode === 'rc' ? rcIncTds(inc, ins, cls !== 'pv-ero') : '') + '</tr>';
                 }
                 let body = '';
                 entries.forEach(function(e) {
                     const eroCount = e.eros.length;
-                    body += row(String(e.name).toUpperCase(), e.p, 'pv-store', true, e.inc, e.ins, mode === 'acc' ? laminaCutStoreTarget : undefined, laminaCutValues(e.code, null));
-                    if (showEro)
+                    const targetCategory = accDetail === 'device' ? 'Device' : 'Accessories';
+                    const storeDetailTarget = !focusDetail ? undefined :
+                        accDetail === 'lamina' ? laminaCutStoreTarget :
+                        (accDetail === 'device' || accDetail === 'accessories') ? Number(e.targets[targetCategory]) || 0 : undefined;
+                    body += row(String(e.name).toUpperCase(), e.p, 'pv-store', true, e.inc, e.ins, mode === 'acc' ? laminaCutStoreTarget : undefined, laminaCutValues(e.code, null), accessoryBrandValues(e.code, null), storeDetailTarget, mode === 'rc' ? e.previous : undefined);
+                    if (showEro) {
+                        const rcTargetTotal = mode === 'rc' ? Math.round(e.inc.target || 0) : 0;
+                        const rcTargetBase = eroCount > 0 ? Math.floor(rcTargetTotal / eroCount) : 0;
+                        const rcTargetRemainder = eroCount > 0 ? rcTargetTotal % eroCount : 0;
                         e.eros.forEach(function(r, eroIndex) {
-                            const eroTarget = mode === 'acc' && eroCount > 0
-                                ? Math.floor(laminaCutStoreTarget / eroCount) + (eroIndex < laminaCutStoreTarget % eroCount ? 1 : 0)
-                                : 0;
-                            body += pivEroWrap(d, row(r.name, r.p, 'pv-ero', true, e.inc, r.ins, eroTarget, laminaCutValues(e.code, r.name)), e.code, e.name, r.name, mode === 'acc' ? 'Accessories' : 'Repair Contract');
+                            const eroTarget = mode === 'rc' && eroCount > 0
+                                ? rcTargetBase + (eroIndex < rcTargetRemainder ? 1 : 0)
+                                : mode === 'acc' && eroCount > 0
+                                    ? Math.floor(laminaCutStoreTarget / eroCount) + (eroIndex < laminaCutStoreTarget % eroCount ? 1 : 0)
+                                    : 0;
+                            const eroDetailTarget = !focusDetail ? undefined :
+                                accDetail === 'lamina' ? eroTarget :
+                                (storeDetailTarget > 0 && eroCount > 0 ? storeDetailTarget / eroCount : 0);
+                            body += pivEroWrap(d, row(r.name, r.p, 'pv-ero', true, e.inc, r.ins, eroTarget, laminaCutValues(e.code, r.name), accessoryBrandValues(e.code, r.name), eroDetailTarget, mode === 'rc' ? r.previous : undefined), e.code, e.name, r.name, mode === 'acc' ? 'Accessories' : 'Repair Contract');
                         });
+                    }
                 });
                 const grandIns = mode === 'rc' && entries.some(function(e) {
                     return e.ins !== null;
@@ -64045,6 +64604,11 @@
                     return a + ((e.inc && e.inc.target) || 0);
                 }, 0) : undefined;
                 const grandLaminaTarget = mode === 'acc' ? entries.length * laminaCutStoreTarget : undefined;
+                const grandDetailTarget = !focusDetail ? undefined :
+                    accDetail === 'lamina' ? entries.length * laminaCutStoreTarget :
+                    (accDetail === 'device' || accDetail === 'accessories') ? entries.reduce(function(total, entry) {
+                        return total + (Number(entry.targets[accDetail === 'device' ? 'Device' : 'Accessories']) || 0);
+                    }, 0) : undefined;
                 const totalLaminaCut = mode === 'acc' ? entries.reduce(function(total, entry) {
                     const values = laminaCutValues(entry.code, null);
                     total.current.qty += values.current.qty;
@@ -64053,7 +64617,7 @@
                     total.previous.value += values.previous.value;
                     return total;
                 }, {current: {qty: 0, value: 0}, previous: {qty: 0, value: 0}}) : null;
-                const foot = d.catAchvTotal ? row('Grand Total', pv(d.catAchvTotal), 'pv-total', false, null, grandIns, mode === 'acc' ? grandLaminaTarget : grandTgt, totalLaminaCut) : '';
+                const foot = d.catAchvTotal ? row('Grand Total', pv(d.catAchvTotal), 'pv-total', false, null, grandIns, mode === 'acc' ? grandLaminaTarget : grandTgt, totalLaminaCut, mode === 'acc' ? accessoryBrandGrandTotal() : null, grandDetailTarget, rcPreviousTotal) : '';
                 function laminaCutPivotTable() {
                     if (mode !== 'acc')
                         return '';
@@ -64208,12 +64772,52 @@
                 const grp = mode === 'acc' ? ['Device', 'Accessories'] : ['Device + CE', 'Repair Contract'];
                 const laminaCurrentLabel = monthKeyLabel(state.activeMonthKey || (d.dateTo || '').slice(0, 7));
                 const laminaPreviousLabel = d.growth && d.growth.label ? d.growth.label : 'Bulan lalu';
+                const accessoryCurrentLabel = isProjectionMode() ? 'MTD' : 'Aktual';
                 function seg(m, label) {
                     return '<button class="pv-btn' + (mode === m ? ' on' : '') + '" onclick="setCatPivotMode(\'' + m + '\')">' + label + '</button>';
                 }
-                const ctl = '<div class="pv-ctl">' + '<span class="lbl">ERO:</span><button class="pv-btn' + (showEro ? ' on' : '') + '" onclick="toggleCatPivotEro()">' + (showEro ? 'Tampil' : 'Sembunyi') + '</button>' + (mode === 'rc' ? '<span class="lbl" style="margin-left:10px;">Tampilan:</span><button class="pv-btn' + (state.rcIncShow ? ' on' : '') + '" onclick="setRcIncShow(true)" title="Tampilkan kolom % Ach Revenue, % Insentif, Est. Insentif ERO">💰</button><button class="pv-btn' + (state.rcIncShow ? '' : ' on') + '" onclick="setRcIncShow(false)" title="Tampilan standar tanpa kolom insentif">📋</button>' : '') + '</div>';
-                const note = mode === 'acc' ? 'Ar = Qty Aksesoris (hanya transaksi bernilai &gt; Rp10.000) &divide; Qty Device. SoB = Value Aksesoris (semua transaksi) &divide; Value Device. Kolom kiri = Device (Qty &amp; Value). Medpoin = tipe aksesoris Medpoin (Qty &amp; Value per toko dan per ERO); Value Medpoin diambil dari kolom <b>total_nett_amount_with_tax</b> master data. Lamina Cut di sebelah Medpoin menggabungkan Lamina Neo Flex + Lamina Pro Flex; target 100 pcs per toko dibagi rata sesuai jumlah ERO di toko. EST Qty diproyeksikan pada mode Bulan Ini; Achv. Est / Target = EST Qty &divide; Target.' : 'Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). % Estimasi = Estimasi Value &divide; Target (hijau &ge;100%, kuning &ge;80%, merah &lt;80%; baris ERO dibandingkan dengan target toko). Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. Estimasi Value = Value Repair Contract diproyeksikan akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan) pada mode Bulan Ini; pada mode lain sama dengan aktual.' + rcIncNote();
-                const table = entries.length ? '<div class="pivot-wrap"><table class="pivot-tbl"><thead>' + '<tr><th rowspan="2" style="min-width:190px;">Row Labels</th>' + (mode === 'rc' ? RC_TGT_TH : '') + '<th colspan="2">' + grp[0] + '</th><th colspan="2">' + grp[1] + '</th>' + (mode === 'rc' ? RC_EST_TH : '') + (mode === 'acc' ? '<th colspan="2" style="background:#7a3b00;color:#fff;">Medpoin</th><th colspan="9" style="background:#0f766e;color:#fff;">Lamina Cut &middot; ' + escapeHtml(laminaCurrentLabel) + ' vs ' + escapeHtml(laminaPreviousLabel) + '</th>' : '') + '<th rowspan="2">Ar</th>' + (mode === 'rc' ? '<th rowspan="2" title="Estimasi Value &divide; Target">%<br>Estimasi</th>' : '<th rowspan="2">SoB</th>') + (mode === 'rc' ? rcIncTh() : '') + '</tr>' + '<tr><th>Qty</th><th>Value</th><th>Qty</th><th>Value</th>' + (mode === 'acc' ? '<th style="background:#7a3b00;color:#fff;">Qty</th><th style="background:#7a3b00;color:#fff;">Value</th><th style="background:#0f766e;color:#fff;">Target pcs</th><th style="background:#0f766e;color:#fff;">MTD Qty</th><th style="background:#0f766e;color:#fff;">EST Qty</th><th style="background:#0f766e;color:#fff;">Achv. Est / Target</th><th style="background:#0f766e;color:#fff;">MTD Value</th><th style="background:#0f766e;color:#fff;">EST Value</th><th style="background:#0f766e;color:#fff;">Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#0f766e;color:#fff;">Value ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#0f766e;color:#fff;">MoM %</th>' : '') + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>';
+                const detailOption = accDetail;
+                const accDetailControl = '<label class="lbl" for="catPivotAccDetail">Detail:</label><select id="catPivotAccDetail" class="pv-btn" onchange="setCatPivotAccDetail(this.value)" aria-label="Pilih detail Accessories">' +
+                    '<option value="summary"' + (detailOption === 'summary' ? ' selected' : '') + '>Ringkasan</option>' +
+                    '<option value="device"' + (detailOption === 'device' ? ' selected' : '') + '>Device</option>' +
+                    '<option value="accessories"' + (detailOption === 'accessories' ? ' selected' : '') + '>Accessories</option>' +
+                    '<option value="medpoin"' + (detailOption === 'medpoin' ? ' selected' : '') + '>Medpoin</option>' +
+                    '<option value="it"' + (detailOption === 'it' ? ' selected' : '') + '>IT</option>' +
+                    '<option value="loops"' + (detailOption === 'loops' ? ' selected' : '') + '>Loops</option>' +
+                    '<option value="lamina"' + (detailOption === 'lamina' ? ' selected' : '') + '>Lamina</option>' +
+                    '<option value="all"' + (detailOption === 'all' ? ' selected' : '') + '>Semua detail</option></select>';
+                const ctl = '<div class="pv-ctl"><span class="lbl">ERO:</span><button class="pv-btn' + (showEro ? ' on' : '') + '" onclick="toggleCatPivotEro()">' + (showEro ? 'Tampil' : 'Sembunyi') + '</button>' +
+                    (mode === 'acc' ? accDetailControl : '') +
+                    (mode === 'rc' ? '<span class="lbl" style="margin-left:10px;">Tampilan:</span><button class="pv-btn' + (state.rcIncShow ? ' on' : '') + '" onclick="setRcIncShow(true)" title="Tampilkan kolom % Ach Revenue, % Insentif, Est. Insentif ERO">💰</button><button class="pv-btn' + (state.rcIncShow ? '' : ' on') + '" onclick="setRcIncShow(false)" title="Tampilan standar tanpa kolom insentif">📋</button>' : '') + '</div>';
+                const note = mode === 'acc' ? 'AR All = Qty Accessories (transaksi bernilai &gt; Rp10.000) &divide; Qty Device. SoB All = Value Accessories (semua transaksi) &divide; Value seluruh kategori. Pilih sub-menu Detail untuk fokus ke Device, Accessories, Medpoin, IT, Loops, atau Lamina. Tampilan detail memuat MTD, EST, target, gap (EST &minus; target), bulan lalu, dan growth. Jika target toko tidak tersedia, gap dihitung sebagai EST &minus; value bulan lalu. Detail Accessories seperti Medpoin, IT, Loops, dan Lamina menggunakan target kategori Accessories. AR All dan SoB All tetap menghitung seluruh Accessories, bukan hanya detail yang dipilih. Medpoin mengambil Value dari kolom <b>total_nett_amount_with_tax</b>. Lamina menggabungkan Lamina Neo Flex + Pro Flex. EST diproyeksikan pada mode Bulan Ini.' : 'Ar = Qty Repair Contract &divide; (Qty Device + Qty CE). Target ERO dibagi rata dari target toko. % Estimasi = Estimasi Value &divide; Target. AR dan Value bulan lalu ditampilkan sebagai pembanding; Growth Value membandingkan EST dengan Value bulan lalu. Kolom Qty kiri = Device + CE; kolom Value kiri = Device saja. Estimasi Value = Value Repair Contract diproyeksikan akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan) pada mode Bulan Ini; pada mode lain sama dengan aktual.' + rcIncNote();
+                const accGroupHeaders =
+                    (showMedpoin ? '<th colspan="4" style="background:#7a3b00;color:#fff;">Medpoin</th>' : '') +
+                    (showIt ? '<th colspan="7" style="background:#5b21b6;color:#fff;">IT &middot; ' + escapeHtml(laminaCurrentLabel) + ' vs ' + escapeHtml(laminaPreviousLabel) + '</th>' : '') +
+                    (showLoops ? '<th colspan="7" style="background:#9a3412;color:#fff;">Loops &middot; ' + escapeHtml(laminaCurrentLabel) + ' vs ' + escapeHtml(laminaPreviousLabel) + '</th>' : '') +
+                    (showLamina ? '<th colspan="9" style="background:#0f766e;color:#fff;">Lamina Cut &middot; ' + escapeHtml(laminaCurrentLabel) + ' vs ' + escapeHtml(laminaPreviousLabel) + '</th>' : '');
+                const accDetailHeaders =
+                    (showMedpoin ? '<th style="background:#7a3b00;color:#fff;">Qty ' + escapeHtml(accessoryCurrentLabel) + '</th><th style="background:#7a3b00;color:#fff;">Value ' + escapeHtml(accessoryCurrentLabel) + '</th><th style="background:#7a3b00;color:#fff;">Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#7a3b00;color:#fff;">Value ' + escapeHtml(laminaPreviousLabel) + '</th>' : '') +
+                    (showIt ? '<th style="background:#5b21b6;color:#fff;">MTD Qty</th><th style="background:#5b21b6;color:#fff;">EST Qty</th><th style="background:#5b21b6;color:#fff;">MTD Value</th><th style="background:#5b21b6;color:#fff;">EST Value</th><th style="background:#5b21b6;color:#fff;">Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#5b21b6;color:#fff;">Value ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#5b21b6;color:#fff;">Growth Value</th>' : '') +
+                    (showLoops ? '<th style="background:#9a3412;color:#fff;">MTD Qty</th><th style="background:#9a3412;color:#fff;">EST Qty</th><th style="background:#9a3412;color:#fff;">MTD Value</th><th style="background:#9a3412;color:#fff;">EST Value</th><th style="background:#9a3412;color:#fff;">Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#9a3412;color:#fff;">Value ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#9a3412;color:#fff;">Growth Value</th>' : '') +
+                    (showLamina ? '<th style="background:#0f766e;color:#fff;">Target pcs</th><th style="background:#0f766e;color:#fff;">MTD Qty</th><th style="background:#0f766e;color:#fff;">EST Qty</th><th style="background:#0f766e;color:#fff;">Achv. Est / Target</th><th style="background:#0f766e;color:#fff;">MTD Value</th><th style="background:#0f766e;color:#fff;">EST Value</th><th style="background:#0f766e;color:#fff;">Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#0f766e;color:#fff;">Value ' + escapeHtml(laminaPreviousLabel) + '</th><th style="background:#0f766e;color:#fff;">MoM %</th>' : '');
+                const accCoreHeaders = '<th>Qty ' + escapeHtml(accessoryCurrentLabel) + '</th><th>Value ' + escapeHtml(accessoryCurrentLabel) + '</th><th>Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th>Value ' + escapeHtml(laminaPreviousLabel) + '</th>';
+                const focusDetailHeaders = (detailTargetAvailable ? '<th>' + (accDetail === 'lamina' ? 'Target pcs' : 'Target') + '</th>' : '') +
+                    '<th>MTD Qty</th><th>MTD Value</th><th>EST Qty</th><th>EST Value</th>' +
+                    '<th>Qty ' + escapeHtml(laminaPreviousLabel) + '</th><th>Value ' + escapeHtml(laminaPreviousLabel) + '</th>' +
+                    '<th title="Perubahan EST dibanding bulan lalu">Growth (EST &minus; bln lalu)</th>' +
+                    (detailTargetAvailable ? '<th>% Achv.</th>' : '');
+                const coreGroupHeaders = focusDetail
+                    ? '<th colspan="' + (7 + (detailTargetAvailable ? 2 : 0)) + '">' + escapeHtml(focusDetailLabel) + ' &middot; ' + escapeHtml(accessoryCurrentLabel) + ' vs ' + escapeHtml(laminaPreviousLabel) + '</th>'
+                    : '<th colspan="4">' + grp[0] + '</th><th colspan="4">' + grp[1] + '</th>';
+                const table = entries.length ? '<div class="pivot-wrap"><table class="pivot-tbl' + (mode === 'acc' && !focusDetail && accDetail === 'all' ? ' accessory-brand-pivot' : '') + '"><thead>' +
+                    '<tr><th rowspan="2" style="min-width:190px;">Row Labels</th>' + (mode === 'rc' ? RC_TGT_TH : '') +
+                    (mode === 'acc' ? coreGroupHeaders : '<th colspan="2">' + grp[0] + '</th><th colspan="2">' + grp[1] + '</th>') +
+                    (mode === 'rc' ? RC_EST_TH : '') + (mode === 'acc' && !focusDetail ? accGroupHeaders : '') +
+                    (showAllRatios ? '<th colspan="2">AR All</th><th colspan="2">SoB All</th>' : mode === 'rc' ? '<th rowspan="2">Ar</th><th rowspan="2" title="Estimasi Value &divide; Target">%<br>Estimasi</th><th colspan="3">' + escapeHtml(laminaPreviousLabel) + '</th>' : '') +
+                    (mode === 'rc' ? rcIncTh() : '') + '</tr>' +
+                    '<tr>' + (mode === 'acc' ? (focusDetail ? focusDetailHeaders : accCoreHeaders + accCoreHeaders + accDetailHeaders) +
+                        (showAllRatios ? '<th>MTD</th><th>' + escapeHtml(laminaPreviousLabel) + '</th><th>MTD</th><th>' + escapeHtml(laminaPreviousLabel) + '</th>' : '') : '<th>Qty</th><th>Value</th><th>Qty</th><th>Value</th>' + (mode === 'rc' ? '<th>Value Bulan Lalu</th><th>AR Bulan Lalu</th><th>Growth Value</th>' : '')) +
+                    '</tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>' : '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>';
                 return '<div class="cat-overlay" onclick="if(event.target===this)closeCatPivot()">' + '<div class="cat-detail" style="max-width:' + (mode === 'acc' ? 'min(1500px,98vw)' : (state.rcIncShow ? '1260px' : '960px')) + ';">' + '<div class="cat-detail-title"><span>📊 Tabel Pivot Pencapaian &ndash; Store' + (showEro ? ' + ERO' : '') + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" style="border:1px solid var(--border);" onclick="backToCatDetail(\'' + (mode === 'acc' ? 'Accessories' : 'Repair Contract') + '\')" title="Kembali ke rincian per kategori">←</span><span class="x" onclick="closeCatPivot()" title="Tutup (Esc)">✕ Tutup</span></span></div>' + ctl + table + '<div class="cat-note">' + note + (mode === 'rc' ? '' : ' Warna Ar &amp; SoB: skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per kolom.') + '</div>' + '</div></div>';
             }
 
@@ -64593,13 +65197,16 @@
                 });
                 const scales = {};
                 const leaderScales = {};
+                function operatorAchievementBg(pct) {
+                    if (pct === null || pct === undefined || !isFinite(pct))
+                        return '';
+                    return pct >= 100
+                        ? 'rgba(74,222,156,.22)'
+                        : pct >= 90 ? 'rgba(255,194,77,.24)' : 'rgba(255,122,92,.22)';
+                }
                 OP_TABLE_GROUPS.forEach(function(g) {
-                    scales[g.key] = makeColorScale(rows.map(function(r) {
-                        return r.g[g.key].pct;
-                    }));
-                    leaderScales[g.key] = makeColorScale(leaderRows.map(function(r) {
-                        return r.g[g.key].pct;
-                    }));
+                    scales[g.key] = operatorAchievementBg;
+                    leaderScales[g.key] = operatorAchievementBg;
                 });
                 function num(n) {
                     return fmt(n);
@@ -64768,7 +65375,7 @@
                     });
                 });
                 const hint = anyTarget ? '' : '<div class="cat-hint">ℹ Target per operator per toko belum diisi: klik <b>✎ Isi Target per Operator</b> lalu isi kolom Target (tersimpan otomatis di browser ini). Sebelum diisi, GAP dan % belum bermakna.</div>';
-                const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. Pencapaian LM Value = aktual operator pada periode pembanding bulan lalu; MoM Value = Estimasi &minus; Pencapaian LM. Target / Hari dihitung dari sisa target dibagi sisa hari. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan. Warna % memakai skala merah (terendah) &ndash; kuning (median) &ndash; hijau (tertinggi) per operator.';
+                const note = 'MTD = aktual pada rentang tanggal terpilih. Estimasi = ' + (isProjectionMode() ? 'proyeksi akhir bulan (aktual &divide; hari berjalan &times; jumlah hari bulan)' : 'sama dengan MTD (di luar mode proyeksi bulanan target diprorata sesuai periode)') + '. Pencapaian LM Value = aktual operator pada periode pembanding bulan lalu; MoM Value = Estimasi &minus; Pencapaian LM. Target / Hari dihitung dari sisa target dibagi sisa hari. GAP = MTD Value &minus; Target. % = Estimasi Value &divide; Target. Warna pencapaian: di bawah 90% merah, 90%&ndash;99,99% kuning, dan 100% ke atas hijau; berlaku untuk Store Leader dan semua toko dalam scope-nya. Transaksi operator selain XL, Indosat, dan Telkomsel (PLN, Vidio, dst) tidak ditampilkan.';
                 const opPanel = rows.length ? '<div class="cat-hint x-note" style="margin-top:6px;">👆 Indosat, XL, dan Telkomsel ditampilkan berdampingan. Klik nama operator pada tabel BY STORE untuk membuka rincian ERO. Klik nama Store Leader untuk menampilkan toko-toko dalam scope-nya.</div>' : '';
                 const racingDisplayGroups = OP_TABLE_GROUPS.slice().sort(function(a, b) {
                     if (a.key === 'Indosat')
@@ -64954,6 +65561,129 @@
                 const isBestSelected = selectedDay.date === bestDay.date;
                 return '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sub);border:1px solid var(--border);">' + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' + '<div style="font-size:12.5px;font-weight:800;color:var(--text-strong);">📅 ' + formatDateLabelLong(selectedDay.date) + (isBestSelected ? ' &nbsp;<span style="color:var(--green);">🏆 Penjualan Tertinggi</span>' : '') + '</div>' + (byDay.length > 1 ? ('<div style="display:flex;gap:4px;">' + '<button class="btn" style="padding:3px 9px;font-size:11px;" onclick="selectDailyDate(\'' + adjacentDate(byDay, selectedDay.date, -1) + '\')">&lsaquo; Hari Sebelumnya</button>' + '<button class="btn" style="padding:3px 9px;font-size:11px;" onclick="selectDailyDate(\'' + adjacentDate(byDay, selectedDay.date, 1) + '\')">Hari Berikutnya &rsaquo;</button>' + '</div>') : '') + '</div>' + '<div class="daily-stats">' + '<div class="kv-tile"><span class="k">Value Penjualan</span><span class="v" style="color:var(--green);">' + fmt(selectedDay.value) + '</span></div>' + '<div class="kv-tile"><span class="k">Jumlah Transaksi</span><span class="v">' + fmt(selectedDay.trx) + '</span></div>' + '<div class="kv-tile"><span class="k">Qty Terjual</span><span class="v">' + fmt(selectedDay.qty) + '</span></div>' + '<div class="kv-tile"><span class="k" title="Value Device &divide; Qty Device (tanpa kategori lain)">ASP Device (Value/Qty)</span><span class="v">' + fmt(aspSelected) + '</span></div>' + '<div class="kv-tile"><span class="k">vs Rata-rata Harian</span><span class="v" style="color:' + (vsAvgPct === null ? 'var(--muted)' : (vsAvgPct >= 0 ? 'var(--green)' : 'var(--red)')) + ';">' + (vsAvgPct === null ? '-' : ((vsAvgPct >= 0 ? '▲ +' : '▼ ') + pf(Math.abs(vsAvgPct)) + '%')) + '</span></div>' + '</div>' + '</div>';
             }
+            function renderDailyTable(byDay, selectedDate, bestDate, records) {
+                if (!byDay.length)
+                    return '<div class="empty-state-small">Belum ada data</div>';
+                const dayKeys = new Set(byDay.map(function(day) {
+                    return day.date;
+                }));
+                const emptyCells = function() {
+                    return new Map(byDay.map(function(day) {
+                        return [day.date, {qty: 0, value: 0}];
+                    }));
+                };
+                const categories = new Map();
+                const brands = new Map();
+                (records || []).forEach(function(record) {
+                    const date = String(record[0] || '');
+                    if (!dayKeys.has(date) || (state.selectedStore && record[1] !== state.selectedStore))
+                        return;
+                    const qty = Number(record[4]) || 0;
+                    const value = Number(record[5]) || 0;
+                    const add = function(cells) {
+                        const cell = cells.get(date);
+                        cell.qty += qty;
+                        cell.value += value;
+                    };
+                    if (record[2] !== 'Device') {
+                        const category = String(record[2] == null ? '' : record[2]).trim() || 'Lainnya';
+                        const categoryEntry = categories.get(category) || {label: CATEGORY_LABEL[category] || category, cells: emptyCells()};
+                        add(categoryEntry.cells);
+                        categories.set(category, categoryEntry);
+                    }
+                    if (record[2] === 'Device') {
+                        const brand = String(record[3] == null ? '' : record[3]).trim() || 'Tanpa Brand';
+                        const brandKey = brand.toLocaleUpperCase();
+                        const brandEntry = brands.get(brandKey) || {label: brand.toLocaleUpperCase(), cells: emptyCells(), total: 0};
+                        add(brandEntry.cells);
+                        brandEntry.total += value;
+                        brands.set(brandKey, brandEntry);
+                    }
+                });
+                const dateGroups = [];
+                byDay.forEach(function(day) {
+                    const monthKey = day.date.slice(0, 7);
+                    let group = dateGroups[dateGroups.length - 1];
+                    if (!group || group.key !== monthKey) {
+                        group = {key: monthKey, days: []};
+                        dateGroups.push(group);
+                    }
+                    group.days.push(day);
+                });
+                const monthHeader = dateGroups.map(function(group) {
+                    return '<th class="daily-sales-month" colspan="' + (group.days.length * 2) + '">' +
+                        escapeHtml(monthKeyLabel(group.key).toLocaleUpperCase()) + '</th>';
+                }).join('');
+                const weekdayHeader = byDay.map(function(day) {
+                    const weekday = new Date(day.date + 'T00:00:00').toLocaleDateString('id-ID', {weekday: 'long'}).toLocaleUpperCase();
+                    return '<th class="daily-sales-weekday' + (day.date === selectedDate ? ' is-selected' : '') +
+                        '" colspan="2">' + escapeHtml(weekday) + '</th>';
+                }).join('');
+                const dateHeader = byDay.map(function(day) {
+                    const selected = day.date === selectedDate;
+                    const best = day.date === bestDate;
+                    return '<th class="daily-sales-date' + (selected ? ' is-selected' : '') + (best ? ' is-best' : '') +
+                        '" colspan="2"><button type="button" class="daily-sales-date-btn" data-date="' + day.date +
+                        '" onclick="selectDailyDate(this.dataset.date)" aria-pressed="' + selected + '" title="Pilih ' +
+                        escapeHtml(formatDateLabelLong(day.date)) + '">' + (best ? '★ ' : '') +
+                        Number(day.date.slice(8, 10)) + '</button></th>';
+                }).join('');
+                const metricHeader = byDay.map(function(day) {
+                    const selectedClass = day.date === selectedDate ? ' class="is-selected"' : '';
+                    return '<th' + selectedClass + '>Qty</th><th' + selectedClass + '>Value</th>';
+                }).join('');
+                const dataRow = function(label, cells, rowClass) {
+                    const bodyCells = byDay.map(function(day) {
+                        const cell = cells.get(day.date) || {qty: 0, value: 0};
+                        const selected = day.date === selectedDate ? ' class="is-selected"' : '';
+                        return '<td' + selected + '>' + (cell.qty ? fmt(cell.qty) : '-') + '</td><td' + selected + '>' +
+                            (cell.value ? fmt(cell.value) : '-') + '</td>';
+                    }).join('');
+                    return '<tr class="' + (rowClass || '') + '"><th scope="row">' + escapeHtml(label) + '</th>' + bodyCells + '</tr>';
+                };
+                const sumRows = function(items) {
+                    const total = emptyCells();
+                    items.forEach(function(item) {
+                        byDay.forEach(function(day) {
+                            const source = item.cells.get(day.date);
+                            const target = total.get(day.date);
+                            target.qty += source ? source.qty : 0;
+                            target.value += source ? source.value : 0;
+                        });
+                    });
+                    return total;
+                };
+                const sortedBrands = Array.from(brands.values()).sort(function(a, b) {
+                    return b.total - a.total || a.label.localeCompare(b.label, 'id');
+                });
+                const brandRows = sortedBrands.map(function(brand) {
+                    return dataRow(brand.label, brand.cells, 'daily-sales-brand');
+                }).join('');
+                const sortedCategories = Array.from(categories.values()).sort(function(a, b) {
+                    return a.label.localeCompare(b.label, 'id');
+                });
+                const sectionRow = function(label, cells) {
+                    const totals = byDay.map(function(day) {
+                        const cell = cells.get(day.date) || {qty: 0, value: 0};
+                        const selected = day.date === selectedDate ? ' class="is-selected"' : '';
+                        return '<td' + selected + '>' + (cell.qty ? fmt(cell.qty) : '-') + '</td><td' + selected + '>' +
+                            (cell.value ? fmt(cell.value) : '-') + '</td>';
+                    }).join('');
+                    return '<tr class="daily-sales-section"><th scope="row">' + escapeHtml(label) + '</th>' + totals + '</tr>';
+                };
+                return '<div class="daily-sales-pivot-wrap" role="region" aria-label="Penjualan harian per kategori dan brand" tabindex="0"><table class="daily-sales-pivot">' +
+                    '<thead><tr><th class="daily-sales-label" rowspan="4">Kategori / Brand</th>' + monthHeader + '</tr>' +
+                    '<tr>' + weekdayHeader + '</tr><tr>' + dateHeader + '</tr><tr>' + metricHeader + '</tr></thead><tbody>' +
+                    sectionRow('ALL CATEGORY', sumRows(sortedCategories.concat(sortedBrands))) +
+                    (sortedCategories.length
+                        ? sortedCategories.map(function(category) {
+                            return dataRow(category.label, category.cells, 'daily-sales-category');
+                        }).join('')
+                        : '<tr><td class="daily-sales-empty" colspan="' + (1 + byDay.length * 2) + '">Tidak ada transaksi kategori lain pada periode ini.</td></tr>') +
+                    sectionRow('BY BRAND', sumRows(sortedBrands)) +
+                    (brandRows || '<tr><td class="daily-sales-empty" colspan="' + (1 + byDay.length * 2) + '">Tidak ada penjualan Device per brand pada periode ini.</td></tr>') +
+                    '</tbody></table></div>';
+            }
             function dailyDetailRows(date, view) {
                 const raw = state.raw;
                 const records = (raw && raw.records) || [];
@@ -65129,15 +65859,15 @@
                 let body;
                 let selectedDay = null;
                 if (!byDay.length) {
-                    body = dailyChartSVG(byDay);
+                    body = renderDailyTable(byDay);
                 } else {
                     const bestDay = byDay.reduce( (a, b) => b.value > a.value ? b : a, byDay[0]);
                     const totalValue = byDay.reduce( (a, x) => a + x.value, 0);
                     const avgValue = totalValue / byDay.length;
                     const selectedDate = (state.dailySelectedDate && byDay.some(x => x.date === state.dailySelectedDate)) ? state.dailySelectedDate : bestDay.date;
                     selectedDay = byDay.find(x => x.date === selectedDate) || bestDay;
-                    const summary = '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:4px;font-size:11.5px;color:var(--muted);">' + '<span>🏆 <b style="color:var(--text-strong);">Penjualan terbesar:</b> ' + formatDateLabelLong(bestDay.date) + ' &middot; <span style="color:var(--green);font-weight:800;">' + fmt(bestDay.value) + '</span></span>' + '<span style="color:var(--muted-2);">&middot; Klik batang / titik pada grafik untuk lihat detail tanggal lain</span>' + '</div>';
-                    body = summary + dailyChartSVG(byDay, selectedDay.date, bestDay.date) + renderDailyDetailPanel(byDay, selectedDay, bestDay, avgValue) + '<div class="cmp-data" style="display:none" data-cmp="' + encodeURIComponent(JSON.stringify(byDay.map(function(x) {
+                    const summary = '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:4px;font-size:11.5px;color:var(--muted);">' + '<span>🏆 <b style="color:var(--text-strong);">Penjualan terbesar:</b> ' + formatDateLabelLong(bestDay.date) + ' &middot; <span style="color:var(--green);font-weight:800;">' + fmt(bestDay.value) + '</span></span>' + '<span style="color:var(--muted-2);">&middot; Klik baris tanggal untuk melihat ringkasan hari tersebut</span>' + '</div>';
+                    body = summary + renderDailyTable(byDay, selectedDay.date, bestDay.date, d.filtered) + renderDailyDetailPanel(byDay, selectedDay, bestDay, avgValue) + '<div class="cmp-data" style="display:none" data-cmp="' + encodeURIComponent(JSON.stringify(byDay.map(function(x) {
                         return {
                             d: x.date,
                             v: x.value,
@@ -65150,7 +65880,7 @@
                     return record[0] === selectedDay.date && (!state.selectedStore || record[1] === state.selectedStore);
                 }));
                 const detailButton = '<button class="pv-btn cap-hide" onclick="openDailyDetail()"' + (hasDetailData ? '' : ' disabled') + '>📊 Details</button>';
-                return '<div class="card' + (collapsed ? ' collapsed' : '') + '" style="margin-bottom:10px;">' + sectionTitleWithToggle(key, 'Daily Sales (Value &amp; Jumlah Transaksi)', detailButton) + collapsibleBody(key, body + renderGroupPies(d)) + '</div>' + renderDailyDetailPopup(selectedDay);
+                return '<div class="card' + (collapsed ? ' collapsed' : '') + '" style="margin-bottom:10px;">' + sectionTitleWithToggle(key, 'Daily Sales (Value &amp; Jumlah Transaksi)', detailButton) + collapsibleBody(key, body) + '</div>' + renderDailyDetailPopup(selectedDay);
             }
 
             // Rincian "Tipe Terjual" untuk satu brand - tabel gelap: TIPE TERJUAL | QTY | VALUE, diurutkan
