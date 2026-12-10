@@ -39287,10 +39287,10 @@
 
             .yoy-store-grid-head,.yoy-store-row {
                 display: grid;
-                grid-template-columns: minmax(220px,2.3fr) repeat(4,minmax(100px,1fr)) minmax(76px,.7fr);
+                grid-template-columns: minmax(200px,2fr) repeat(5,minmax(96px,1fr)) minmax(76px,.7fr);
                 gap: 10px;
                 align-items: center;
-                min-width: 880px;
+                min-width: 1040px;
             }
 
             .yoy-store-grid-head {
@@ -39354,7 +39354,7 @@
 
             .yoy-compare-values {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(3,minmax(0,1fr));
                 gap: 8px;
                 margin-top: 7px;
             }
@@ -60482,20 +60482,15 @@
                     ytdHistory: scopedYtdHistory
                 }) : raw;
                 let trend = computeMonthlyTrend(trendRaw, allRecords);
-                const yoyByStore = (state.rawFull && state.rawFull.yoyByStore) || {};
-                if (trend && !chainFilterOn() && stores.length) {
-                    const viewYear = Number((state.dateTo || raw.date_max).slice(0, 4));
-                    const yoySummary = summarizeYoyByStore(stores, yoyByStore, viewYear);
+                if (trend) {
+                    const yoySummary = summarizeYoyRows(yoyStoreDetailRows());
                     trend = Object.assign({}, trend, {
                         yoyCoverage: {
-                            available: yoySummary.available,
-                            total: yoySummary.total
-                        }
+                            available: yoySummary.comparableCount,
+                            total: yoySummary.rowCount
+                        },
+                        yoy: yoySummary.yoy
                     });
-                    if (yoySummary.yoy !== null)
-                        trend = Object.assign({}, trend, {
-                            yoy: yoySummary.yoy
-                        });
                 }
 
                 /* ---- Growth vs bulan lalu per Kategori & per Brand (Device) ----
@@ -60613,24 +60608,6 @@
    Histori bulan-bulan lalu diambil dari sheet "Riwayat Bulanan"; YoY per toko memakai sheet "YOY" bila terisi.
    Bulan berjalan (bulan terakhir yang ada transaksinya di Master Data) dihitung live
    dari seluruh transaksi bulan itu, lalu digabung dengan histori untuk perbandingan. */
-            function summarizeYoyByStore(stores, yoyByStore, year) {
-                const values = stores.map(function(store) {
-                    const storeValues = yoyByStore[store.site_desc];
-                    return storeValues && Number.isFinite(Number(storeValues[year])) && Number.isFinite(Number(storeValues[year - 1]))
-                        ? [Number(storeValues[year]), Number(storeValues[year - 1])]
-                        : null;
-                }).filter(Boolean);
-                const currentTotal = values.reduce((sum, pair) => sum + pair[0], 0);
-                const previousTotal = values.reduce((sum, pair) => sum + pair[1], 0);
-                const deltaTotal = currentTotal - previousTotal;
-                return {
-                    available: values.length,
-                    total: stores.length,
-                    delta: deltaTotal,
-                    yoy: previousTotal > 0 ? deltaTotal / previousTotal * 100 : null
-                };
-            }
-
             function computeMonthlyTrend(raw, allRecords) {
                 if (!raw || allRecords.length === 0)
                     return null;
@@ -61372,13 +61349,56 @@
                         return {name: name, years: rawFull.yoyByStore[name]};
                     });
                 const currentYear = Number((state.dateTo || rawFull.date_max || todayISO()).slice(0, 4));
+                const previousYear = currentYear - 1;
+                const currentMonthKey = (state.dateTo || rawFull.date_max || todayISO()).slice(0, 7);
+                const storeNameByCode = new Map();
+                const knownStoreNames = new Map();
+                (rawFull.stores || []).forEach(function(store) {
+                    const canonicalName = canonStoreName(store.site_desc);
+                    const codeKey = storeSiteCodeKey(store.site_code);
+                    if (codeKey)
+                        storeNameByCode.set(codeKey, canonicalName);
+                    knownStoreNames.set(canonicalName, canonicalName);
+                });
+                source.forEach(function(detail) {
+                    const canonicalName = canonStoreName(detail.name);
+                    const codeKey = storeSiteCodeKey(detail.siteCode);
+                    if (codeKey)
+                        storeNameByCode.set(codeKey, canonicalName);
+                    knownStoreNames.set(canonicalName, canonicalName);
+                });
+                const currentMonthByStore = new Map();
+                let currentMonthLastDate = '';
+                (rawFull.records || []).forEach(function(record) {
+                    const recordDate = String(record[0] || '');
+                    const recordMonth = recordDate.slice(0, 7);
+                    if (recordMonth !== currentMonthKey ||
+                        recordDate > (state.dateTo || rawFull.date_max || '9999-12-31'))
+                        return;
+                    if (recordMonth === currentMonthKey && recordDate > currentMonthLastDate)
+                        currentMonthLastDate = recordDate;
+                    const recordStore = String(record[1] == null ? '' : record[1]).trim();
+                    const canonicalName = storeNameByCode.get(storeSiteCodeKey(recordStore)) ||
+                        knownStoreNames.get(canonStoreName(recordStore));
+                    if (!canonicalName)
+                        return;
+                    const amount = Number(record[5]) || 0;
+                    currentMonthByStore.set(canonicalName, (currentMonthByStore.get(canonicalName) || 0) + amount);
+                });
+                const runningDays = currentMonthLastDate ? Number(currentMonthLastDate.slice(8, 10)) : 0;
+                const monthDays = daysInMonth(currentMonthKey + '-01');
                 return source.map(function(detail) {
                     const name = detail.name || '';
                     const canonicalName = canonStoreName(name);
                     const years = detail.years || (rawFull.yoyByStore || {})[canonicalName] || {};
-                    const currentValue = Object.prototype.hasOwnProperty.call(years, currentYear) ? Number(years[currentYear]) : null;
-                    const previousValue = Object.prototype.hasOwnProperty.call(years, currentYear - 1) ? Number(years[currentYear - 1]) : null;
-                    const hasComparableValues = Number.isFinite(currentValue) && Number.isFinite(previousValue);
+                    const currentValue = currentMonthByStore.has(canonicalName) ? currentMonthByStore.get(canonicalName) : null;
+                    const estimateValue = currentValue !== null && runningDays > 0
+                        ? currentValue / runningDays * monthDays
+                        : null;
+                    const previousValue = Object.prototype.hasOwnProperty.call(years, previousYear)
+                        ? Number(years[previousYear])
+                        : null;
+                    const hasComparableValues = Number.isFinite(estimateValue) && Number.isFinite(previousValue);
                     const explicitStatus = String(detail.status || '').trim().toLowerCase();
                     const status = /tutup|closed|inactive|non[\s_-]*aktif/.test(explicitStatus)
                         ? 'Tutup'
@@ -61393,13 +61413,24 @@
                         area: detail.area || '',
                         channel: String(channel).trim().toUpperCase() || 'LAINNYA',
                         status: status,
-                        currentValue: Number.isFinite(currentValue) ? currentValue : null,
+                        currentValue: currentValue,
+                        estimateValue: Number.isFinite(estimateValue) ? estimateValue : null,
                         previousValue: Number.isFinite(previousValue) ? previousValue : null,
-                        deltaValue: hasComparableValues ? currentValue - previousValue : null,
+                        deltaValue: hasComparableValues ? estimateValue - previousValue : null,
                         yoy: hasComparableValues && previousValue > 0
-                            ? (currentValue - previousValue) / previousValue * 100
+                            ? (estimateValue - previousValue) / previousValue * 100
                             : null
                     };
+                }).filter(function(row) {
+                    if (state.selectedArea && String(row.area || '').trim() !== String(state.selectedArea).trim())
+                        return false;
+                    if (state.selectedTsh && String(row.tsh || '').trim() !== String(state.selectedTsh).trim())
+                        return false;
+                    if (chainFilterOn() && state.selectedChains.indexOf(row.channel) === -1)
+                        return false;
+                    if (state.selectedStore && canonStoreName(row.name) !== canonStoreName(state.selectedStore))
+                        return false;
+                    return true;
                 }).sort(function(a, b) {
                     if (a.yoy === null && b.yoy !== null)
                         return 1;
@@ -61416,6 +61447,7 @@
                 return '<div class="yoy-store-row"><div class="yoy-store-name">' + escapeHtml(row.name) + (meta ? '<div class="yoy-store-meta">' + meta + '</div>' : '') + '</div>' +
                     '<div class="yoy-store-value">' + (row.previousValue === null ? '-' : 'Rp ' + fmt(row.previousValue)) + '</div>' +
                     '<div class="yoy-store-value">' + (row.currentValue === null ? '-' : 'Rp ' + fmt(row.currentValue)) + '</div>' +
+                    '<div class="yoy-store-value">' + (row.estimateValue === null ? '-' : 'Rp ' + fmt(row.estimateValue)) + '</div>' +
                     '<div class="yoy-store-value">' + yoySignedAmountSpan(row.deltaValue) + '</div>' +
                     '<div class="yoy-store-value">' + yoySignedPctSpan(row.yoy) + '</div>' +
                     '<span class="yoy-store-status ' + statusClass + '">' + row.status + '</span></div>';
@@ -61433,15 +61465,17 @@
                 return '<span style="color:' + (value >= 0 ? 'var(--green)' : 'var(--red)') + ';font-weight:800;">' + (value > 0 ? '+' : '') + fmtPct(value) + '</span>';
             }
             function summarizeYoyRows(rows) {
-                const comparable = rows.filter(row => Number.isFinite(row.previousValue) && Number.isFinite(row.currentValue));
+                const comparable = rows.filter(row => Number.isFinite(row.previousValue) && Number.isFinite(row.estimateValue));
                 const previousTotal = comparable.reduce((sum, row) => sum + row.previousValue, 0);
                 const currentTotal = comparable.reduce((sum, row) => sum + row.currentValue, 0);
-                const deltaTotal = currentTotal - previousTotal;
+                const estimateTotal = comparable.reduce((sum, row) => sum + row.estimateValue, 0);
+                const deltaTotal = estimateTotal - previousTotal;
                 return {
                     rowCount: rows.length,
                     comparableCount: comparable.length,
                     previousTotal: previousTotal,
                     currentTotal: currentTotal,
+                    estimateTotal: estimateTotal,
                     deltaTotal: deltaTotal,
                     yoy: previousTotal > 0 ? deltaTotal / previousTotal * 100 : null
                 };
@@ -61450,9 +61484,10 @@
                 if (!rows.length)
                     return '';
                 const summary = summarizeYoyRows(rows);
-                return '<div class="yoy-store-row yoy-store-total"><div class="yoy-store-name">GRAND TOTAL<div class="yoy-store-meta">Growth memakai ' + summary.comparableCount + ' dari ' + summary.rowCount + ' toko yang memiliki data untuk kedua tahun</div></div>' +
+                return '<div class="yoy-store-row yoy-store-total"><div class="yoy-store-name">GRAND TOTAL<div class="yoy-store-meta">Growth membandingkan EST bulan ini dengan bulan yang sama tahun sebelumnya (' + summary.comparableCount + ' dari ' + summary.rowCount + ' toko)</div></div>' +
                     '<div class="yoy-store-value">Rp ' + fmt(summary.previousTotal) + '</div>' +
                     '<div class="yoy-store-value">Rp ' + fmt(summary.currentTotal) + '</div>' +
+                    '<div class="yoy-store-value">Rp ' + fmt(summary.estimateTotal) + '</div>' +
                     '<div class="yoy-store-value">' + yoySignedAmountSpan(summary.deltaTotal) + '</div>' +
                     '<div class="yoy-store-value">' + yoySignedPctSpan(summary.yoy) + '</div>' +
                     '<span class="yoy-store-status total">TOTAL</span></div>';
@@ -61465,7 +61500,8 @@
                 const summary = summarizeYoyRows(rows);
                 return '<div class="yoy-compare-card"><div class="yoy-compare-name">' + label + '</div>' +
                     '<div class="yoy-compare-values"><div class="yoy-compare-year">' + (currentYear - 1) + '<strong>Rp ' + fmt(summary.previousTotal) + '</strong></div>' +
-                    '<div class="yoy-compare-year">' + escapeHtml(yoyYearLabel(currentYear)) + '<strong>Rp ' + fmt(summary.currentTotal) + '</strong></div></div>' +
+                    '<div class="yoy-compare-year">' + currentYear + ' MTD<strong>Rp ' + fmt(summary.currentTotal) + '</strong></div>' +
+                    '<div class="yoy-compare-year">EST ' + currentYear + '<strong>Rp ' + fmt(summary.estimateTotal) + '</strong></div></div>' +
                     '<div class="yoy-compare-growth"><span>Selisih</span>' + yoySignedAmountSpan(summary.deltaTotal) + '</div>' +
                     '<div class="yoy-compare-growth"><span>Growth YoY</span>' + yoySignedPctSpan(summary.yoy) + '</div>' +
                     '<div class="yoy-compare-count">' + summary.comparableCount + ' dari ' + summary.rowCount + ' toko memiliki data di kedua tahun</div></div>';
@@ -61701,7 +61737,7 @@
                     ? '<div class="yoy-channel-filter" role="group" aria-label="Pilih channel YoY">' + channelButtons + '</div>'
                     : '';
                 const years = Number((state.dateTo || (state.rawFull && state.rawFull.date_max) || todayISO()).slice(0, 4));
-                const header = '<div class="yoy-store-grid-head"><span>Nama Toko</span><span>' + (years - 1) + '</span><span>' + escapeHtml(yoyYearLabel(years)) + '</span><span>Selisih</span><span>Growth</span><span>Status</span></div>';
+                const header = '<div class="yoy-store-grid-head"><span>Nama Toko</span><span>' + (years - 1) + '</span><span>' + years + '</span><span>EST ' + years + '</span><span>Selisih</span><span>Growth</span><span>Status</span></div>';
                 const renderGroup = function(groupRows) {
                     return '<div class="yoy-store-grid-wrap">' + header + groupRows.map(renderYoyStoreRow).join('') + '</div>';
                 };
@@ -61722,7 +61758,7 @@
                 content += renderYoyGrandTotal(visibleRows);
                 return '<div class="cat-overlay" onclick="if(event.target===this)closeYoyStoreDetail()"><div class="cat-detail" role="dialog" aria-modal="true" aria-label="Detail YoY per toko" style="max-width:min(1120px,98vw);">' +
                     '<div class="cat-detail-title"><span>📈 YoY &rsaquo; Detail Toko</span><span class="x" onclick="closeYoyStoreDetail()" title="Tutup">✕ Tutup</span></div>' +
-                    '<div class="daily-detail-hint">Daftar dan angka diambil dari sheet YOY. Channel memakai mapping toko; Aktif/Tutup mengikuti daftar toko saat ini. Grand Total dan Growth memakai toko dengan data untuk kedua tahun.</div>' +
+                    '<div class="daily-detail-hint">' + (years - 1) + ' diambil dari sheet YOY kolom F; ' + years + ' MTD dihitung dari transaksi bulan yang sama sampai tanggal data terakhir. EST ' + years + ' = MTD &divide; hari berjalan &times; jumlah hari dalam bulan. Selisih = EST ' + years + ' - ' + (years - 1) + '; Growth = Selisih &divide; ' + (years - 1) + '. Status toko mengikuti daftar toko saat ini.</div>' +
                     '<div class="pv-ctl week-detail-tabs" role="group" aria-label="Filter detail YoY">' + tabs + '</div>' +
                     channelFilter +
                     '<div class="week-detail-summary daily-detail-summary"><div class="kv-tile"><span class="k">Total Toko di YOY</span><span class="v">' + rows.length + '</span></div><div class="kv-tile"><span class="k">Aktif</span><span class="v">' + activeCount + '</span></div><div class="kv-tile"><span class="k">Tutup</span><span class="v">' + closedCount + '</span></div></div>' +
