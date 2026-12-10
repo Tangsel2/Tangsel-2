@@ -39863,6 +39863,95 @@
                 margin-top: 10px;
             }
 
+            .op-ero-provider-tabs {
+                margin: 8px 0;
+            }
+
+            .op-ero-table-wrap {
+                overflow-x: auto;
+            }
+
+            .cat-detail table.op-ero-table {
+                width: 100%;
+                min-width: 1000px;
+                border: 0 !important;
+                border-collapse: separate;
+                border-spacing: 0 3px;
+                background: transparent !important;
+            }
+
+            .cat-detail table.op-ero-table th,
+            .cat-detail table.op-ero-table td {
+                padding: 8px 10px;
+                border: 0 !important;
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .cat-detail table.op-ero-table th {
+                color: var(--muted);
+                font-size: 10px;
+                background: transparent !important;
+            }
+
+            .cat-detail table.op-ero-table th:first-child,
+            .cat-detail table.op-ero-table td:first-child {
+                text-align: left;
+            }
+
+            .cat-detail table.op-ero-table tbody tr:not(.op-ero-table-detail) td {
+                background: var(--sub);
+            }
+
+            .cat-detail table.op-ero-table tbody tr.op-ero-table-store td {
+                font-weight: 700;
+            }
+
+            .cat-detail table.op-ero-table tbody tr.op-ero-table-ero-row td {
+                color: var(--text-strong);
+                font-weight: 700;
+                background: color-mix(in srgb,var(--green) 20%,var(--card)) !important;
+            }
+
+            .cat-detail table.op-ero-table tbody tr:not(.op-ero-table-detail) td:first-child,
+            .cat-detail table.op-ero-table tfoot td:first-child {
+                border-radius: 8px 0 0 8px !important;
+            }
+
+            .cat-detail table.op-ero-table tbody tr:not(.op-ero-table-detail) td:last-child,
+            .cat-detail table.op-ero-table tfoot td:last-child {
+                border-radius: 0 8px 8px 0 !important;
+            }
+
+            .cat-detail table.op-ero-table tfoot td {
+                font-weight: 800;
+                color: var(--text-strong);
+                background: color-mix(in srgb,var(--green) 12%,var(--sub)) !important;
+            }
+
+            .op-ero-table-toggle,
+            .op-ero-table-ero {
+                padding: 0;
+                border: 0;
+                color: inherit;
+                background: transparent;
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            .op-ero-table-toggle:hover,
+            .op-ero-table-ero:hover {
+                color: var(--green);
+            }
+
+            .cat-detail table.op-ero-table tr.op-ero-table-detail td {
+                padding: 4px 0 8px;
+                text-align: left;
+                white-space: normal;
+                background: transparent !important;
+            }
+
             .op-ero-store-card {
                 padding: 12px;
                 border: 2px solid var(--border);
@@ -52792,6 +52881,7 @@
                 // true = By ERO Repair Contract menampilkan kolom Insentif | false = tampilan standar tanpa insentif
                 catPivotMode: 'rc',
                 // 'rc' = Boltech (Repair Contract) | 'acc' = Aksesoris
+                catPivotOpProvider: 'Indosat',
                 catPivotShowEro: true,
                 // true = tampilkan baris ERO di bawah tiap toko
                 catPivotAccDetail: 'summary',
@@ -55902,6 +55992,17 @@
             }
             function selectCatPivotStore(code) {
                 state.catPivotStore = (state.catPivotStore === code) ? null : code;
+                render();
+            }
+            function setCatPivotOpProvider(provider) {
+                const group = OP_TABLE_GROUPS.find(function(item) {
+                    return item.key === provider;
+                });
+                if (!group)
+                    return;
+                state.catPivotOpProvider = group.key;
+                state.catPivotStore = null;
+                state.catPivotEro = null;
                 render();
             }
             function setCatPivotStyle(st) {
@@ -63775,42 +63876,29 @@
                 function renderOperatorCards() {
                     const targetOverrides = getEffectiveTargets().opStore || {};
                     const daysLeft = categoryPeriodStats(d, 'Operator').daysLeft;
-                    const stats = function(actual, target) {
-                        const comparison = periodPct(target, actual, d);
+                    const provider = OP_TABLE_GROUPS.some(function(group) {
+                        return group.key === state.catPivotOpProvider;
+                    }) ? state.catPivotOpProvider : 'Indosat';
+                    const group = OP_TABLE_GROUPS.find(function(item) {
+                        return item.key === provider;
+                    });
+                    const stats = function(actual, target, previous) {
+                        const comparison = periodPct(target, actual.v, d);
                         return {
                             target: comparison.target,
+                            mtdQty: actual.q,
+                            mtd: actual.v,
                             est: comparison.compareValue,
-                            achievement: comparison.hasTarget ? comparison.pct : null,
-                            shortage: Math.max(comparison.target - comparison.compareValue, 0),
+                            gap: comparison.compareValue - comparison.target,
+                            achievement: comparison.target > 0
+                                ? comparison.compareValue / comparison.target * 100
+                                : null,
                             targetPerDay: comparison.target > 0 && daysLeft > 0
-                                ? Math.max(comparison.target - actual, 0) / daysLeft
-                                : null
+                                ? Math.max(comparison.target - actual.v, 0) / daysLeft
+                                : null,
+                            momGap: previous === null ? null : comparison.compareValue - previous,
+                            momGrowth: previous === null ? null : growthPct(comparison.compareValue, previous)
                         };
-                    };
-                    const metricCard = function(title, values, group) {
-                        const metrics = [
-                            ['Target Value', values.target, false],
-                            ['EST Value', values.est, false],
-                            ['Pencapaian EST / Target', values.achievement, true],
-                            ['Kekurangan', values.shortage, false],
-                            ['Target / hari', values.targetPerDay, false]
-                        ];
-                        const style = group ? ' style="border-top:3px solid ' + group.bg + ';"' : '';
-                        return '<div class="op-ero-metric-card op-ero-brand-card"' + style + '><div class="op-ero-person-name">' + escapeHtml(title) + '</div><div class="op-ero-metrics">' +
-                            metrics.map(function(metric) {
-                                const isAchievement = metric[2] && metric[1] !== null && metric[1] !== undefined;
-                                const achievementColor = isAchievement
-                                    ? metric[1] >= 100 ? 'var(--green)' : metric[1] >= 90 ? 'var(--yellow)' : 'var(--red)'
-                                    : '';
-                                const achievementBackground = isAchievement
-                                    ? metric[1] >= 100 ? 'rgba(74,222,156,.16)' : metric[1] >= 90 ? 'rgba(255,194,77,.18)' : 'rgba(255,122,92,.16)'
-                                    : '';
-                                return '<div><span class="op-ero-metric-label">' + metric[0] + '</span><span class="op-ero-metric-value">' +
-                                    (metric[1] === null || metric[1] === undefined ? '-' : metric[2]
-                                        ? '<span style="display:inline-block;padding:2px 6px;border-radius:6px;color:' + achievementColor +
-                                            ';background:' + achievementBackground + ';">' + fmtPct(metric[1]) + '</span>'
-                                        : 'Rp ' + fmt(metric[1])) + '</span></div>';
-                            }).join('') + '</div></div>';
                     };
                     const getStoreTargets = function(entry) {
                         const result = {};
@@ -63820,57 +63908,179 @@
                         });
                         return result;
                     };
-                    const grandTargets = {};
-                    const grandActuals = {};
-                    OP_TABLE_GROUPS.forEach(function(group) {
-                        grandTargets[group.key] = 0;
-                        grandActuals[group.key] = 0;
+                    const previousByKey = new Map();
+                    const previousByStore = new Map();
+                    const actualByStore = new Map();
+                    const actualByStoreEro = new Map();
+                    const actualErosByStore = new Map();
+                    ((d.filtered) || []).forEach(function(record) {
+                        if (record[2] !== 'Operator' || operatorBrandLabel(record[3]) !== provider)
+                            return;
+                        const storeCode = String(record[1] || '');
+                        const eroName = String(record[6] || '-').trim() || '-';
+                        const qty = Number(record[4]) || 0;
+                        const value = Number(racingOpVal(record)) || 0;
+                        const storeActual = actualByStore.get(storeCode) || {q: 0, v: 0};
+                        storeActual.q += qty;
+                        storeActual.v += value;
+                        actualByStore.set(storeCode, storeActual);
+                        const key = storeCode + '\u0000' + eroName;
+                        const eroActual = actualByStoreEro.get(key) || {q: 0, v: 0};
+                        eroActual.q += qty;
+                        eroActual.v += value;
+                        actualByStoreEro.set(key, eroActual);
+                        const storeEros = actualErosByStore.get(storeCode) || new Set();
+                        storeEros.add(eroName);
+                        actualErosByStore.set(storeCode, storeEros);
                     });
-                    let cards = '';
-                    entries.forEach(function(entry) {
-                        const eroCount = entry.eros.length || 1;
-                        const storeTargets = getStoreTargets(entry);
-                        const expanded = state.catPivotStore === entry.code;
-                        let storeBrandCards = '';
-                        let eroCards = '';
-                        OP_TABLE_GROUPS.forEach(function(group) {
-                            const actual = Number((entry.p.pr[group.key] || {}).v || 0);
-                            grandTargets[group.key] += storeTargets[group.key];
-                            grandActuals[group.key] += actual;
-                            storeBrandCards += metricCard(group.label, stats(actual, storeTargets[group.key]), group);
-                            if (expanded) {
-                                const targetPerEro = storeTargets[group.key] / eroCount;
-                                const eroItems = entry.eros.map(function(ero) {
-                                    const eroActual = Number((ero.p.pr[group.key] || {}).v || 0);
-                                    const values = stats(eroActual, targetPerEro);
-                                    const key = entry.code + '||' + ero.name;
-                                    const selected = state.catPivotEro === key;
-                                    const detail = selected ? eroTypeBoxGen(d, entry.code, entry.name, ero.name, cat) : '';
-                                    return '<div><div class="op-ero-person-card' + (selected ? ' selected' : '') + '" data-key="' + escapeHtml(key) +
-                                        '" onclick="selectCatPivotEro(this.dataset.key)" title="Klik untuk melihat rincian barang ERO ini"><div class="op-ero-person-name">' +
-                                        escapeHtml(ero.name) + '</div>' + metricCard(group.label, values, group) + '</div>' + detail + '</div>';
-                                }).join('');
-                                if (!eroCards)
-                                    eroCards = '<div class="op-ero-brand-grid">';
-                                eroCards += '<div class="op-ero-brand-card"><div class="op-ero-person-name">' + escapeHtml(group.label) +
-                                    ' — Target / ERO</div><div class="op-ero-cards">' + (eroItems || '<div class="cat-hint">Belum ada data ERO.</div>') + '</div></div>';
-                            }
+                    const hasPreviousPeriod = !!(d.growth && d.growth.from && d.growth.to);
+                    if (hasPreviousPeriod) {
+                        ((state.raw && state.raw.records) || []).forEach(function(record) {
+                            if (record[0] < d.growth.from || record[0] > d.growth.to ||
+                                record[2] !== 'Operator' || operatorBrandLabel(record[3]) !== provider)
+                                return;
+                            const store = stores.find(function(item) {
+                                return item.site_code === record[1];
+                            });
+                            if (!store)
+                                return;
+                            const eroName = String(record[6] || '-').trim() || '-';
+                            const key = String(store.site_code) + '\u0000' + eroName;
+                            const value = Number(racingOpVal(record)) || 0;
+                            previousByKey.set(key, (previousByKey.get(key) || 0) + value);
+                            previousByStore.set(String(store.site_code), (previousByStore.get(String(store.site_code)) || 0) + value);
                         });
-                        if (eroCards)
-                            eroCards += '</div>';
-                        const storeKey = String(entry.code || '');
-                        cards += '<section class="op-ero-store-card"><button type="button" class="op-ero-store-title" data-code="' + escapeHtml(storeKey) +
-                            '" onclick="selectCatPivotStore(this.dataset.code)" aria-expanded="' + expanded + '"><span>' + (expanded ? '▾ ' : '▸ ') +
-                            escapeHtml(entry.name) + '</span><span>' + (expanded ? 'Tutup ERO' : 'Lihat ERO (' + entry.eros.length + ')') +
-                            '</span></button><div class="op-ero-brand-grid">' + storeBrandCards + '</div>' +
-                            (expanded ? (eroCards || '<div class="cat-hint">Belum ada data ERO.</div>') : '') + '</section>';
+                    }
+                    const rowMetrics = function(entry, ero, target) {
+                        const storeCode = String(entry.code);
+                        const key = storeCode + '\u0000' + (ero ? ero.name : '');
+                        const actual = ero
+                            ? (actualByStoreEro.get(key) || {q: 0, v: 0})
+                            : (actualByStore.get(storeCode) || {q: 0, v: 0});
+                        const previous = !hasPreviousPeriod
+                            ? null
+                            : (ero
+                                ? previousByKey.get(key) || 0
+                                : previousByStore.get(storeCode) || 0);
+                        return stats(actual, target, previous);
+                    };
+                    const providerEros = function(entry) {
+                        const eros = new Map(entry.eros.map(function(ero) {
+                            return [ero.name, ero];
+                        }));
+                        (actualErosByStore.get(String(entry.code)) || new Set()).forEach(function(name) {
+                            if (!eros.has(name))
+                                eros.set(name, {name: name, p: {pr: {}}});
+                        });
+                        return Array.from(eros.values()).sort(function(a, b) {
+                            const aValue = (actualByStoreEro.get(String(entry.code) + '\u0000' + a.name) || {v: 0}).v;
+                            const bValue = (actualByStoreEro.get(String(entry.code) + '\u0000' + b.name) || {v: 0}).v;
+                            return (bValue - aValue) || a.name.localeCompare(b.name, 'id');
+                        });
+                    };
+                    const moneyCell = function(value, positiveIsGood) {
+                        if (!Number.isFinite(value))
+                            return '<td>-</td>';
+                        const color = value === 0 ? 'var(--muted)' : (positiveIsGood ? value > 0 : value < 0) ? 'var(--green)' : 'var(--red)';
+                        return '<td style="color:' + color + ';font-weight:700;">' + (value > 0 ? '+' : value < 0 ? '-' : '') + 'Rp ' + fmt(Math.abs(value)) + '</td>';
+                    };
+                    const achievementCell = function(value) {
+                        const style = value === null || !Number.isFinite(value)
+                            ? 'color:var(--muted);'
+                            : value < 80
+                                ? 'background:color-mix(in srgb,var(--red) 24%,var(--card)) !important;color:var(--red) !important;'
+                                : value < 100
+                                    ? 'background:color-mix(in srgb,#e3b72f 28%,var(--card)) !important;color:#9a7100 !important;'
+                                    : 'background:color-mix(in srgb,var(--green) 24%,var(--card)) !important;color:var(--green) !important;';
+                        return '<td style="' + style + 'font-weight:800;">' + fmtPct(value) + '</td>';
+                    };
+                    const tableRow = function(label, values, rowClass) {
+                        const gapColor = values.gap >= 0 ? 'var(--green)' : 'var(--red)';
+                        return '<tr' + (rowClass ? ' class="' + rowClass + '"' : '') + '><td class="op-ero-table-name">' + label + '</td>' +
+                            '<td>Rp ' + fmt(values.target) + '</td><td>' + fmt(values.mtdQty) + '</td><td>Rp ' + fmt(values.mtd) + '</td><td>Rp ' + fmt(values.est) + '</td>' +
+                            '<td style="color:' + gapColor + ';font-weight:700;">' + (values.gap > 0 ? '+' : '') + 'Rp ' + fmt(values.gap) + '</td>' +
+                            achievementCell(values.achievement) +
+                            '<td>' + (values.targetPerDay === null ? '-' : 'Rp ' + fmt(values.targetPerDay)) + '</td>' +
+                            moneyCell(values.momGap, true) +
+                            '<td style="color:' + (values.momGrowth === null ? 'var(--muted)' : values.momGrowth >= 0 ? 'var(--green)' : 'var(--red)') + ';font-weight:700;">' +
+                            fmtPct(values.momGrowth) + '</td></tr>';
+                    };
+                    const totals = {
+                        target: 0,
+                        mtdQty: 0,
+                        mtd: 0,
+                        est: 0,
+                        gap: 0,
+                        targetPerDay: 0,
+                        momGap: 0,
+                        previous: 0
+                    };
+                    let comparableCount = 0;
+                    let tableBody = '';
+                    entries.forEach(function(entry) {
+                        const storeTargets = getStoreTargets(entry);
+                        const target = storeTargets[provider];
+                        const expanded = state.catPivotStore === entry.code;
+                        const storeValues = rowMetrics(entry, null, target);
+                        totals.target += storeValues.target;
+                        totals.mtdQty += storeValues.mtdQty;
+                        totals.mtd += storeValues.mtd;
+                        totals.est += storeValues.est;
+                        totals.gap += storeValues.gap;
+                        totals.targetPerDay += storeValues.targetPerDay || 0;
+                        if (storeValues.momGap !== null) {
+                            totals.momGap += storeValues.momGap;
+                            comparableCount++;
+                        }
+                        tableBody += tableRow(
+                            '<button type="button" class="op-ero-table-toggle" data-code="' + escapeHtml(String(entry.code || '')) +
+                                '" onclick="selectCatPivotStore(this.dataset.code)" aria-expanded="' + expanded + '">' +
+                                (expanded ? '▾ ' : '▸ ') + escapeHtml(entry.name) + '</button>',
+                            storeValues,
+                            'op-ero-table-store'
+                        );
+                        if (!expanded)
+                            return;
+                        const eros = providerEros(entry);
+                        const targetPerEro = target / Math.max(eros.length, 1);
+                        eros.forEach(function(ero) {
+                            const eroValues = rowMetrics(entry, ero, targetPerEro);
+                            const key = entry.code + '||' + ero.name;
+                            const selected = state.catPivotEro === key;
+                            const detail = selected ? eroTypeBoxGen(d, entry.code, entry.name, ero.name, cat) : '';
+                            const label = '<button type="button" class="op-ero-table-ero" data-key="' + escapeHtml(key) +
+                                '" onclick="selectCatPivotEro(this.dataset.key)" title="Klik untuk melihat rincian barang ERO ini">' + escapeHtml(ero.name) + '</button>';
+                            tableBody += tableRow(label, eroValues, 'op-ero-table-ero-row');
+                            if (detail)
+                                tableBody += '<tr class="op-ero-table-detail"><td colspan="10">' + detail + '</td></tr>';
+                        });
                     });
-                    const grandTotalCards = OP_TABLE_GROUPS.map(function(group) {
-                        return metricCard(group.label, stats(grandActuals[group.key], grandTargets[group.key]), group);
+                    const totalValues = {
+                        target: totals.target,
+                        mtdQty: totals.mtdQty,
+                        mtd: totals.mtd,
+                        est: totals.est,
+                        gap: totals.gap,
+                        achievement: totals.target > 0 ? totals.est / totals.target * 100 : null,
+                        targetPerDay: totals.targetPerDay,
+                        momGap: hasPreviousPeriod ? totals.momGap : null,
+                        momGrowth: hasPreviousPeriod && comparableCount
+                            ? growthPct(totals.est, totals.est - totals.momGap)
+                            : null
+                    };
+                    const tabs = ['Indosat', 'XL Axiata', 'Telkomsel'].map(function(key) {
+                        const item = OP_TABLE_GROUPS.find(function(candidate) {
+                            return candidate.key === key;
+                        });
+                        return '<button type="button" class="pv-btn' + (provider === key ? ' on' : '') +
+                            '" onclick="setCatPivotOpProvider(\'' + key + '\')">' + escapeHtml(item.label) + '</button>';
                     }).join('');
-                    return '<div class="op-ero-summary">' + grandTotalCards + '</div>' +
-                        '<div class="op-ero-store-list">' + (cards || '<div class="cat-hint">Belum ada data di rentang tanggal terpilih.</div>') + '</div>' +
-                        '<div class="cat-hint x-note" style="margin-top:8px;">Target Value, EST Value, pencapaian EST terhadap target (%), kekurangan, dan target per hari ditampilkan terpisah untuk Indosat, XL, dan Telkomsel. Pilih toko untuk membuka rincian ERO; target tiap brand dibagi rata ke jumlah ERO terdaftar. EST diproyeksikan sampai akhir bulan pada mode Bulan Ini; target per hari dihitung dari kekurangan aktual dibagi sisa hari.</div>';
+                    const table = '<div class="pv-ctl op-ero-provider-tabs" role="tablist" aria-label="Pilih operator">' + tabs + '</div>' +
+                            '<div class="pivot-wrap op-ero-table-wrap"><table class="op-ero-table"><thead><tr><th>Toko / ERO</th><th>Target</th><th>MTD Qty</th><th>MTD</th><th>EST</th><th>GAP</th><th>% EST</th><th>Target / Hari</th><th>GAP MoM</th><th>Growth MoM</th></tr></thead>' +
+                        '<tbody>' + (tableBody || '<tr><td colspan="10" class="cat-hint">Belum ada data di rentang tanggal terpilih.</td></tr>') + '</tbody>' +
+                        '<tfoot>' + tableRow('GRAND TOTAL (' + escapeHtml(group.label) + ')', totalValues, 'op-ero-table-total') + '</tfoot></table></div>' +
+                        '<div class="cat-hint x-note" style="margin-top:8px;">Pilih toko untuk melihat rincian ERO. Target per ERO dibagi rata dari target toko. EST mengikuti mode periode; GAP = EST - Target; Target / Hari = (Target - MTD) dibagi sisa hari; GAP MoM = EST - Value bulan lalu; Growth MoM = GAP MoM ÷ Value bulan lalu.</div>';
+                    return table;
                 }
                 function pctTd(v, dec, scale, bold) {
                     if (v === null || v === undefined || !isFinite(v))
