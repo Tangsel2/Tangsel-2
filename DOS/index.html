@@ -104,6 +104,31 @@ const angka = v => typeof v === 'number' ? v : Number(String(v ?? '').replace(/,
 const aman = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const keyKategori = v => String(v ?? '').trim().replace(/\s+/g,' ').toLocaleLowerCase('id-ID');
 
+function applyDashboardTheme(message){
+  if(!['soft','dark','reference'].includes(message.theme) || !message.variables) return;
+  const root = document.documentElement, variables = message.variables;
+  const map = {
+    '--bg':'bg', '--paper':'card', '--sub':'sub', '--line':'border',
+    '--ink':'text', '--text-strong':'textStrong', '--muted':'muted',
+    '--teal':'green', '--teal-dark':'green', '--red':'red', '--blue':'blue', '--shadow':'shadow'
+  };
+  Object.entries(map).forEach(([property,key]) => {
+    if(typeof variables[key] === 'string' && variables[key]) root.style.setProperty(property, variables[key]);
+  });
+  if(message.colorScheme === 'dark' || message.colorScheme === 'light')
+    root.style.colorScheme = message.colorScheme;
+  if(typeof message.fontFamily === 'string' && message.fontFamily)
+    document.body.style.fontFamily = message.fontFamily;
+  document.body.style.backgroundImage = message.backgroundImage || 'none';
+  document.body.style.backgroundSize = message.backgroundSize || '';
+  document.body.style.backgroundAttachment = message.backgroundAttachment || '';
+}
+
+window.addEventListener('message', event => {
+  if(event.source !== window.parent || !event.data || event.data.type !== 'dashboard-theme') return;
+  applyDashboardTheme(event.data);
+});
+
 function hitung(d, target){
   const {stock, est} = d;
   const dos = stock > 0 && est > 0 ? stock / est * HARI : 0;

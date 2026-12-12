@@ -41540,7 +41540,6 @@
             }
 
             body.user-view .dashboard-header-date-controls .menu-wrap,
-            body.user-view .dashboard-header-date-controls .theme-toggle,
             body.user-view .dashboard-header-date-controls .data-pill {
                 display: none !important;
             }
@@ -44416,7 +44415,6 @@
             body.user-view [onchange*="handleFileUpload"],
             body.user-view [onchange*="payUpload"],
             body.user-view .header-row .menu-wrap,
-            body.user-view .header-row .theme-toggle,
             body.user-view .header-row .data-pill {
                 display: none !important;
             }
@@ -51954,7 +51952,7 @@
             }
 
             /* ============ THEME PERSISTENCE ============ */
-            // Browser storage is a local cache; Supabase shares the selected theme with public visitors.
+            // Each visitor keeps a local theme choice; authenticated admin changes also sync to shared settings.
             const THEME_STORAGE_KEY = 'dashboardDailySalesTheme_v1';
             function loadThemeFromStorage() {
                 try {
@@ -51977,10 +51975,9 @@
                 document.body.style.backgroundImage = prefs.background ? 'linear-gradient(' + overlay + ',' + overlay + '),url("' + prefs.background + '")' : '';
                 document.body.style.backgroundSize = prefs.background ? 'cover' : '';
                 document.body.style.backgroundAttachment = prefs.background ? 'fixed' : '';
+                syncStockMonitoringTheme();
             }
             function setTheme(theme) {
-                if (!requireAdmin())
-                    return;
                 state.theme = ['soft', 'dark', 'reference'].indexOf(theme) >= 0 ? theme : 'dark';
                 try {
                     localStorage.setItem(THEME_STORAGE_KEY, state.theme);
@@ -52278,7 +52275,40 @@
                 frame.title = 'Stock Monitoring';
                 frame.src = 'DOS/index.html';
                 frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#0a1222;';
+                frame.addEventListener('load', syncStockMonitoringTheme);
                 document.body.appendChild(frame);
+            }
+            function syncStockMonitoringTheme() {
+                const frame = document.getElementById('stock-monitoring-frame');
+                if (!frame || !frame.contentWindow)
+                    return;
+                const bodyStyle = getComputedStyle(document.body);
+                const rootStyle = getComputedStyle(document.documentElement);
+                const readVariable = name => bodyStyle.getPropertyValue(name).trim();
+                const variables = {
+                    bg: readVariable('--bg'),
+                    card: readVariable('--card'),
+                    sub: readVariable('--sub'),
+                    border: readVariable('--border'),
+                    text: readVariable('--text'),
+                    textStrong: readVariable('--text-strong'),
+                    muted: readVariable('--muted'),
+                    green: readVariable('--green'),
+                    red: readVariable('--red'),
+                    blue: readVariable('--blue'),
+                    shadow: readVariable('--shadow')
+                };
+                frame.style.backgroundColor = variables.bg || '#0a1222';
+                frame.contentWindow.postMessage({
+                    type: 'dashboard-theme',
+                    theme: state.theme,
+                    variables: variables,
+                    fontFamily: bodyStyle.fontFamily,
+                    backgroundImage: document.body.style.backgroundImage,
+                    backgroundSize: document.body.style.backgroundSize,
+                    backgroundAttachment: document.body.style.backgroundAttachment,
+                    colorScheme: rootStyle.colorScheme
+                }, '*');
             }
             window.addEventListener('message', function(event) {
                 const frame = document.getElementById('stock-monitoring-frame');
