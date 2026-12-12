@@ -71,7 +71,7 @@ td.lv2{padding-left:52px}
       <h1>Daily Of Stock MultiBrand</h1>
       <p class="muted">Template TS2 · Sheet Stock</p>
     </div>
-    <a class="button button-outline" href="../index.html">← Kembali ke Dashboard</a>
+    <a class="button button-outline" id="back-dashboard" href="../index.html">← Kembali ke Dashboard</a>
   </header>
   <div class="bar filter-bar panel">
     <button class="button mode on" data-m="brand">By Brand</button>
@@ -167,13 +167,7 @@ function bacaBaris(rows){
   }).filter(d => d.tipe && !/\bPO\b|PRE[- ]?ORDER/i.test(d.tipe) && (d.stock || d.est || d.sales));
 }
 
-function muat(buffer){
-  const wb = XLSX.read(buffer);
-  const nama = wb.SheetNames.find(n => n.trim().toLowerCase() === 'stock');
-  if (!nama) throw new Error('Sheet "Stock" tidak ditemukan.');
-  const rows = XLSX.utils.sheet_to_json(wb.Sheets[nama], {header:1, defval:''});
-  const hasil = bacaTransaksi(rows);
-  if (!hasil || !hasil.length) throw new Error('Sheet "Stock" kosong atau format kolomnya tidak sesuai.');
+function pasangData(hasil){
   data = hasil; filterKode = 0; buka.clear();
   isiPilihan('tsh','Semua TSH', data);
   isiPilihan('lob','Semua LOB', data);
@@ -183,15 +177,94 @@ function muat(buffer){
   tampil();
 }
 
+function muat(buffer){
+  const wb = XLSX.read(buffer);
+  const nama = wb.SheetNames.find(n => n.trim().toLowerCase() === 'stock');
+  if (!nama) throw new Error('Sheet "Stock" tidak ditemukan.');
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[nama], {header:1, defval:''});
+  const hasil = bacaTransaksi(rows);
+  if (!hasil || !hasil.length) throw new Error('Sheet "Stock" kosong atau format kolomnya tidak sesuai.');
+  pasangData(hasil);
+  return hasil;
+}
+
+const STOCK_CACHE_DB = 'reportts2-stock-monitoring';
+const STOCK_CACHE_STORE = 'cache';
+const STOCK_CACHE_KEY = 'template-stock-v1';
+
+function bukaCacheStock(){
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open(STOCK_CACHE_DB, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore(STOCK_CACHE_STORE);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Gagal membuka cache lokal.'));
+    request.onblocked = () => reject(new Error('Cache lokal sedang diblokir.'));
+  });
+}
+
+async function bacaCacheStock(){
+  const db = await bukaCacheStock();
+  return new Promise((resolve,reject) => {
+    const transaction = db.transaction(STOCK_CACHE_STORE, 'readonly');
+    const request = transaction.objectStore(STOCK_CACHE_STORE).get(STOCK_CACHE_KEY);
+    request.onsuccess = () => { db.close(); resolve(request.result || null); };
+    request.onerror = () => { db.close(); reject(request.error || new Error('Gagal membaca cache lokal.')); };
+    transaction.onabort = () => { db.close(); reject(transaction.error || new Error('Pembacaan cache lokal dibatalkan.')); };
+  });
+}
+
+async function simpanCacheStock(value){
+  const db = await bukaCacheStock();
+  return new Promise((resolve,reject) => {
+    const transaction = db.transaction(STOCK_CACHE_STORE, 'readwrite');
+    transaction.objectStore(STOCK_CACHE_STORE).put(value, STOCK_CACHE_KEY);
+    transaction.oncomplete = () => { db.close(); resolve(); };
+    transaction.onerror = () => { db.close(); reject(transaction.error || new Error('Gagal menyimpan cache lokal.')); };
+    transaction.onabort = () => { db.close(); reject(transaction.error || new Error('Penyimpanan cache lokal dibatalkan.')); };
+  });
+}
+
+async function sidikJariWorkbook(buffer){
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2,'0')).join('');
+}
+
 async function muatTemplate(){
-  $('info').textContent = 'Memuat data dari Template TS2, sheet Stock...';
+  let cache = null;
   try {
-    const response = await fetch('../TEMPLATE%20TS2%20xlsx.xlsx', {cache:'no-store'});
+    cache = await bacaCacheStock();
+    if (cache && Array.isArray(cache.records) && cache.records.length && typeof cache.fingerprint === 'string') {
+      cache.records.keterangan = cache.keterangan || '';
+      pasangData(cache.records);
+      $('info').textContent = `Data cache lokal ditampilkan; memeriksa pembaruan... ${cache.keterangan || ''}`;
+    } else {
+      cache = null;
+      $('info').textContent = 'Memuat data dari Template TS2, sheet Stock...';
+    }
+  } catch (error) {
+    console.warn('Tidak dapat membaca cache Stock Monitoring:', error);
+    $('info').textContent = 'Memuat data dari Template TS2, sheet Stock...';
+  }
+  try {
+    const response = await fetch('../TEMPLATE%20TS2%20xlsx.xlsx', {cache:cache ? 'no-cache' : 'no-store'});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    muat(await response.arrayBuffer());
+    const buffer = await response.arrayBuffer();
+    const fingerprint = await sidikJariWorkbook(buffer);
+    if (cache && cache.fingerprint === fingerprint) {
+      $('info').textContent = `Data Template TS2 · sheet Stock. Data terbaru dari cache lokal. ${cache.keterangan || ''}`;
+      return;
+    }
+    const hasil = muat(buffer);
+    try {
+      await simpanCacheStock({fingerprint, records:hasil.map(d => ({...d})), keterangan:hasil.keterangan || '', savedAt:Date.now()});
+    } catch (error) {
+      console.warn('Tidak dapat menyimpan cache Stock Monitoring:', error);
+    }
   } catch (error) {
     console.error('Gagal memuat Template TS2 sheet Stock:', error);
-    $('info').textContent = `Gagal memuat data dari Template TS2, sheet Stock. ${error.message}`;
+    $('info').textContent = cache
+      ? `Pembaruan gagal; data cache tetap ditampilkan. ${error.message}`
+      : `Gagal memuat data dari Template TS2, sheet Stock. ${error.message}`;
   }
 }
 
@@ -417,6 +490,20 @@ $('target').oninput = tampil;
 $('cards').onclick = e => { const c = e.target.closest('.card'); if (!c) return; const k = +c.dataset.k; filterKode = filterKode === k ? 0 : k; tampil(); };
 $('body').onclick = e => { const r = e.target.closest('tr.brand'); if (!r) return; const b = r.dataset.b; buka.has(b) ? buka.delete(b) : buka.add(b); tampil(); };
 $('head').onclick = e => { const k = e.target.dataset.k; if (!k) return; urut = {k, a: urut.k === k ? -urut.a : 1}; tampil(); };
+$('back-dashboard').onclick = e => {
+  const target = new URL('../index.html', location.href);
+  const previous = document.referrer ? new URL(document.referrer) : null;
+  if(window.parent !== window){
+    e.preventDefault();
+    window.parent.postMessage({type:'close-stock-monitoring'}, '*');
+    return;
+  }
+  if(previous && previous.origin === target.origin && previous.pathname === target.pathname){
+    e.preventDefault();
+    if(history.length > 1) history.back();
+    else location.assign(target.href);
+  }
+};
 muatTemplate();
 </script>
 </body>

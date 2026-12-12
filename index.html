@@ -41658,6 +41658,39 @@
                 text-align: center;
             }
 
+            .cat-main-table-wrap {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scrollbar-width: thin;
+            }
+
+            .cat-main-tbl {
+                width: 100%;
+                min-width: 760px;
+                table-layout: fixed;
+            }
+
+            .cat-main-tbl th,
+            .cat-main-tbl td {
+                padding: 6px 8px;
+                white-space: nowrap;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .cat-main-tbl th:first-child,
+            .cat-main-tbl td:first-child {
+                width: 120px;
+            }
+
+            .cat-table-scroll-hint {
+                margin-top: 5px;
+                color: var(--muted);
+                font-size: 10px;
+                text-align: right;
+            }
+
             .cat-main-tbl thead th:nth-child(1) {
                 text-align: left;
             }
@@ -52236,6 +52269,22 @@
                 document.documentElement.lang = uiLanguage;
                 render();
             }
+            function openStockMonitoring(event) {
+                event.preventDefault();
+                if (document.getElementById('stock-monitoring-frame'))
+                    return;
+                const frame = document.createElement('iframe');
+                frame.id = 'stock-monitoring-frame';
+                frame.title = 'Stock Monitoring';
+                frame.src = 'DOS/index.html';
+                frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#0a1222;';
+                document.body.appendChild(frame);
+            }
+            window.addEventListener('message', function(event) {
+                const frame = document.getElementById('stock-monitoring-frame');
+                if (frame && event.source === frame.contentWindow && event.data && event.data.type === 'close-stock-monitoring')
+                    frame.remove();
+            });
             function renderNavigation() {
                 const account = state.adminAuthenticated
                     ? '<span style="font-size:11px;font-weight:800;color:var(--green);padding:0 6px;">ADMIN</span><button class="btn" onclick="logoutAdmin()">Keluar Admin</button>'
@@ -52245,7 +52294,7 @@
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
                 const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
-                const dosLink = '<a class="btn" href="DOS/index.html" style="text-decoration:none">Stock Monitoring</a>';
+                const dosLink = '<a class="btn" href="DOS/index.html" onclick="openStockMonitoring(event)" style="text-decoration:none">Stock Monitoring</a>';
                 return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + pptLink + dosLink + displaySettings + languageControl + account + '</div>';
             }
             function renderAdminLoginModal() {
@@ -62225,7 +62274,7 @@
                 }
                 const key = 'category';
                 const collapsed = !!state.collapsed[key];
-                const body = '<div class="cat-grid">' + cards + '</div>' + '<table class="cat-main-tbl"><thead>' + theadHtml + '</thead><tbody>' + rows + '</tbody></table>' + growthCaption(d) + renderCategoryDetail(d) + renderCategoryPivot(d) + renderCategoryTop(d) + renderCategoryOperator(d);
+                const body = '<div class="cat-grid">' + cards + '</div>' + '<div class="cat-main-table-wrap" role="region" aria-label="Category achievement table; scroll horizontally to see all columns" tabindex="0"><table class="cat-main-tbl"><thead>' + theadHtml + '</thead><tbody>' + rows + '</tbody></table></div>' + '<div class="cat-table-scroll-hint">↔ Scroll horizontally to see all columns</div>' + growthCaption(d) + renderCategoryDetail(d) + renderCategoryPivot(d) + renderCategoryTop(d) + renderCategoryOperator(d);
                 return '<div class="card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, 'PENCAPAIAN BY KATEGORI', catMetricToggle()) + collapsibleBody(key, body) + '</div>';
             }
 
