@@ -52244,10 +52244,9 @@
                     ? '<button class="btn' + (state.displaySettingsOpen ? ' active' : '') + '" onclick="toggleDisplaySettings()">⚙ Tampilan</button>'
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
-                const reportsLink = '<a class="btn" href="Report years/" style="text-decoration:none">Report Years</a>';
                 const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
                 const dosLink = '<a class="btn" href="DOS/index.html" style="text-decoration:none">Stock Monitoring</a>';
-                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + reportsLink + pptLink + dosLink + displaySettings + languageControl + account + '</div>';
+                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + pptLink + dosLink + displaySettings + languageControl + account + '</div>';
             }
             function renderAdminLoginModal() {
                 if (!state.adminLoginOpen)
@@ -70694,7 +70693,7 @@
                 const d = computeDerived();
                 if (state.page === 'promo')
                     return renderPromoPage();
-                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderStockCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d) + renderWeeklyDetail();
+                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d) + renderWeeklyDetail();
             }
 
             /* ============ DOWNLOAD SLIDE SEBAGAI GAMBAR (PNG) ============ */
