@@ -54,10 +54,14 @@ td.l{text-align:left}
 .stock-location-name{white-space:normal;overflow-wrap:anywhere}
 .stock-location-qty{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .stock-location-empty{grid-column:1/-1}
-.rotation-suggestions{display:grid;gap:4px;min-width:190px;white-space:normal}
-.rotation-suggestion{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--sub);line-height:1.35;white-space:normal}
+.rotation-suggestions,.rotation-qty-list{display:grid;gap:4px;white-space:normal}
+.rotation-suggestions{min-width:190px}
+.rotation-qty-list{min-width:88px}
+.rotation-suggestion,.rotation-qty-item{display:flex;align-items:center;min-height:28px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--sub);line-height:1.35;white-space:normal}
 .rotation-action{min-width:0;overflow-wrap:anywhere;text-align:left}
-.rotation-qty{flex:none;padding:1px 5px;border-radius:4px;background:rgb(34 199 138 / 12%);color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rotation-qty-column{vertical-align:top;text-align:right;font-variant-numeric:tabular-nums}
+.rotation-qty-item{justify-content:flex-end}
+.rotation-qty{padding:1px 5px;border-radius:4px;background:rgb(34 199 138 / 12%);color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
 .brand td{background:var(--sub);font-weight:700;cursor:pointer}
 td.anak{padding-left:30px}
 .brand td.r1,.r1{background:rgb(34 199 138 / 12%);color:var(--teal)}
@@ -416,16 +420,25 @@ function saranRotasi(t, sumber=data){
 const pendek = n => n.replace(/^ERAFONE\s*(AND MORE|& MORE)?\s*/i, '') || n;
 const formatQty = n => new Intl.NumberFormat('id-ID', {maximumFractionDigits:1}).format(n);
 
+function daftarSaranRotasi(pasangan, toko=$('toko').value){
+  return (pasangan || []).filter(p => !toko || p.dari === toko || p.ke === toko).map(p => ({
+    action: !toko ? `${pendek(p.dari)} → ${pendek(p.ke)}`
+      : p.dari === toko ? `Kirim ke ${pendek(p.ke)}` : `Ambil dari ${pendek(p.dari)}`,
+    qty: p.qty
+  }));
+}
+
 function teksSaran(pasangan){
-  const toko = $('toko').value;
-  const baris = (pasangan || []).filter(p => !toko || p.dari === toko || p.ke === toko).map(p =>
-    ({
-      action: !toko ? `${pendek(p.dari)} → ${pendek(p.ke)}`
-        : p.dari === toko ? `Kirim ke ${pendek(p.ke)}` : `Ambil dari ${pendek(p.dari)}`,
-      qty: p.qty
-    }));
+  const baris = daftarSaranRotasi(pasangan);
   return baris.length
-    ? `<div class="rotation-suggestions">${baris.map(item => `<div class="rotation-suggestion"><span class="rotation-action">${aman(item.action)}</span><strong class="rotation-qty">Qty ${formatQty(item.qty)}</strong></div>`).join('')}</div>`
+    ? `<div class="rotation-suggestions">${baris.map(item => `<div class="rotation-suggestion"><span class="rotation-action">${aman(item.action)}</span></div>`).join('')}</div>`
+    : '-';
+}
+
+function teksQtySaran(pasangan){
+  const baris = daftarSaranRotasi(pasangan);
+  return baris.length
+    ? `<div class="rotation-qty-list">${baris.map(item => `<div class="rotation-qty-item"><strong class="rotation-qty">${formatQty(item.qty)}</strong></div>`).join('')}</div>`
     : '-';
 }
 
@@ -441,21 +454,18 @@ function downloadSemuaToko(){
     String(d.tipe || '').toLowerCase().includes(query)
   );
   const saran = saranRotasi(target, sumber);
-  const rows = sumber.map(d => {
+  const rows = sumber.flatMap(d => {
     const hasil = hitung(d, target);
-    if(filterKode && hasil.kode !== filterKode) return null;
-    const rekomendasi = (saran.get(d.tsh + '|' + d.tipe) || [])
-      .filter(p => p.dari === d.toko || p.ke === d.toko)
-      .map(p => p.dari === d.toko
-        ? `Kirim ke ${pendek(p.ke)} · Qty ${formatQty(p.qty)}`
-        : `Ambil dari ${pendek(p.dari)} · Qty ${formatQty(p.qty)}`)
-      .join(' | ') || '-';
-    return [
+    if(filterKode && hasil.kode !== filterKode) return [];
+    const rekomendasi = daftarSaranRotasi(saran.get(d.tsh + '|' + d.tipe), d.toko);
+    const pasangan = rekomendasi.length ? rekomendasi : [{action:'-', qty:null}];
+    return pasangan.map(item => [
       d.toko, d.tsh, d.lob, d.category, d.brand, d.tipe,
       bulat(d.sales), d.stock, bulat(d.est), teksDos(hasil), LABEL[hasil.kode],
-      hasil.ideal, bulat(hasil.rotasi), hasil.sim, rekomendasi
-    ];
-  }).filter(Boolean).sort((a,b) =>
+      hasil.ideal, bulat(hasil.rotasi), hasil.sim, item.action,
+      item.qty == null ? '-' : formatQty(item.qty)
+    ]);
+  }).sort((a,b) =>
     String(a[0]).localeCompare(String(b[0])) ||
     String(a[4]).localeCompare(String(b[4])) ||
     String(a[5]).localeCompare(String(b[5]))
@@ -465,10 +475,10 @@ function downloadSemuaToko(){
     return;
   }
 
-  const headers = ['Toko','TSH','LOB','Category','Brand','Tipe','Sales','Stock','Est Sales','DoS','Remarks','Qty Ideal','Qty Rotation','DoS Simulation','Suggest Store Rotasi'];
+  const headers = ['Toko','TSH','LOB','Category','Brand','Tipe','Sales','Stock','Est Sales','DoS','Remarks','Qty Ideal','Qty Rotation','DoS Simulation','Suggest Store Rotasi','Qty Rotasi'];
   const sheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
   sheet['!autofilter'] = {ref: sheet['!ref']};
-  sheet['!cols'] = [28,14,18,18,18,38,12,12,12,10,34,12,14,16,42].map(wch => ({wch}));
+  sheet['!cols'] = [28,14,18,18,18,38,12,12,12,10,34,12,14,16,42,12].map(wch => ({wch}));
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, sheet, 'DOS Semua Toko');
   const tanggal = new Date().toISOString().slice(0,10);
@@ -522,16 +532,18 @@ function tampil(){
     return `<div class="card ${filterKode===k?'on':''}" data-k="${k}"><div class="donut" style="background:conic-gradient(${WARNA[k]} ${p}%,#e5eeee 0)"><span>${p}%</span></div>
       <div><small>${LABEL[k]}</small><b>${s.length} SKU</b><small>${k===5?'Stock':k>2?'Rotasi keluar':'Perlu kirim'}: ${bulat(qty)} unit</small></div></div>`;
   }).join('');
-  $('head').innerHTML = '<tr>' + KOLOM.map(([k,n]) => `<th data-k="${k}">${n}${urut.k===k ? (urut.a>0?' ▲':' ▼') : ''}</th>`).join('') + (cari ? '<th>Stock Aktual per Toko</th>' : '') + (mode === 'tsh' || $('toko').value ? '<th>Suggest Store Rotasi</th>' : '') + '</tr>';
-  const saran = mode === 'tsh' || $('toko').value ? saranRotasi(angka($('target').value) || 35) : null;
+  const showSaran = mode === 'tsh' || $('toko').value;
+  $('head').innerHTML = '<tr>' + KOLOM.map(([k,n]) => `<th data-k="${k}">${n}${urut.k===k ? (urut.a>0?' ▲':' ▼') : ''}</th>`).join('') + (cari ? '<th>Stock Aktual per Toko</th>' : '') + (showSaran ? '<th>Suggest Store Rotasi</th><th>Qty Rotasi</th>' : '') + '</tr>';
+  const saran = showSaran ? saranRotasi(angka($('target').value) || 35) : null;
   const tshToko = data.find(d => d.toko === $('toko').value)?.tsh;
   const baris = (n, lv, induk) => {
     if (!n.anak) {
       const lokasi = cari ? [...(lokasiStok.get(n.nama) || [])].sort((a,b) => a[0].localeCompare(b[0])).map(([toko,qty]) => `<span class="stock-location-name">${aman(toko)}</span><span class="stock-location-qty">${bulat(qty)}</span>`).join('') || '<span class="stock-location-empty">Tidak ada stock</span>' : '';
-      return `<tr><td class="l lv${lv}">${aman(n.nama)}</td>${sel(n)}${cari ? `<td class="l"><div class="stock-locations">${lokasi}</div></td>` : ''}${saran ? `<td class="l">${teksSaran(saran.get((mode === 'tsh' ? induk.split('|')[1] : tshToko) + '|' + n.nama))}</td>` : ''}</tr>`;
+      const pasangan = saran && saran.get((mode === 'tsh' ? induk.split('|')[1] : tshToko) + '|' + n.nama);
+      return `<tr><td class="l lv${lv}">${aman(n.nama)}</td>${sel(n)}${cari ? `<td class="l"><div class="stock-locations">${lokasi}</div></td>` : ''}${saran ? `<td class="l">${teksSaran(pasangan)}</td><td class="rotation-qty-column">${teksQtySaran(pasangan)}</td>` : ''}</tr>`;
     }
     const id = induk + '|' + n.nama, terbuka = cari || buka.has(id);
-    return `<tr class="brand" data-b="${aman(id)}"><td class="l lv${lv}">${terbuka?'▼':'▶'} ${aman(n.nama)} (${n.anak.length})</td>${sel(n)}${cari ? '<td></td>' : ''}${saran ? `<td class="l">${terbuka ? '' : 'Klik untuk lihat saran'}</td>` : ''}</tr>` +
+    return `<tr class="brand" data-b="${aman(id)}"><td class="l lv${lv}">${terbuka?'▼':'▶'} ${aman(n.nama)} (${n.anak.length})</td>${sel(n)}${cari ? '<td></td>' : ''}${saran ? (terbuka ? '<td></td><td></td>' : '<td class="l" colspan="2">Klik untuk lihat saran</td>') : ''}</tr>` +
       (terbuka ? n.anak.map(a => baris(a, lv+1, id)).join('') : '');
   };
   $('body').innerHTML = akar.map(n => baris(n, 0, mode)).join('');
