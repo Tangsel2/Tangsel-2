@@ -54,6 +54,10 @@ td.l{text-align:left}
 .stock-location-name{white-space:normal;overflow-wrap:anywhere}
 .stock-location-qty{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .stock-location-empty{grid-column:1/-1}
+.rotation-suggestions{display:grid;gap:4px;min-width:190px;white-space:normal}
+.rotation-suggestion{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--sub);line-height:1.35;white-space:normal}
+.rotation-action{min-width:0;overflow-wrap:anywhere;text-align:left}
+.rotation-qty{flex:none;padding:1px 5px;border-radius:4px;background:rgb(34 199 138 / 12%);color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
 .brand td{background:var(--sub);font-weight:700;cursor:pointer}
 td.anak{padding-left:30px}
 .brand td.r1,.r1{background:rgb(34 199 138 / 12%);color:var(--teal)}
@@ -410,13 +414,19 @@ function saranRotasi(t, sumber=data){
 }
 
 const pendek = n => n.replace(/^ERAFONE\s*(AND MORE|& MORE)?\s*/i, '') || n;
+const formatQty = n => new Intl.NumberFormat('id-ID', {maximumFractionDigits:1}).format(n);
 
 function teksSaran(pasangan){
   const toko = $('toko').value;
   const baris = (pasangan || []).filter(p => !toko || p.dari === toko || p.ke === toko).map(p =>
-    !toko ? `${pendek(p.dari)} → ${pendek(p.ke)} (${p.qty})`
-    : p.dari === toko ? `Kirim ke ${pendek(p.ke)} (${p.qty})` : `Ambil dari ${pendek(p.dari)} (${p.qty})`);
-  return baris.length ? baris.map(aman).join('<br>') : '-';
+    ({
+      action: !toko ? `${pendek(p.dari)} → ${pendek(p.ke)}`
+        : p.dari === toko ? `Kirim ke ${pendek(p.ke)}` : `Ambil dari ${pendek(p.dari)}`,
+      qty: p.qty
+    }));
+  return baris.length
+    ? `<div class="rotation-suggestions">${baris.map(item => `<div class="rotation-suggestion"><span class="rotation-action">${aman(item.action)}</span><strong class="rotation-qty">Qty ${formatQty(item.qty)}</strong></div>`).join('')}</div>`
+    : '-';
 }
 
 function downloadSemuaToko(){
@@ -437,9 +447,9 @@ function downloadSemuaToko(){
     const rekomendasi = (saran.get(d.tsh + '|' + d.tipe) || [])
       .filter(p => p.dari === d.toko || p.ke === d.toko)
       .map(p => p.dari === d.toko
-        ? `Kirim ke ${pendek(p.ke)} (${p.qty})`
-        : `Ambil dari ${pendek(p.dari)} (${p.qty})`)
-      .join('; ') || '-';
+        ? `Kirim ke ${pendek(p.ke)} · Qty ${formatQty(p.qty)}`
+        : `Ambil dari ${pendek(p.dari)} · Qty ${formatQty(p.qty)}`)
+      .join(' | ') || '-';
     return [
       d.toko, d.tsh, d.lob, d.category, d.brand, d.tipe,
       bulat(d.sales), d.stock, bulat(d.est), teksDos(hasil), LABEL[hasil.kode],
