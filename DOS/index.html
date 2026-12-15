@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Of Stock MultiBrand</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--ink:#eaf1ff;--muted:#8192ad;--teal:#22c78a;--teal-dark:#22c78a;--line:#1e2d46;--paper:#111d32;--sub:#14223a;--bg:#0a1222;--red:#f16b75;--blue:#4596ff;--shadow:0 6px 18px rgba(0,0,0,.22)}
@@ -88,7 +90,7 @@ td.lv2{padding-left:52px}
     <label class="dc-filter"><input type="checkbox" id="dc"> Termasuk Stock DC</label>
   </div>
   <div class="cards" id="cards"></div>
-  <div id="info">Memuat data dari Template TS2, sheet Stock...</div>
+  <div id="info">Memuat data Stock dari upload Master Data...</div>
   <div class="wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 </main>
 <script>
@@ -96,8 +98,12 @@ const HARI = 365 / 12;
 const LABEL = {1:'1. NEED STOCK', 2:'2. STOCK HABIS, PLEASE RESTOCK', 3:'3. OVER STOCK, ROTASI', 4:'4. PLEASE, JUALAN YUK or ROTASI', 5:'5. ENOUGH STOCK'};
 const WARNA = {1:'#16a34a', 2:'#eab308', 3:'#f87171', 4:'#9c0006', 5:'#0f766e'};
 const KOLOM = [['nama','Nama'],['sales','Sales'],['stock','Stock'],['est','Est Sales'],['dos','DoS'],['kode','Remarks'],['ideal','Qty Ideal'],['rotasi','Qty Rotation'],['sim','DoS Simulation']];
+const STOCK_SUPABASE_CONFIG = window.TS2_SUPABASE_CONFIG || {};
+const MASTER_BUCKET = 'dashboard-files';
 const $ = id => document.getElementById(id);
 let mode = 'brand', data = [], filterKode = 0, urut = {k:'sales', a:-1}, saranTipeAktif = false, indeksSaranTipe = -1;
+let stockSupabaseClient = null, stockSourceVersion = '', stockRefreshTimer = null;
+let stockRefreshInProgress = false, stockRefreshError = '', stockInfoMessage = '';
 const buka = new Set();
 
 const angka = v => typeof v === 'number' ? v : Number(String(v ?? '').replace(/,/g,'').trim()) || 0;
@@ -213,17 +219,79 @@ function muat(buffer){
   return hasil;
 }
 
-async function muatTemplate(){
-  try {
-    const response = await fetch('../TEMPLATE%20TS2%20xlsx.xlsx', {cache:'no-store'});
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const buffer = await response.arrayBuffer();
-    muat(buffer);
-    $('info').textContent = 'Data Template TS2 · sheet Stock.';
-  } catch (error) {
-    console.error('Gagal memuat Template TS2 sheet Stock:', error);
-    $('info').textContent = 'Gagal memuat data dari Template TS2, sheet Stock.';
+function requireStockSupabaseClient(){
+  if(!window.supabase || typeof window.supabase.createClient !== 'function')
+    throw new Error('Library Supabase gagal dimuat.');
+  const {url, anonKey} = STOCK_SUPABASE_CONFIG;
+  if(typeof url !== 'string' || !url.startsWith('https://') ||
+      typeof anonKey !== 'string' || anonKey.length < 20 || anonKey.includes('YOUR_SUPABASE'))
+    throw new Error('Konfigurasi Supabase belum tersedia.');
+  if(!stockSupabaseClient){
+    stockSupabaseClient = window.supabase.createClient(url, anonKey, {
+      auth: {persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}
+    });
   }
+  return stockSupabaseClient;
+}
+
+async function refreshUploadedStock(){
+  if(stockRefreshInProgress) return;
+  stockRefreshInProgress = true;
+  try {
+    const client = requireStockSupabaseClient();
+    const {data: shared, error} = await client
+      .from('dashboard_state')
+      .select('master_file_path,payload,updated_at')
+      .eq('id', 1)
+      .maybeSingle();
+    if(error) throw error;
+    if(!shared || !shared.master_file_path)
+      throw new Error('Belum ada Master Data yang diunggah dari dashboard.');
+
+    const version = shared.payload?.masterFileVersion || shared.updated_at || '';
+    const sourceVersion = `${shared.master_file_path}|${version}`;
+    if(sourceVersion !== stockSourceVersion){
+      const {data: publicFile} = client.storage.from(MASTER_BUCKET).getPublicUrl(shared.master_file_path);
+      const url = new URL(publicFile.publicUrl);
+      url.searchParams.set('v', version || String(Date.now()));
+      const response = await fetch(url.toString(), {cache:'no-store'});
+      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      const loaded = muat(await response.arrayBuffer());
+      stockSourceVersion = sourceVersion;
+      stockInfoMessage = `Data upload Master Data · sheet Stock. ${loaded.keterangan || ''}`;
+    }
+    stockRefreshError = '';
+    if(stockInfoMessage) $('info').textContent = stockInfoMessage;
+  } finally {
+    stockRefreshInProgress = false;
+  }
+}
+
+function showStockRefreshError(error){
+  const message = `Gagal memperbarui Stock Monitoring dari upload Master Data: ${error.message || error}`;
+  if(message !== stockRefreshError){
+    console.error('Gagal memperbarui Stock Monitoring dari Supabase:', error);
+    stockRefreshError = message;
+  }
+  $('info').textContent = message;
+}
+
+async function muatTemplate(){
+  $('info').textContent = 'Memuat data Stock dari upload Master Data...';
+  try {
+    await refreshUploadedStock();
+  } catch (error) {
+    showStockRefreshError(error);
+  }
+  if(stockRefreshTimer) return;
+  stockRefreshTimer = window.setInterval(async () => {
+    if(document.visibilityState === 'hidden') return;
+    try {
+      await refreshUploadedStock();
+    } catch (error) {
+      showStockRefreshError(error);
+    }
+  }, 5000);
 }
 
 function isiPilihan(k, semua, sumber){
