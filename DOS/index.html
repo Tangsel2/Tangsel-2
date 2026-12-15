@@ -71,7 +71,7 @@ td.lv2{padding-left:52px}
     <div class="brand-heading">
       <div class="eyebrow">STOCK MONITORING</div>
       <h1>Daily Of Stock MultiBrand</h1>
-      <p class="muted">Template TS2 · Sheet Stock</p>
+      <p class="muted">Upload Master Data · Sheet Stock</p>
     </div>
     <a class="button button-outline" id="back-dashboard" href="../index.html">← Kembali ke Dashboard</a>
   </header>
@@ -88,6 +88,7 @@ td.lv2{padding-left:52px}
     </div>
     <label>Target DoS <input type="number" id="target" value="35" min="1"></label>
     <label class="dc-filter"><input type="checkbox" id="dc"> Termasuk Stock DC</label>
+    <button class="button button-outline" id="download-dos" type="button" disabled>⬇ Download Semua Toko</button>
   </div>
   <div class="cards" id="cards"></div>
   <div id="info">Memuat data Stock dari upload Master Data...</div>
@@ -205,6 +206,7 @@ function pasangData(hasil){
   isiPilihan('category','Semua Category', data);
   isiToko();
   $('tsh').hidden = data.every(d => !d.tsh);
+  $('download-dos').disabled = !data.length;
   tampil();
 }
 
@@ -382,9 +384,9 @@ const teksDos = d => d.dos === Infinity ? '∞' : Math.round(d.dos);
 const sel = d => `<td>${bulat(d.sales)}</td><td>${d.stock}</td><td>${bulat(d.est)}</td><td>${teksDos(d)}</td><td class="r${d.kode}">${LABEL[d.kode]}</td><td>${d.ideal}</td><td>${bulat(d.rotasi)}</td><td>${d.sim}</td>`;
 
 // Pasangkan toko kelebihan dengan toko yang butuh tipe yang sama, hanya di dalam satu TSH
-function saranRotasi(t){
+function saranRotasi(t, sumber=data){
   const grup = new Map();
-  data.filter(d => !adalahDC(d)).forEach(d => {
+  sumber.filter(d => !adalahDC(d)).forEach(d => {
     const k = d.tsh + '|' + d.tipe;
     grup.has(k) ? grup.get(k).push(d) : grup.set(k, [d]);
   });
@@ -415,6 +417,58 @@ function teksSaran(pasangan){
     !toko ? `${pendek(p.dari)} → ${pendek(p.ke)} (${p.qty})`
     : p.dari === toko ? `Kirim ke ${pendek(p.ke)} (${p.qty})` : `Ambil dari ${pendek(p.dari)} (${p.qty})`);
   return baris.length ? baris.map(aman).join('<br>') : '-';
+}
+
+function downloadSemuaToko(){
+  const target = angka($('target').value) || 35;
+  const tsh = $('tsh').value, lob = $('lob').value, category = $('category').value;
+  const query = $('cari').value.trim().toLowerCase();
+  const sumber = data.filter(d =>
+    ($('dc').checked || !adalahDC(d)) &&
+    (!tsh || d.tsh === tsh) &&
+    (!lob || d.lob === lob) &&
+    (!category || keyKategori(d.category) === category) &&
+    String(d.tipe || '').toLowerCase().includes(query)
+  );
+  const saran = saranRotasi(target, sumber);
+  const rows = sumber.map(d => {
+    const hasil = hitung(d, target);
+    if(filterKode && hasil.kode !== filterKode) return null;
+    const rekomendasi = (saran.get(d.tsh + '|' + d.tipe) || [])
+      .filter(p => p.dari === d.toko || p.ke === d.toko)
+      .map(p => p.dari === d.toko
+        ? `Kirim ke ${pendek(p.ke)} (${p.qty})`
+        : `Ambil dari ${pendek(p.dari)} (${p.qty})`)
+      .join('; ') || '-';
+    return [
+      d.toko, d.tsh, d.lob, d.category, d.brand, d.tipe,
+      bulat(d.sales), d.stock, bulat(d.est), teksDos(hasil), LABEL[hasil.kode],
+      hasil.ideal, bulat(hasil.rotasi), hasil.sim, rekomendasi
+    ];
+  }).filter(Boolean).sort((a,b) =>
+    String(a[0]).localeCompare(String(b[0])) ||
+    String(a[4]).localeCompare(String(b[4])) ||
+    String(a[5]).localeCompare(String(b[5]))
+  );
+  if(!rows.length){
+    $('info').textContent = 'Tidak ada data DOS untuk filter yang dipilih.';
+    return;
+  }
+
+  const headers = ['Toko','TSH','LOB','Category','Brand','Tipe','Sales','Stock','Est Sales','DoS','Remarks','Qty Ideal','Qty Rotation','DoS Simulation','Suggest Store Rotasi'];
+  const sheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+  sheet['!autofilter'] = {ref: sheet['!ref']};
+  sheet['!cols'] = [28,14,18,18,18,38,12,12,12,10,34,12,14,16,42].map(wch => ({wch}));
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, sheet, 'DOS Semua Toko');
+  const tanggal = new Date().toISOString().slice(0,10);
+  try {
+    XLSX.writeFile(workbook, `DOS-Semua-Toko-${tanggal}.xlsx`);
+    $('info').textContent = `Unduhan DOS selesai: ${rows.length} baris untuk semua toko.`;
+  } catch(error) {
+    console.error('Gagal mengunduh hasil DOS:', error);
+    $('info').textContent = 'Gagal membuat unduhan DOS: ' + error.message;
+  }
 }
 
 function sembunyikanSaranTipe(){
@@ -471,7 +525,7 @@ function tampil(){
       (terbuka ? n.anak.map(a => baris(a, lv+1, id)).join('') : '');
   };
   $('body').innerHTML = akar.map(n => baris(n, 0, mode)).join('');
-  $('info').textContent = data.length ? `Data Template TS2 · sheet Stock. ${mode === 'tsh' ? 'Klik nama TSH, lalu brand, untuk melihat tipenya.' : 'Klik nama brand untuk melihat tipenya.'} ${data.keterangan || ''}` : $('info').textContent;
+  $('info').textContent = data.length ? `Data upload Master Data · sheet Stock. ${mode === 'tsh' ? 'Klik nama TSH, lalu brand, untuk melihat tipenya.' : 'Klik nama brand untuk melihat tipenya.'} ${data.keterangan || ''}` : $('info').textContent;
 }
 
 $('tsh').onchange = () => { isiToko(); tampil(); };
@@ -513,6 +567,7 @@ $('type-suggestions').onpointerdown = e => {
   pilihSaranTipe(option.dataset.value);
 };
 $('target').oninput = tampil;
+$('download-dos').onclick = downloadSemuaToko;
 $('cards').onclick = e => { const c = e.target.closest('.card'); if (!c) return; const k = +c.dataset.k; filterKode = filterKode === k ? 0 : k; tampil(); };
 $('body').onclick = e => { const r = e.target.closest('tr.brand'); if (!r) return; const b = r.dataset.b; buka.has(b) ? buka.delete(b) : buka.add(b); tampil(); };
 $('head').onclick = e => { const k = e.target.dataset.k; if (!k) return; urut = {k, a: urut.k === k ? -urut.a : 1}; tampil(); };
