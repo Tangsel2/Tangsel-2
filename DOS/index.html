@@ -460,8 +460,7 @@ function teksQtyStockSaran(pasangan, stokToko){
   return baris.length
     ? `<div class="rotation-qty-list">${baris.map(item => {
       const stokAsal = stokToko.get(item.dari) || 0;
-      const stokTujuan = stokToko.get(item.ke) || 0;
-      return `<div class="rotation-qty-item"><strong class="rotation-qty">${formatQty(stokAsal)} → ${formatQty(stokTujuan)}</strong></div>`;
+      return `<div class="rotation-qty-item"><strong class="rotation-qty">${formatQty(stokAsal)}</strong></div>`;
     }).join('')}</div>`
     : '-';
 }
@@ -490,7 +489,7 @@ function downloadSemuaToko(){
       bulat(d.sales), d.stock, bulat(d.est), teksDos(hasil), LABEL[hasil.kode],
       hasil.ideal, bulat(hasil.rotasi), hasil.sim, item.action,
       item.qty == null ? '-' : formatQty(item.qty),
-      item.qty == null ? '-' : `${formatQty(stokToko.get(item.dari) || 0)} → ${formatQty(stokToko.get(item.ke) || 0)}`
+      item.qty == null ? '-' : formatQty(stokToko.get(item.dari) || 0)
     ]);
   }).sort((a,b) =>
     String(a[0]).localeCompare(String(b[0])) ||
@@ -502,7 +501,7 @@ function downloadSemuaToko(){
     return;
   }
 
-  const headers = ['Toko','TSH','LOB','Category','Brand','Tipe','Sales','Stock','Est Sales','DoS','Remarks','Qty Ideal','Qty Rotation','DoS Simulation','Suggest Store Rotasi','Qty Rotasi','Qty Stock Toko (Asal → Tujuan)'];
+  const headers = ['Toko','TSH','LOB','Category','Brand','Tipe','Sales','Stock','Est Sales','DoS','Remarks','Qty Ideal','Qty Rotation','DoS Simulation','Suggest Store Rotasi','Qty Rotasi','Qty Stock Asal'];
   const sheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
   sheet['!autofilter'] = {ref: sheet['!ref']};
   sheet['!cols'] = [28,14,18,18,18,38,12,12,12,10,34,12,14,16,42,12,25].map(wch => ({wch}));
@@ -560,7 +559,7 @@ function tampil(){
       <div><small>${LABEL[k]}</small><b>${s.length} SKU</b><small>${k===5?'Stock':k>2?'Rotasi keluar':'Perlu kirim'}: ${bulat(qty)} unit</small></div></div>`;
   }).join('');
   const showSaran = mode === 'tsh' || $('toko').value;
-  $('head').innerHTML = '<tr>' + KOLOM.map(([k,n]) => `<th data-k="${k}">${n}${urut.k===k ? (urut.a>0?' ▲':' ▼') : ''}</th>`).join('') + (cari ? '<th>Stock Aktual per Toko</th>' : '') + (showSaran ? '<th>Suggest Store Rotasi</th><th>Qty Rotasi</th><th>Qty Stock Toko (Asal → Tujuan)</th>' : '') + '</tr>';
+  $('head').innerHTML = '<tr>' + KOLOM.map(([k,n]) => `<th data-k="${k}">${n}${urut.k===k ? (urut.a>0?' ▲':' ▼') : ''}</th>`).join('') + (cari ? '<th>Stock Aktual per Toko</th>' : '') + (showSaran ? '<th>Suggest Store Rotasi</th><th>Qty Rotasi</th><th>Qty Stock Asal</th>' : '') + '</tr>';
   const saran = showSaran ? saranRotasi(angka($('target').value) || 35) : null;
   const stokPerTipe = showSaran ? stokTokoPerTipe(data) : null;
   const tshToko = data.find(d => d.toko === $('toko').value)?.tsh;
