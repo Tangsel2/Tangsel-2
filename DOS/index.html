@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Of Stock MultiBrand</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--ink:#eaf1ff;--muted:#8192ad;--teal:#22c78a;--teal-dark:#22c78a;--line:#1e2d46;--paper:#111d32;--sub:#14223a;--bg:#0a1222;--red:#f16b75;--blue:#4596ff;--shadow:0 6px 18px rgba(0,0,0,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.dashboard{width:min(1540px,100%);margin:0 auto;padding:28px clamp(16px,3vw,42px) 20px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
+.brand-heading h1{margin:3px 0 4px;color:var(--teal);font:800 clamp(24px,3vw,34px)/1.16 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
+.eyebrow{color:var(--teal-dark);font-size:10px;font-weight:700;letter-spacing:.13em}
+.muted,.card small{color:var(--muted)}
+.brand-heading p{margin:0;font-size:13px}
+button,input,select{font:inherit}
+input,select{min-height:38px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--sub);color:var(--ink);outline:none}
+input:focus,select:focus,button:focus-visible{border-color:var(--teal);outline:3px solid rgb(34 199 138 / 20%);outline-offset:1px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow)}
+.button{display:inline-flex;min-height:37px;align-items:center;justify-content:center;gap:7px;border-radius:6px;padding:8px 12px;font-weight:700;font-size:12px;text-decoration:none;transition:background .15s,border-color .15s;cursor:pointer}
+.button-outline,.button-quiet{border:1px solid var(--line);background:var(--sub);color:var(--ink)}
+.button-outline:hover,.button-quiet:hover{border-color:var(--blue);background:#192a46}
+.filter-bar{display:flex;align-items:flex-end;gap:13px;flex-wrap:wrap;padding:14px 16px;margin-bottom:16px}
+.filter-bar label{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:600}
+.filter-bar select{min-width:145px}
+.type-search{position:relative;flex:1 1 190px}
+.type-search input{width:100%}
+.type-suggestions{position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;max-height:300px;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow)}
+.type-suggestion{padding:9px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.type-suggestion[aria-selected=true],.type-suggestion:hover{background:var(--sub)}
+.type-suggestion-note,.type-suggestion-empty{padding:8px 10px;color:var(--muted);font-size:11px}
+.filter-bar input[type=number]{width:82px}
+.filter-bar .mode{min-height:37px;border:1px solid var(--line);background:var(--sub);color:var(--ink)}
+.filter-bar .mode.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.filter-bar .dc-filter{display:flex;align-items:center;gap:8px}
+.dc-filter input{min-height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.card{display:flex;gap:12px;align-items:center;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);cursor:pointer}
+.card.on{border-color:var(--teal);box-shadow:0 2px 10px rgb(34 199 138 / 18%)}
+.donut{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut span{width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:12px;font-weight:700}
+.card b{display:block;color:var(--text-strong);font:800 22px Inter,ui-sans-serif,system-ui,sans-serif}
+.wrap{overflow:auto;max-height:70vh;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{position:sticky;top:0;padding:9px 10px;background:var(--sub);color:var(--muted);font-weight:600;cursor:pointer}
+td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}
+td.l{text-align:left}
+.stock-locations{display:grid;grid-template-columns:minmax(220px,1fr) 56px;gap:3px 12px;min-width:320px}
+.stock-location-name{white-space:normal;overflow-wrap:anywhere}
+.stock-location-qty{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.stock-location-empty{grid-column:1/-1}
+.rotation-suggestions,.rotation-qty-list{display:grid;gap:4px;white-space:normal}
+.rotation-suggestions{min-width:190px}
+.rotation-qty-list{min-width:88px}
+.rotation-suggestion,.rotation-qty-item{display:flex;align-items:center;min-height:28px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--sub);line-height:1.35;white-space:normal}
+.rotation-action{min-width:0;overflow-wrap:anywhere;text-align:left}
+.rotation-qty-column{vertical-align:top;text-align:right;font-variant-numeric:tabular-nums}
+.rotation-qty-item{justify-content:flex-end}
+.rotation-qty{padding:1px 5px;border-radius:4px;background:rgb(34 199 138 / 12%);color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.brand td{background:var(--sub);font-weight:700;cursor:pointer}
+td.anak{padding-left:30px}
+.brand td.r1,.r1{background:rgb(34 199 138 / 12%);color:var(--teal)}
+.brand td.r3,.r3{background:rgb(241 107 117 / 12%);color:var(--red)}
+.r4{color:var(--red);font-weight:700}
+td.lv1{padding-left:28px}
+td.lv2{padding-left:52px}
+#info{margin:8px 0 12px;padding:10px 12px;border-left:3px solid var(--teal);color:var(--muted);font-size:12px}
+@media(max-width:650px){.dashboard{padding:19px 13px}.topbar{align-items:flex-start;flex-direction:column}.filter-bar{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px}.filter-bar label,.filter-bar select,.filter-bar .mode,.type-search{width:100%;min-width:0}.filter-bar .dc-filter{grid-column:1/-1}.wrap{max-height:65vh}}
+</style>
+</head>
+<body>
+<main class="dashboard">
+  <header class="topbar">
+    <div class="brand-heading">
+      <div class="eyebrow">STOCK MONITORING</div>
+      <h1>Daily Of Stock MultiBrand</h1>
+      <p class="muted">Upload Master Data · Sheet Stock</p>
+    </div>
+    <a class="button button-outline" id="back-dashboard" href="../index.html">← Kembali ke Dashboard</a>
+  </header>
+  <div class="bar filter-bar panel">
+    <button class="button mode on" data-m="brand">By Brand</button>
+    <button class="button mode" data-m="tsh">By TSH</button>
+    <label>TSH <select id="tsh"></select></label>
+    <label>LOB <select id="lob"></select></label>
+    <label>Toko <select id="toko"></select></label>
+    <label>Category <select id="category"></select></label>
+    <div class="type-search">
+      <input id="cari" placeholder="Cari tipe..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="type-suggestions">
+      <div id="type-suggestions" class="type-suggestions" role="listbox" hidden></div>
+    </div>
+    <label>Target DoS <input type="number" id="target" value="35" min="1"></label>
+    <label class="dc-filter"><input type="checkbox" id="dc"> Termasuk Stock DC</label>
+    <button class="button button-outline" id="download-dos" type="button" disabled>⬇ Download Semua Toko</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div id="info">Memuat data Stock dari upload Master Data...</div>
+  <div class="wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+</main>
+<script>
+const HARI = 365 / 12;
+const LABEL = {1:'1. NEED STOCK', 2:'2. STOCK HABIS, PLEASE RESTOCK', 3:'3. OVER STOCK, ROTASI', 4:'4. PLEASE, JUALAN YUK or ROTASI', 5:'5. ENOUGH STOCK'};
+const WARNA = {1:'#16a34a', 2:'#eab308', 3:'#f87171', 4:'#9c0006', 5:'#0f766e'};
+const KOLOM = [['nama','Nama'],['sales','Sales'],['stock','Stock'],['est','Est Sales'],['dos','DoS'],['kode','Remarks'],['ideal','Qty Ideal'],['rotasi','Qty Rotation'],['sim','DoS Simulation']];
+const STOCK_SUPABASE_CONFIG = window.TS2_SUPABASE_CONFIG || {};
+const MASTER_BUCKET = 'dashboard-files';
+const $ = id => document.getElementById(id);
+let mode = 'brand', data = [], filterKode = 0, urut = {k:'sales', a:-1}, saranTipeAktif = false, indeksSaranTipe = -1;
+let stockSupabaseClient = null, stockSourceVersion = '', stockRefreshTimer = null;
+let stockRefreshInProgress = false, stockRefreshError = '', stockInfoMessage = '';
+const buka = new Set();
+
+const angka = v => typeof v === 'number' ? v : Number(String(v ?? '').replace(/,/g,'').trim()) || 0;
+const aman = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const keyKategori = v => String(v ?? '').trim().replace(/\s+/g,' ').toLocaleLowerCase('id-ID');
+
+function applyDashboardTheme(message){
+  if(!['soft','dark','reference'].includes(message.theme) || !message.variables) return;
+  const root = document.documentElement, variables = message.variables;
+  const map = {
+    '--bg':'bg', '--paper':'card', '--sub':'sub', '--line':'border',
+    '--ink':'text', '--text-strong':'textStrong', '--muted':'muted',
+    '--teal':'green', '--teal-dark':'green', '--red':'red', '--blue':'blue', '--shadow':'shadow'
+  };
+  Object.entries(map).forEach(([property,key]) => {
+    if(typeof variables[key] === 'string' && variables[key]) root.style.setProperty(property, variables[key]);
+  });
+  if(message.colorScheme === 'dark' || message.colorScheme === 'light')
+    root.style.colorScheme = message.colorScheme;
+  if(typeof message.fontFamily === 'string' && message.fontFamily)
+    document.body.style.fontFamily = message.fontFamily;
+  document.body.style.backgroundImage = message.backgroundImage || 'none';
+  document.body.style.backgroundSize = message.backgroundSize || '';
+  document.body.style.backgroundAttachment = message.backgroundAttachment || '';
+}
+
+window.addEventListener('message', event => {
+  if(event.source !== window.parent || !event.data || event.data.type !== 'dashboard-theme') return;
+  applyDashboardTheme(event.data);
+});
+
+function hitung(d, target){
+  const {stock, est} = d;
+  const dos = stock > 0 && est > 0 ? stock / est * HARI : 0;
+  const ideal = stock > 0 ? Math.round(est * target / HARI) : 0;
+  const rotasi = stock > 0 ? ideal - stock : Math.round(est);
+  const kode = stock <= 0 ? 2 : est <= 0 ? 4 : rotasi > 0 ? 1 : rotasi < 0 ? 3 : 5;
+  const sim = stock > 0 && est > 0 ? target : 0;
+  return {...d, dos, kode, ideal, rotasi, sim};
+}
+
+// Format transaksi: satu baris per artikel, kolom Month = "Stock" untuk stok, selain itu penjualan
+function bacaTransaksi(rows){
+  const head = (rows[0] || []).map(c => String(c).trim().toLowerCase());
+  const ix = {kode:head.indexOf('article_code'), tipe:head.indexOf('article_description'), brand:head.indexOf('brand_name'),
+    toko:head.indexOf('site_desc'), tsh:head.indexOf('tsh'), lob:head.indexOf('lob'), bulan:head.indexOf('month'), tgl:head.indexOf('order_date'), qty:head.indexOf('qty'), category:head.indexOf('category')};
+  if ([ix.tipe, ix.bulan, ix.tgl, ix.qty].some(i => i < 0)) return null;
+  const stok = r => /^sto[ck]k?$/i.test(String(r[ix.bulan]).trim());
+  const tanggal = r => typeof r[ix.tgl] === 'number' ? new Date(Math.round((r[ix.tgl] - 25569) * 864e5)) : new Date(NaN);
+  const isi = rows.slice(1).filter(r => String(r[ix.tipe]).trim() && !/\bPO\b|PRE[- ]?ORDER/i.test(r[ix.tipe]));
+  const akhirMs = isi.reduce((max, r) => {
+    if (stok(r)) return max;
+    const waktu = tanggal(r).getTime();
+    return Number.isFinite(waktu) ? Math.max(max, waktu) : max;
+  }, 0);
+  const akhir = new Date(akhirMs);
+  const hari = akhir.getUTCDate(), jumlahHari = new Date(Date.UTC(akhir.getUTCFullYear(), akhir.getUTCMonth()+1, 0)).getUTCDate();
+  const bulanIni = r => tanggal(r).getUTCMonth() === akhir.getUTCMonth() && tanggal(r).getUTCFullYear() === akhir.getUTCFullYear();
+  const nama = new Map(), hasil = new Map();
+  for (const r of isi){
+    if (!stok(r) && !bulanIni(r)) continue;
+    const kode = String(r[ix.kode] || r[ix.tipe]).trim(), toko = String(r[ix.toko] ?? '').trim();
+    if (!nama.has(kode)) nama.set(kode, String(r[ix.tipe]).trim());
+    const d = hasil.get(toko+'|'+kode) || {tsh:String(r[ix.tsh] ?? '').trim(), lob:String(r[ix.lob] ?? '').trim(), toko, tipe:nama.get(kode), brand:String(r[ix.brand] || nama.get(kode).split(/\s+/)[0]).trim().toUpperCase(), category:String(r[ix.category] ?? '').trim(), sales:0, stock:0, est:0};
+    if (!d.category) d.category = String(r[ix.category] ?? '').trim();
+    d[stok(r) ? 'stock' : 'sales'] += angka(r[ix.qty]);
+    hasil.set(toko+'|'+kode, d);
+  }
+  const list = [...hasil.values()].filter(d => d.sales || d.stock);
+  list.forEach(d => d.est = Math.round(Math.max(0, d.sales) / hari * jumlahHari));
+  list.keterangan = `Sales tanggal 1-${hari} (${akhir.toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'})}), Est Sales = Sales / ${hari} x ${jumlahHari}.`;
+  return list;
+}
+
+function bacaBaris(rows){
+  const h = rows.findIndex((r,i) => i < 20 && r.some(c => /^stock|^stok/i.test(String(c).trim())) && r.some(c => /type|tipe/i.test(String(c))));
+  if (h < 0) return null;
+  const head = rows[h].map(c => String(c).trim().toLowerCase());
+  const cari = re => head.findIndex(x => re.test(x));
+  const bulan = /^(jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z]*( ?\d{2,4})?$/;
+  let iSales = -1;
+  head.forEach((x,i) => { if (bulan.test(x)) iSales = i; });
+  const ix = {tsh:cari(/^tsh/), toko:cari(/^desc|toko|store/), tipe:cari(/type 2|tipe 2/), brand:cari(/^brand|^merk|^merek/), stock:cari(/^stock|^stok/), est:cari(/^est/)};
+  if (ix.tipe < 0) ix.tipe = cari(/type|tipe/);
+  if (iSales < 0 && ix.est < 0) return null;
+  return rows.slice(h+1).map(r => {
+    const sales = angka(r[iSales >= 0 ? iSales : ix.est]);
+    const tipe = String(r[ix.tipe] ?? '').trim();
+    const brand = (String(r[ix.brand] ?? '').trim() || tipe.split(/\s+/)[0]).toUpperCase();
+    return {brand, tsh:String(r[ix.tsh] ?? '').trim(), toko:String(r[ix.toko] ?? '').trim(), tipe,
+      sales, stock:angka(r[ix.stock]), est: ix.est >= 0 ? angka(r[ix.est]) : sales};
+  }).filter(d => d.tipe && !/\bPO\b|PRE[- ]?ORDER/i.test(d.tipe) && (d.stock || d.est || d.sales));
+}
+
+function pasangData(hasil){
+  data = hasil; filterKode = 0; buka.clear();
+  isiPilihan('tsh','Semua TSH', data);
+  isiPilihan('lob','Semua LOB', data);
+  isiPilihan('category','Semua Category', data);
+  isiToko();
+  $('tsh').hidden = data.every(d => !d.tsh);
+  $('download-dos').disabled = !data.length;
+  tampil();
+}
+
+function muat(buffer){
+  const wb = XLSX.read(buffer);
+  const nama = wb.SheetNames.find(n => n.trim().toLowerCase() === 'stock');
+  if (!nama) throw new Error('Sheet "Stock" tidak ditemukan.');
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[nama], {header:1, defval:''});
+  const hasil = bacaTransaksi(rows);
+  if (!hasil || !hasil.length) throw new Error('Sheet "Stock" kosong atau format kolomnya tidak sesuai.');
+  pasangData(hasil);
+  return hasil;
+}
+
+function requireStockSupabaseClient(){
+  if(!window.supabase || typeof window.supabase.createClient !== 'function')
+    throw new Error('Library Supabase gagal dimuat.');
+  const {url, anonKey} = STOCK_SUPABASE_CONFIG;
+  if(typeof url !== 'string' || !url.startsWith('https://') ||
+      typeof anonKey !== 'string' || anonKey.length < 20 || anonKey.includes('YOUR_SUPABASE'))
+    throw new Error('Konfigurasi Supabase belum tersedia.');
+  if(!stockSupabaseClient){
+    stockSupabaseClient = window.supabase.createClient(url, anonKey, {
+      auth: {persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}
+    });
+  }
+  return stockSupabaseClient;
+}
+
+async function refreshUploadedStock(){
+  if(stockRefreshInProgress) return;
+  stockRefreshInProgress = true;
+  try {
+    const client = requireStockSupabaseClient();
+    const {data: shared, error} = await client
+      .from('dashboard_state')
+      .select('master_file_path,payload,updated_at')
+      .eq('id', 1)
+      .maybeSingle();
+    if(error) throw error;
+    if(!shared || !shared.master_file_path)
+      throw new Error('Belum ada Master Data yang diunggah dari dashboard.');
+
+    const version = shared.payload?.masterFileVersion || shared.updated_at || '';
+    const sourceVersion = `${shared.master_file_path}|${version}`;
+    if(sourceVersion !== stockSourceVersion){
+      const {data: publicFile} = client.storage.from(MASTER_BUCKET).getPublicUrl(shared.master_file_path);
+      const url = new URL(publicFile.publicUrl);
+      url.searchParams.set('v', version || String(Date.now()));
+      const response = await fetch(url.toString(), {cache:'no-store'});
+      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      const loaded = muat(await response.arrayBuffer());
+      stockSourceVersion = sourceVersion;
+      stockInfoMessage = `Data upload Master Data · sheet Stock. ${loaded.keterangan || ''}`;
+    }
+    stockRefreshError = '';
+    if(stockInfoMessage) $('info').textContent = stockInfoMessage;
+  } finally {
+    stockRefreshInProgress = false;
+  }
+}
+
+function showStockRefreshError(error){
+  const message = `Gagal memperbarui Stock Monitoring dari upload Master Data: ${error.message || error}`;
+  if(message !== stockRefreshError){
+    console.error('Gagal memperbarui Stock Monitoring dari Supabase:', error);
+    stockRefreshError = message;
+  }
+  $('info').textContent = message;
+}
+
+async function muatTemplate(){
+  $('info').textContent = 'Memuat data Stock dari upload Master Data...';
+  try {
+    await refreshUploadedStock();
+  } catch (error) {
+    showStockRefreshError(error);
+  }
+  if(stockRefreshTimer) return;
+  stockRefreshTimer = window.setInterval(async () => {
+    if(document.visibilityState === 'hidden') return;
+    try {
+      await refreshUploadedStock();
+    } catch (error) {
+      showStockRefreshError(error);
+    }
+  }, 5000);
+}
+
+function isiPilihan(k, semua, sumber){
+  const lama = $(k).value;
+  if(k === 'category'){
+    const kategori = new Map();
+    sumber.forEach(d => {
+      const value = String(d[k] ?? '').trim(), key = keyKategori(value);
+      if(key && !kategori.has(key)) kategori.set(key, key === 'device' ? 'Device' : value);
+    });
+    const list = [...kategori].sort((a,b) => a[1].localeCompare(b[1]));
+    $(k).innerHTML = `<option value="">${semua}</option>` + list.map(([key,value]) => `<option value="${aman(key)}">${aman(value)}</option>`).join('');
+    $(k).value = kategori.has(keyKategori(lama)) ? keyKategori(lama) : '';
+    return;
+  }
+  const list = [...new Set(sumber.map(d => d[k]).filter(v => v != null && String(v).trim()))].sort();
+  $(k).innerHTML = `<option value="">${semua}</option>` + list.map(v => `<option value="${aman(v)}">${aman(v)}</option>`).join('');
+  $(k).value = list.includes(lama) ? lama : '';
+}
+
+// daftar toko mengikuti TSH yang dipilih
+function isiToko(){
+  const toko = $('toko').value;
+  $('toko').innerHTML = '<option value=""></option>';
+  $('toko').value = '';
+  const sumber = terpilih();
+  $('toko').innerHTML = `<option value="${aman(toko)}"></option>`;
+  $('toko').value = toko;
+  isiPilihan('toko', 'Semua Toko', sumber);
+}
+
+function gabung(rows, kunci){
+  const m = new Map();
+  for (const d of rows){
+    const g = m.get(d[kunci]) || {nama:d[kunci], brand:d.brand, sales:0, stock:0, est:0};
+    g.sales += d.sales; g.stock += d.stock; g.est += d.est;
+    m.set(d[kunci], g);
+  }
+  return [...m.values()];
+}
+
+function banding(a,b){
+  const x = a[urut.k], y = b[urut.k];
+  return (typeof x === 'string' ? x.localeCompare(y) : (x === y ? 0 : x > y ? 1 : -1)) * urut.a;
+}
+
+const adalahDC = d => /\bDC\b/i.test(d.tsh);
+
+function terpilih(){
+  const tsh = $('tsh').value, lob = $('lob').value, toko = $('toko').value, category = $('category').value;
+  return data.filter(d => ($('dc').checked || adalahDC({tsh}) || !adalahDC(d)) && (!tsh || d.tsh === tsh) && (!lob || d.lob === lob) && (!toko || d.toko === toko) && (!category || keyKategori(d.category) === category));
+}
+
+// Susun bertingkat, mis. TSH > Brand > Tipe. Total grup dihitung dari tipe di bawahnya.
+function pohon(rows, level, t){
+  const [kunci, ...sisa] = level;
+  if (!sisa.length) return gabung(rows, kunci).map(d => hitung(d, t)).filter(d => !filterKode || d.kode === filterKode).sort(banding);
+  const grup = new Map();
+  rows.forEach(r => grup.has(r[kunci]) ? grup.get(r[kunci]).push(r) : grup.set(r[kunci], [r]));
+  return [...grup].map(([nama, isi]) => {
+    const anak = pohon(isi, sisa, t);
+    const daun = anak.flatMap(a => a.daun || [a]);
+    const jumlah = k => daun.reduce((n,d) => n + d[k], 0);
+    return {...hitung({nama, sales:jumlah('sales'), stock:jumlah('stock'), est:jumlah('est')}, t), anak, daun};
+  }).filter(g => g.daun.length).sort(banding);
+}
+
+function susun(){
+  const t = angka($('target').value) || 35, q = $('cari').value.toLowerCase();
+  const rows = terpilih().filter(d => d.tipe.toLowerCase().includes(q));
+  const tipeCocok = q ? [...new Set(rows.map(d => d.tipe))].sort((a,b) => a.localeCompare(b)) : [];
+  const lokasiStok = new Map();
+  if(q) rows.forEach(d => {
+    if(d.stock <= 0) return;
+    const lokasi = lokasiStok.get(d.tipe) || new Map(), toko = d.toko || 'Lokasi tidak tercantum';
+    lokasi.set(toko, (lokasi.get(toko) || 0) + d.stock);
+    lokasiStok.set(d.tipe, lokasi);
+  });
+  const level = mode === 'tsh' ? ['tsh','brand','tipe'] : ['brand','tipe'];
+  // kartu menghitung tipe sesuai tampilan: per TSH atau gabungan semua
+  const kelompok = mode === 'tsh' ? [...new Set(rows.map(d => d.tsh))].map(n => rows.filter(d => d.tsh === n)) : [rows];
+  const semua = kelompok.flatMap(k => gabung(k, 'tipe').map(d => hitung(d, t)));
+  return {semua, akar:pohon(rows, level, t), cari:q, lokasiStok, tipeCocok};
+}
+
+const bulat = n => Math.round(n * 10) / 10;
+const teksDos = d => d.dos === Infinity ? '∞' : Math.round(d.dos);
+const sel = d => `<td>${bulat(d.sales)}</td><td>${d.stock}</td><td>${bulat(d.est)}</td><td>${teksDos(d)}</td><td class="r${d.kode}">${LABEL[d.kode]}</td><td>${d.ideal}</td><td>${bulat(d.rotasi)}</td><td>${d.sim}</td>`;
+
+// Pasangkan toko kelebihan dengan toko yang butuh tipe yang sama, hanya di dalam satu TSH
+function saranRotasi(t, sumber=data){
+  const grup = new Map();
+  sumber.filter(d => !adalahDC(d)).forEach(d => {
+    const k = d.tsh + '|' + d.tipe;
+    grup.has(k) ? grup.get(k).push(d) : grup.set(k, [d]);
+  });
+  const hasil = new Map();
+  grup.forEach((isi, k) => {
+    const toko = gabung(isi, 'toko').map(d => hitung(d, t));
+    // penerima: stok habis dulu, lalu kebutuhan terbesar. pengirim: yang belum ada sales dulu, lalu kelebihan terbesar
+    const butuh = toko.filter(d => d.rotasi > 0).sort((a,b) => (b.kode===2) - (a.kode===2) || b.rotasi - a.rotasi);
+    const lebih = toko.filter(d => d.rotasi < 0).sort((a,b) => (b.kode===4) - (a.kode===4) || a.rotasi - b.rotasi).map(d => ({nama:d.nama, sisa:-d.rotasi}));
+    const pasangan = [];
+    for (const p of butuh){
+      let kurang = Math.round(p.rotasi);
+      for (const g of lebih){
+        const qty = Math.min(kurang, g.sisa);
+        if (qty > 0){ pasangan.push({dari:g.nama, ke:p.nama, qty}); g.sisa -= qty; kurang -= qty; }
+      }
+    }
+    if (pasangan.length) hasil.set(k, pasangan);
+  });
+  return hasil;
+}
+
+const pendek = n => n.replace(/^ERAFONE\s*(AND MORE|& MORE)?\s*/i, '') || n;
+const formatQty = n => new Intl.NumberFormat('id-ID', {maximumFractionDigits:1}).format(n);
+
+function daftarSaranRotasi(pasangan, toko=$('toko').value){
+  return (pasangan || []).filter(p => !toko || p.dari === toko || p.ke === toko).map(p => ({
+    dari: p.dari,
+    ke: p.ke,
+    action: !toko ? `${pendek(p.dari)} → ${pendek(p.ke)}`
+      : p.dari === toko ? `Kirim ke ${pendek(p.ke)}` : `Ambil dari ${pendek(p.dari)}`,
+    qty: p.qty
+  }));
+}
+
+function stokTokoPerTipe(sumber){
+  const hasil = new Map();
+  sumber.filter(d => !adalahDC(d)).forEach(d => {
+    const key = d.tsh + '|' + d.tipe;
+    if(!hasil.has(key)) hasil.set(key, new Map());
+    const toko = hasil.get(key);
+    toko.set(d.toko, (toko.get(d.toko) || 0) + d.stock);
+  });
+  return hasil;
+}
+
+function teksSaran(pasangan){
+  const baris = daftarSaranRotasi(pasangan);
+  return baris.length
+    ? `<div class="rotation-suggestions">${baris.map(item => `<div class="rotation-suggestion"><span class="rotation-action">${aman(item.action)}</span></div>`).join('')}</div>`
+    : '-';
+}
+
+function teksQtySaran(pasangan){
+  const baris = daftarSaranRotasi(pasangan);
+  return baris.length
+    ? `<div class="rotation-qty-list">${baris.map(item => `<div class="rotation-qty-item"><strong class="rotation-qty">${formatQty(item.qty)}</strong></div>`).join('')}</div>`
+    : '-';
+}
+
+function teksQtyStockSaran(pasangan, stokToko){
+  const baris = daftarSaranRotasi(pasangan);
+  return baris.length
+    ? `<div class="rotation-qty-list">${baris.map(item => {
+      const stokAsal = stokToko.get(item.dari) || 0;
+      return `<div class="rotation-qty-item"><strong class="rotation-qty">${formatQty(stokAsal)}</strong></div>`;
+    }).join('')}</div>`
+    : '-';
+}
+
+function downloadSemuaToko(){
+  const target = angka($('target').value) || 35;
+  const tsh = $('tsh').value, lob = $('lob').value, category = $('category').value;
+  const query = $('cari').value.trim().toLowerCase();
+  const sumber = data.filter(d =>
+    ($('dc').checked || !adalahDC(d)) &&
+    (!tsh || d.tsh === tsh) &&
+    (!lob || d.lob === lob) &&
+    (!category || keyKategori(d.category) === category) &&
+    String(d.tipe || '').toLowerCase().includes(query)
+  );
+  const saran = saranRotasi(target, sumber);
+  const stokPerTipe = stokTokoPerTipe(sumber);
+  const rows = sumber.flatMap(d => {
+    const hasil = hitung(d, target);
+    if(filterKode && hasil.kode !== filterKode) return [];
+    const rekomendasi = daftarSaranRotasi(saran.get(d.tsh + '|' + d.tipe), d.toko);
+    const pasangan = rekomendasi.length ? rekomendasi : [{action:'-', qty:null}];
+    const stokToko = stokPerTipe.get(d.tsh + '|' + d.tipe) || new Map();
+    return pasangan.map(item => [
+      d.toko, d.tsh, d.lob, d.category, d.brand, d.tipe,
+      bulat(d.sales), d.stock, bulat(d.est), teksDos(hasil), LABEL[hasil.kode],
+      hasil.ideal, bulat(hasil.rotasi), hasil.sim, item.action,
+      item.qty == null ? '-' : formatQty(item.qty),
+      item.qty == null ? '-' : formatQty(stokToko.get(item.dari) || 0)
+    ]);
+  }).sort((a,b) =>
+    String(a[0]).localeCompare(String(b[0])) ||
+    String(a[4]).localeCompare(String(b[4])) ||
+    String(a[5]).localeCompare(String(b[5]))
+  );
+  if(!rows.length){
+    $('info').textContent = 'Tidak ada data DOS untuk filter yang dipilih.';
+    return;
+  }
+
+  const headers = ['Toko','TSH','LOB','Category','Brand','Tipe','Sales','Stock','Est Sales','DoS','Remarks','Qty Ideal','Qty Rotation','DoS Simulation','Suggest Store Rotasi','Qty Rotasi','Qty Stock Asal'];
+  const sheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+  sheet['!autofilter'] = {ref: sheet['!ref']};
+  sheet['!cols'] = [28,14,18,18,18,38,12,12,12,10,34,12,14,16,42,12,25].map(wch => ({wch}));
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, sheet, 'DOS Semua Toko');
+  const tanggal = new Date().toISOString().slice(0,10);
+  try {
+    XLSX.writeFile(workbook, `DOS-Semua-Toko-${tanggal}.xlsx`);
+    $('info').textContent = `Unduhan DOS selesai: ${rows.length} baris untuk semua toko.`;
+  } catch(error) {
+    console.error('Gagal mengunduh hasil DOS:', error);
+    $('info').textContent = 'Gagal membuat unduhan DOS: ' + error.message;
+  }
+}
+
+function sembunyikanSaranTipe(){
+  saranTipeAktif = false;
+  indeksSaranTipe = -1;
+  $('type-suggestions').hidden = true;
+  $('cari').setAttribute('aria-expanded','false');
+  $('cari').removeAttribute('aria-activedescendant');
+}
+
+function tampilkanSaranTipe(tipeCocok){
+  const input = $('cari'), list = $('type-suggestions');
+  if(!saranTipeAktif || !input.value.trim()){
+    list.hidden = true;
+    input.setAttribute('aria-expanded','false');
+    input.removeAttribute('aria-activedescendant');
+    return;
+  }
+  const tampil = tipeCocok.slice(0,10);
+  list.innerHTML = tampil.length
+    ? tampil.map((tipe,i) => `<div id="type-suggestion-${i}" class="type-suggestion" role="option" aria-selected="${i === indeksSaranTipe}" data-value="${aman(tipe)}">${aman(tipe)}</div>`).join('') + (tipeCocok.length > tampil.length ? `<div class="type-suggestion-note">Menampilkan ${tampil.length} dari ${tipeCocok.length} tipe cocok</div>` : '')
+    : '<div class="type-suggestion-empty">Tipe tidak ditemukan</div>';
+  list.hidden = false;
+  input.setAttribute('aria-expanded','true');
+  if(indeksSaranTipe >= 0 && tampil[indeksSaranTipe]) input.setAttribute('aria-activedescendant',`type-suggestion-${indeksSaranTipe}`);
+  else input.removeAttribute('aria-activedescendant');
+}
+
+function pilihSaranTipe(tipe){
+  $('cari').value = tipe;
+  sembunyikanSaranTipe();
+  tampil();
+}
+
+function tampil(){
+  const {semua, akar, cari, lokasiStok, tipeCocok} = susun();
+  tampilkanSaranTipe(tipeCocok);
+  $('cards').innerHTML = [1,2,3,4,5].map(k => {
+    const s = semua.filter(d => d.kode === k), p = semua.length ? Math.round(s.length / semua.length * 100) : 0;
+    const qty = Math.abs(s.reduce((n,d) => n + (k===5 ? d.stock : d.rotasi), 0));
+    return `<div class="card ${filterKode===k?'on':''}" data-k="${k}"><div class="donut" style="background:conic-gradient(${WARNA[k]} ${p}%,#e5eeee 0)"><span>${p}%</span></div>
+      <div><small>${LABEL[k]}</small><b>${s.length} SKU</b><small>${k===5?'Stock':k>2?'Rotasi keluar':'Perlu kirim'}: ${bulat(qty)} unit</small></div></div>`;
+  }).join('');
+  const showSaran = mode === 'tsh' || $('toko').value;
+  $('head').innerHTML = '<tr>' + KOLOM.map(([k,n]) => `<th data-k="${k}">${n}${urut.k===k ? (urut.a>0?' ▲':' ▼') : ''}</th>`).join('') + (cari ? '<th>Stock Aktual per Toko</th>' : '') + (showSaran ? '<th>Suggest Store Rotasi</th><th>Qty Rotasi</th><th>Qty Stock Asal</th>' : '') + '</tr>';
+  const saran = showSaran ? saranRotasi(angka($('target').value) || 35) : null;
+  const stokPerTipe = showSaran ? stokTokoPerTipe(data) : null;
+  const tshToko = data.find(d => d.toko === $('toko').value)?.tsh;
+  const baris = (n, lv, induk) => {
+    if (!n.anak) {
+      const lokasi = cari ? [...(lokasiStok.get(n.nama) || [])].sort((a,b) => a[0].localeCompare(b[0])).map(([toko,qty]) => `<span class="stock-location-name">${aman(toko)}</span><span class="stock-location-qty">${bulat(qty)}</span>`).join('') || '<span class="stock-location-empty">Tidak ada stock</span>' : '';
+      const pasangan = saran && saran.get((mode === 'tsh' ? induk.split('|')[1] : tshToko) + '|' + n.nama);
+      const stokToko = saran && stokPerTipe.get((mode === 'tsh' ? induk.split('|')[1] : tshToko) + '|' + n.nama);
+      return `<tr><td class="l lv${lv}">${aman(n.nama)}</td>${sel(n)}${cari ? `<td class="l"><div class="stock-locations">${lokasi}</div></td>` : ''}${saran ? `<td class="l">${teksSaran(pasangan)}</td><td class="rotation-qty-column">${teksQtySaran(pasangan)}</td><td class="rotation-qty-column">${teksQtyStockSaran(pasangan, stokToko || new Map())}</td>` : ''}</tr>`;
+    }
+    const id = induk + '|' + n.nama, terbuka = cari || buka.has(id);
+    return `<tr class="brand" data-b="${aman(id)}"><td class="l lv${lv}">${terbuka?'▼':'▶'} ${aman(n.nama)} (${n.anak.length})</td>${sel(n)}${cari ? '<td></td>' : ''}${saran ? (terbuka ? '<td></td><td></td><td></td>' : '<td class="l" colspan="3">Klik untuk lihat saran</td>') : ''}</tr>` +
+      (terbuka ? n.anak.map(a => baris(a, lv+1, id)).join('') : '');
+  };
+  $('body').innerHTML = akar.map(n => baris(n, 0, mode)).join('');
+  $('info').textContent = data.length ? `Data upload Master Data · sheet Stock. ${mode === 'tsh' ? 'Klik nama TSH, lalu brand, untuk melihat tipenya.' : 'Klik nama brand untuk melihat tipenya.'} ${data.keterangan || ''}` : $('info').textContent;
+}
+
+$('tsh').onchange = () => { isiToko(); tampil(); };
+['toko','dc'].forEach(id => $(id).onchange = () => { if (id === 'dc') isiToko(); tampil(); });
+$('lob').onchange = () => { isiToko(); tampil(); };
+$('category').onchange = () => { isiToko(); tampil(); };
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => {
+  mode = b.dataset.m;
+  document.querySelectorAll('.mode').forEach(x => x.classList.toggle('on', x === b));
+  tampil();
+});
+$('cari').oninput = () => { saranTipeAktif = !!$('cari').value.trim(); indeksSaranTipe = -1; tampil(); };
+$('cari').onfocus = () => { if($('cari').value.trim()){ saranTipeAktif = true; tampil(); } };
+$('cari').onblur = sembunyikanSaranTipe;
+$('cari').onkeydown = e => {
+  const options = [...$('type-suggestions').querySelectorAll('[role=option]')];
+  if(e.key === 'ArrowDown' && options.length){
+    e.preventDefault();
+    indeksSaranTipe = (indeksSaranTipe + 1) % options.length;
+  } else if(e.key === 'ArrowUp' && options.length){
+    e.preventDefault();
+    indeksSaranTipe = indeksSaranTipe < 0 ? options.length - 1 : (indeksSaranTipe - 1 + options.length) % options.length;
+  } else if(e.key === 'Enter' && indeksSaranTipe >= 0 && options[indeksSaranTipe]){
+    e.preventDefault();
+    pilihSaranTipe(options[indeksSaranTipe].dataset.value);
+    return;
+  } else if(e.key === 'Escape'){
+    sembunyikanSaranTipe();
+    return;
+  } else return;
+  options.forEach((option,i) => option.setAttribute('aria-selected',String(i === indeksSaranTipe)));
+  $('cari').setAttribute('aria-activedescendant',options[indeksSaranTipe].id);
+  options[indeksSaranTipe].scrollIntoView({block:'nearest'});
+};
+$('type-suggestions').onpointerdown = e => {
+  const option = e.target.closest('[role=option]');
+  if(!option) return;
+  e.preventDefault();
+  pilihSaranTipe(option.dataset.value);
+};
+$('target').oninput = tampil;
+$('download-dos').onclick = downloadSemuaToko;
+$('cards').onclick = e => { const c = e.target.closest('.card'); if (!c) return; const k = +c.dataset.k; filterKode = filterKode === k ? 0 : k; tampil(); };
+$('body').onclick = e => { const r = e.target.closest('tr.brand'); if (!r) return; const b = r.dataset.b; buka.has(b) ? buka.delete(b) : buka.add(b); tampil(); };
+$('head').onclick = e => { const k = e.target.dataset.k; if (!k) return; urut = {k, a: urut.k === k ? -urut.a : 1}; tampil(); };
+$('back-dashboard').onclick = e => {
+  const target = new URL('../index.html', location.href);
+  const previous = document.referrer ? new URL(document.referrer) : null;
+  if(window.parent !== window){
+    e.preventDefault();
+    window.parent.postMessage({type:'close-stock-monitoring'}, '*');
+    return;
+  }
+  if(previous && previous.origin === target.origin && previous.pathname === target.pathname){
+    e.preventDefault();
+    if(history.length > 1) history.back();
+    else location.assign(target.href);
+  }
+};
+muatTemplate();
+</script>
+</body>
+</html>
