@@ -14,6 +14,67 @@
   let lastSharedUpdatedAt = null;
   let publicRefreshError = "";
 
+  function fixZip64Local(u8) {
+    try {
+      var n = u8.length, dv = new DataView(u8.buffer, u8.byteOffset, n), e = -1, i;
+      for (i = n - 22; i >= Math.max(0, n - 65557); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) {
+          e = i;
+          break;
+        }
+      }
+      if (e < 0)
+        return u8;
+      var cnt = dv.getUint16(e + 10, true)
+        , off = dv.getUint32(e + 16, true);
+      if (off === 0xFFFFFFFF || cnt === 0xFFFF)
+        return u8;
+      var p = off
+        , fixed = 0;
+      for (var k = 0; k < cnt && p + 46 <= n && dv.getUint32(p, true) === 0x02014b50; k++) {
+        var csz = dv.getUint32(p + 20, true)
+          , usz = dv.getUint32(p + 24, true);
+        var nl = dv.getUint16(p + 28, true)
+          , el = dv.getUint16(p + 30, true)
+          , cl = dv.getUint16(p + 32, true);
+        var lho = dv.getUint32(p + 42, true);
+        if (csz === 0xFFFFFFFF || usz === 0xFFFFFFFF || lho === 0xFFFFFFFF) {
+          var q = p + 46 + nl
+            , qe = q + el;
+          while (q + 4 <= qe) {
+            var id = dv.getUint16(q, true)
+              , sz = dv.getUint16(q + 2, true)
+              , r = q + 4;
+            if (id === 0x0001) {
+              if (usz === 0xFFFFFFFF) {
+                usz = dv.getUint32(r, true) + dv.getUint32(r + 4, true) * 4294967296;
+                r += 8;
+              }
+              if (csz === 0xFFFFFFFF) {
+                csz = dv.getUint32(r, true) + dv.getUint32(r + 4, true) * 4294967296;
+                r += 8;
+              }
+              if (lho === 0xFFFFFFFF) {
+                lho = dv.getUint32(r, true) + dv.getUint32(r + 4, true) * 4294967296;
+              }
+              break;
+            }
+            q += 4 + sz;
+          }
+        }
+        if (lho + 30 <= n && dv.getUint32(lho, true) === 0x04034b50 && csz < 0xFFFFFFFF && usz < 0xFFFFFFFF) {
+          if (dv.getUint32(lho + 18, true) === 0xFFFFFFFF || dv.getUint32(lho + 22, true) === 0xFFFFFFFF) {
+            dv.setUint32(lho + 18, csz, true);
+            dv.setUint32(lho + 22, usz, true);
+            fixed++;
+          }
+        }
+        p += 46 + nl + el + cl;
+      }
+    } catch (err) {}
+    return u8;
+  }
+
   function showStatus(message, isError) {
     let node = document.getElementById("supabase-status");
     if (!node) {
