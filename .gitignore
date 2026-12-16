@@ -4,4 +4,4 @@
 .publish-stage/
 node_modules/
 .env
-*.log
+*.logstock opname/
