@@ -62668,6 +62668,7 @@
             }
 
             function renderCategoryDetailStore(d) {
+                function renderCategoryStoreCards(rows) {
                     if (!rows.length)
                         return '<div class="cat-hint">Belum ada toko untuk kategori dan filter channel ini.</div>';
 
@@ -73737,6 +73738,23 @@
             applyThemeToBody();
             render();
             startPromoBannerRotation();
+
+            // Expose for supabase-backend.js
+            window.state = state;
+            window.parseWorkbook = parseWorkbook;
+            window.payTryWb = payTryWb;
+            window.initialDateRangeForMonth = initialDateRangeForMonth;
+            window.emptyTargets = emptyTargets;
+            window.BAKED_RAW = BAKED_RAW;
+            window.BAKED_ACTIVE_MONTH = BAKED_ACTIVE_MONTH;
+            window.BAKED_RANGE = BAKED_RANGE;
+            window.BAKED_WEEKLY_RANGE = BAKED_WEEKLY_RANGE;
+            window.initialWeeklyRangeForData = initialWeeklyRangeForData;
+            window.computeDerived = computeDerived;
+            window.render = render;
+            window.startPromoBannerRotation = startPromoBannerRotation;
+            window.startPromoRotation = startPromoRotation;
+            window.applyThemeToBody = applyThemeToBody;
         </script>
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>

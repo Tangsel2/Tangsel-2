@@ -118,15 +118,15 @@
   function snapshotPayload() {
     return {
       version: 1,
-      activeMonthKey: state.activeMonthKey,
+      activeMonthKey: window.state.activeMonthKey,
       masterFileVersion,
       paymentFileVersion,
-      theme: state.theme,
-      targets: state.targets,
-      promos: state.promos,
-      promoSpeed: state.promoSpeed,
-      promoImages: state.promoImages,
-      displaySettings: state.displaySettings
+      theme: window.state.theme,
+      targets: window.state.targets,
+      promos: window.state.promos,
+      promoSpeed: window.state.promoSpeed,
+      promoImages: window.state.promoImages,
+      displaySettings: window.state.displaySettings
     };
   }
 
@@ -198,26 +198,26 @@
 
   function applyMasterWorkbook(wb, fileName) {
     try {
-      payTryWb(wb, fileName, true);
+      window.payTryWb(wb, fileName, true);
     } catch (error) {
       console.warn("Sheet payment di workbook master tidak dimuat:", error);
     }
-    const parsed = parseWorkbook(wb, fileName);
-    state.rawFull = parsed;
-    state.selectedArea = "";
-    state.selectedChains = [];
-    state.raw = parsed;
-    state.activeMonthKey = parsed.defaultMonthKey;
-    const range = initialDateRangeForMonth(parsed, parsed.defaultMonthKey);
-    state.dateFrom = range.from;
-    state.dateTo = range.to;
-    state.periodMode = "month";
-    state.targets = (parsed.targetsByMonth && parsed.defaultMonthKey && parsed.targetsByMonth[parsed.defaultMonthKey]) || parsed.targets;
-    state.storeFilter = "";
-    state.selectedStore = "";
-    state.salesStoreFilter = "";
-    state.locked = !state.adminAuthenticated;
-    state.editing = false;
+    const parsed = window.parseWorkbook(wb, fileName);
+    window.state.rawFull = parsed;
+    window.state.selectedArea = "";
+    window.state.selectedChains = [];
+    window.state.raw = parsed;
+    window.state.activeMonthKey = parsed.defaultMonthKey;
+    const range = window.initialDateRangeForMonth(parsed, parsed.defaultMonthKey);
+    window.state.dateFrom = range.from;
+    window.state.dateTo = range.to;
+    window.state.periodMode = "month";
+    window.state.targets = (parsed.targetsByMonth && parsed.defaultMonthKey && parsed.targetsByMonth[parsed.defaultMonthKey]) || parsed.targets;
+    window.state.storeFilter = "";
+    window.state.selectedStore = "";
+    window.state.salesStoreFilter = "";
+    window.state.locked = !window.state.adminAuthenticated;
+    window.state.editing = false;
   }
 
   function applySavedPayload(payload) {
@@ -263,17 +263,17 @@
     }
     if (paymentFilePath && !payS.fromMaster) {
       const workbook = await downloadWorkbook(paymentFilePath, paymentFileVersion);
-      if (!payTryWb(workbook, paymentFilePath)) {
+      if (!window.payTryWb(workbook, paymentFilePath)) {
         throw new Error("File payment tersimpan, tetapi kolom payment yang diperlukan tidak ditemukan.");
       }
     }
     const hasSharedTheme = data.payload &&
       (data.payload.theme === "dark" || data.payload.theme === "soft" || data.payload.theme === "reference");
     applySavedPayload(data.payload);
-    render();
+    window.render();
     lastSharedUpdatedAt = data.updated_at || null;
-    startPromoBannerRotation();
-    if (state.adminAuthenticated && !hasSharedTheme) {
+    window.startPromoBannerRotation();
+    if (window.state.adminAuthenticated && !hasSharedTheme) {
       window.ts2ScheduleDashboardSave();
     }
   }
@@ -298,16 +298,16 @@
         const workbook = await downloadWorkbook(data.master_file_path, nextMasterFileVersion);
         applyMasterWorkbook(workbook, data.master_file_path);
       } else if (masterFilePath) {
-        state.raw = BAKED_RAW;
-        state.rawFull = BAKED_RAW;
-        state.selectedArea = "";
-        state.selectedChains = [];
-        state.activeMonthKey = BAKED_ACTIVE_MONTH;
-        state.dateFrom = BAKED_RANGE.from;
-        state.dateTo = BAKED_RANGE.to;
-        state.storeFilter = "";
-        state.selectedStore = "";
-        state.salesStoreFilter = "";
+        window.state.raw = window.BAKED_RAW;
+        window.state.rawFull = window.BAKED_RAW;
+        window.state.selectedArea = "";
+        window.state.selectedChains = [];
+        window.state.activeMonthKey = window.BAKED_ACTIVE_MONTH;
+        window.state.dateFrom = window.BAKED_RANGE.from;
+        window.state.dateTo = window.BAKED_RANGE.to;
+        window.state.storeFilter = "";
+        window.state.selectedStore = "";
+        window.state.salesStoreFilter = "";
       }
       masterFilePath = data.master_file_path;
       masterFileVersion = nextMasterFileVersion;
@@ -329,9 +329,9 @@
 
     applySavedPayload(payload);
     lastSharedUpdatedAt = data.updated_at || null;
-    render();
-    startPromoBannerRotation();
-    startPromoRotation();
+    window.render();
+    window.startPromoBannerRotation();
+    window.startPromoRotation();
     showStatus("Data dashboard diperbarui otomatis.", false);
   }
 
