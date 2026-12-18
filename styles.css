@@ -172,21 +172,3 @@ tbody tr:last-child td { border-bottom: 0; }
 .acc-foot-lbl { color: var(--muted); font-weight: 800; font-size: 10px; }
 .acc-foot-qty { font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 .acc-foot-val { font-weight: 800; color: var(--teal-dark); text-align: right; font-variant-numeric: tabular-nums; }
-
-/* ===== Stock Opname styles ===== */
-.sop-card { display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); box-shadow: 0 2px 8px rgb(0 0 0 / 4%); margin-bottom: 10px; }
-.sop-upload-zone { border: 2px dashed var(--line); border-radius: 10px; padding: 20px; text-align: center; background: #fcfdff; cursor: pointer; transition: border-color .15s, background .15s; }
-.sop-upload-zone:hover { border-color: var(--teal); background: #eef9f8; }
-.sop-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 11px; cursor: pointer; transition: all .15s; }
-.sop-btn:hover { border-color: var(--teal); background: #f0fdf8; }
-.sop-btn-primary { border-color: var(--teal); background: var(--teal); color: #fff; }
-.sop-btn-primary:hover { background: var(--teal-dark); }
-.sop-btn-success { border-color: #277949; background: #277949; color: #fff; }
-.sop-btn-success:hover { background: #1e5a38; }
-.sop-btn-small { padding: 4px 8px; font-size: 9.5px; border-color: #d7e2ee; color: var(--red); }
-.sop-btn-small:hover { background: #fdecec; border-color: var(--red); }
-.sop-table-wrap { overflow-x: auto; margin-top: 8px; }
-.sop-table-wrap table { width: 100%; border-collapse: collapse; font-size: 11px; }
-.sop-table-wrap th { padding: 8px 10px; color: var(--muted); background: #f7f9fc; font-weight: 700; text-align: left; }
-.sop-table-wrap td { padding: 7px 10px; border-bottom: 1px solid #edf0f5; }
-.sop-table-wrap tbody tr:last-child td { border-bottom: 0; }

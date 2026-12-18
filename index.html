@@ -51162,7 +51162,7 @@
 
             /* ============ CONSTANTS ============ */
             const HIDE_TARGET_COVERAGE_NOTE = true;
-            const CATEGORY_ORDER = ['Device', 'Accessories', 'Repair Contract', 'Operator', 'CE', 'Laptop', 'Stock Opname'];
+            const CATEGORY_ORDER = ['Device', 'Accessories', 'Repair Contract', 'Operator', 'CE', 'Laptop'];
             // Rincian kategori Operator per provider (Indosat/XL/Telkomsel), untuk tabel Pencapaian per Sales (SPG).
             // brand_name lain yang tercatat di kategori Operator (mis. PLN, VIDIO, TREND MICRO, PPS, ASSESORIES) dikelompokkan ke "Operator Lainnya".
             const OPERATOR_BRANDS = ['Indosat', 'XL Axiata', 'Telkomsel', 'Operator Lainnya'];
@@ -51268,8 +51268,7 @@
                 'Repair Contract': 'Repair Contract',
                 Operator: 'Operator',
                 CE: 'CE',
-                Laptop: 'Laptop',
-                'Stock Opname': 'Stock Opname'
+                Laptop: 'Laptop'
             };
             const CATEGORY_ICON = {
                 Device: '📱',
@@ -51277,8 +51276,7 @@
                 'Repair Contract': '🛡️',
                 Operator: '📡',
                 CE: '🖥️',
-                Laptop: '💻',
-                'Stock Opname': '📦'
+                Laptop: '💻'
             };
             const CATEGORY_SVG = {
                 Device: '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><circle cx="12" cy="18.3" r=".8"/></svg>',
@@ -51286,8 +51284,7 @@
                 'Repair Contract': '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7 19 5v5.5c0 4.6-2.8 8.5-7 10.8-4.2-2.3-7-6.2-7-10.8V5l7-2.3Z"/><path d="m9 12 2 2 4-4"/></svg>',
                 Operator: '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5a6.4 6.4 0 0 1 9 0M4.8 13.8a10 10 0 0 1 14.4 0M2.5 11.2a13.5 13.5 0 0 1 19 0"/><circle cx="12" cy="19" r="1.5"/></svg>',
                 CE: '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
-                Laptop: '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="11" rx="1.7"/><path d="M2.5 18.5h19l-1.7 2H4.2l-1.7-2Z"/></svg>',
-                'Stock Opname': '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 8v4m4-4h-4"/></svg>'
+                Laptop: '<svg class="cat-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="11" rx="1.7"/><path d="M2.5 18.5h19l-1.7 2H4.2l-1.7-2Z"/></svg>'
             };
             const GROUP_MAP = {
                 Device: 'device',
@@ -51295,14 +51292,12 @@
                 CE: 'acc',
                 Laptop: 'acc',
                 Operator: 'vas',
-                'Repair Contract': 'vas',
-                'Stock Opname': 'opname'
+                'Repair Contract': 'vas'
             };
             const GROUP_LABEL = {
                 device: 'DEVICE',
                 acc: 'ACC',
-                vas: 'VAS',
-                opname: 'OPNAME'
+                vas: 'VAS'
             };
             // Label baris "TARGET BULAN BERJALAN" pada sheet Target -> key kategori internal dashboard.
             // 'BOLTTECH' adalah nama vendor asuransi yang di Master Data tercatat sebagai kategori 'Repair Contract'.
@@ -51314,8 +51309,7 @@
                 'BOLTTECH': 'Repair Contract',
                 'OPERATOR': 'Operator',
                 'CE': 'CE',
-                'LAPTOP': 'Laptop',
-                'STOCK OPNAME': 'Stock Opname'
+                'LAPTOP': 'Laptop'
             };
 
             // PENTING: daftar kartu "OMZET PER BRAND" TIDAK di-hardcode lagi. Sebelumnya daftar brand
@@ -52998,8 +52992,6 @@
                 // kata kunci pencarian tipe/barang di tampilan by Tipe
                 catDetailKey: null,
 
-                // Stock Opname state: {files: [], session: null, stocks: []}
-                stockOpname: null,
                 // kategori yang sedang dibuka rincian pencapaian by Store & by Sales Leader di kartu OMZET PER KATEGORI (null = tertutup)
                 brandStoreKey: null,
                 // key brand yang sedang dibuka popup pencapaian by Store (gaya OMZET PER KATEGORI)
@@ -54420,7 +54412,8 @@
                 const dates = records.map(r => r[0]).sort();
                 const dateMin = dates[0]
                   , dateMax = dates[dates.length - 1];
-                const extraCategories = [...categoriesSeen].filter(c => !CATEGORY_ORDER.includes(c));
+                const extraCategories = [...categoriesSeen].filter(c =>
+                    !CATEGORY_ORDER.includes(c) && c.trim().toUpperCase() !== 'STOCK OPNAME');
                 const brandCards = [...brandCardMap.values()];
 
                 // Daftar bulan yang bisa dipilih di dashboard: gabungan bulan yang ADA TRANSAKSINYA di Master
@@ -54940,7 +54933,7 @@
             }
             // Rincian by Store -> by ERO bisa dibuka dari semua kategori; tombol Tabel Pivot hanya untuk Accessories & Repair Contract (Boltech).
             function hasCatPivot(cat) {
-                return ['Accessories', 'Repair Contract', 'Operator', 'Device', 'CE', 'Laptop', 'Stock Opname'].indexOf(cat) >= 0;
+                return ['Accessories', 'Repair Contract', 'Operator', 'Device', 'CE', 'Laptop'].indexOf(cat) >= 0;
             }
             function catPivotModeOf(cat) {
                 return cat === 'Accessories' ? 'acc' : cat === 'Repair Contract' ? 'rc' : 'gen';
@@ -62480,8 +62473,6 @@
                 const cat = state.catDetailKey;
                 if (!cat || !d.categories.includes(cat))
                     return '';
-                if (cat === 'Stock Opname')
-                    return renderStockOpnameDetail(d);
                 if (!state.catDetailView || state.catDetailView === 'store')
                     return renderCategoryDetailStore(d);
                 const label = (CATEGORY_ICON[cat] || '📦') + ' ' + (CATEGORY_LABEL[cat] || cat);
@@ -62500,171 +62491,6 @@
                     view +
                     '<div class="cat-note">' + note + '</div>' +
                     '</div></div>';
-            }
-
-            /* ===== Stock Opname Detail View ===== */
-            function renderStockOpnameDetail(d) {
-                const label = (CATEGORY_ICON['Stock Opname'] || '📦') + ' ' + (CATEGORY_LABEL['Stock Opname'] || 'Stock Opname');
-                const sopState = state.stockOpname || {};
-                const files = sopState.files || [];
-                const session = sopState.session || null;
-                const stocks = sopState.stocks || [];
-
-                const uploadBox = '<div class="sop-card">' +
-                    '<h4 style="margin:0 0 10px;color:var(--ink);font-size:13px;">📤 Upload Master Data Excel</h4>' +
-                    '<div class="sop-upload-zone" onclick="document.getElementById(\'sopFileInput\').click()" style="border:2px dashed var(--line);border-radius:10px;padding:20px;text-align:center;background:#fcfdff;cursor:pointer;margin-bottom:12px;">' +
-                    '<span style="font-size:20px;">📊</span><br/>' +
-                    '<span style="font-weight:800;color:var(--ink);">Pilih file Excel</span><br/>' +
-                    '<span style="font-size:10px;color:var(--muted);">Format: .xlsx atau .csv · Sheet: masterdataimei / masterdatanonimei</span>' +
-                    '<input type="file" id="sopFileInput" accept=".xlsx,.csv" style="display:none;" onchange="sopHandleFileUpload(this.files)"/>' +
-                    '</div>' +
-                    '<button class="sop-btn" onclick="sopDownloadTemplate()">⬇️ Template</button>' +
-                    '<button class="sop-btn sop-btn-primary" onclick="sopStartSession()">▶️ Mulai Sesi Opname</button>' +
-                    '</div>';
-
-                const sessionBox = session
-                    ? '<div class="sop-card" style="margin-top:12px;">' +
-                    '<h4 style="margin:0 0 10px;color:var(--ink);font-size:13px;">📋 Sesi Opname Aktif</h4>' +
-                    '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
-                    '<div style="flex:1;min-width:140px;"><span style="font-size:10px;color:var(--muted);">Status</span><br/><strong>' + escapeHtml(session.status) + '</strong></div>' +
-                    '<div style="flex:1;min-width:140px;"><span style="font-size:10px;color:var(--muted);">Ditemukan</span><br/><strong>' + fmt(session.found || 0) + '</strong></div>' +
-                    '<div style="flex:1;min-width:140px;"><span style="font-size:10px;color:var(--muted);">Terkunci</span><br/><strong>' + fmt(session.locked || 0) + '</strong></div>' +
-                    '</div>' +
-                    '<button class="sop-btn sop-btn-success" onclick="sopCloseSession()">✅ Selesaikan Sesi</button>' +
-                    '</div>'
-                    : '<div class="sop-card" style="margin-top:12px;">' +
-                    '<h4 style="margin:0 0 10px;color:var(--ink);font-size:13px;">📋 Sesi Opname</h4>' +
-                    '<span style="font-size:11px;color:var(--muted);">Belum ada sesi opname. Unggah file Excel lalu klik "Mulai Sesi Opname".</span>' +
-                    '</div>';
-
-                const stocksBox = stocks.length
-                    ? '<div class="sop-card" style="margin-top:12px;">' +
-                    '<h4 style="margin:0 0 10px;color:var(--ink);font-size:13px;">📦 Data Stock (' + stocks.length + ' item)</h4>' +
-                    '<div class="sop-table-wrap"><table><thead><tr><th>#</th><th>IMEI / Material</th><th>Brand</th><th>Tipe</th><th>Qty</th><th>Status</th></tr></thead><tbody>' +
-                    stocks.map(function(s, i) {
-                        return '<tr><td style="color:var(--muted);">' + (i + 1) + '</td>' +
-                            '<td style="font-weight:800;">' + escapeHtml(s.imei || s.material || '-') + '</td>' +
-                            '<td>' + escapeHtml(s.brand || '-') + '</td>' +
-                            '<td>' + escapeHtml(s.device_type || s.description || '-') + '</td>' +
-                            '<td style="text-align:right;">' + fmt(s.qty || 1) + '</td>' +
-                            '<td><span style="font-size:10px;color:var(--green);font-weight:800;">● Aktif</span></td></tr>';
-                    }).join('') +
-                    '</tbody></table></div>' +
-                    '</div>'
-                    : '<div class="sop-card" style="margin-top:12px;">' +
-                    '<h4 style="margin:0 0 10px;color:var(--ink);font-size:13px;">📦 Data Stock</h4>' +
-                    '<span style="font-size:11px;color:var(--muted);">Belum ada data stock. Unggah file Excel terlebih dahulu.</span>' +
-                    '</div>';
-
-                const filesBox = files.length
-                    ? '<div class="sop-card" style="margin-top:12px;">' +
-                    '<h4 style="margin:0 0 10px;color:var(--ink);font-size:13px;">📁 Riwayat Upload</h4>' +
-                    '<div class="sop-table-wrap"><table><thead><tr><th>#</th><th>Nama File</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>' +
-                    files.map(function(f, i) {
-                        return '<tr><td style="color:var(--muted);">' + (i + 1) + '</td>' +
-                            '<td>' + escapeHtml(f.name) + '</td>' +
-                            '<td style="color:var(--muted);font-size:10px;">' + escapeHtml(f.date || '-') + '</td>' +
-                            '<td><button class="sop-btn sop-btn-small" onclick="sopDeleteFile(' + i + ')">Hapus</button></td></tr>';
-                    }).join('') +
-                    '</tbody></table></div>' +
-                    '</div>'
-                    : '';
-
-                return '<div class="cat-overlay" onclick="if(event.target===this)toggleCategoryDetail(\'\')">' +
-                    '<div class="cat-detail" style="max-width:980px;">' +
-                    '<div class="cat-detail-title"><span>' + escapeHtml(label) + '</span><span style="display:flex;gap:6px;align-items:center;"><span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan semua data sebagai gambar">📸</span><span class="x" onclick="toggleCategoryDetail(\'\')" title="Tutup (Esc)">✕ Tutup</span></span></div>' +
-                    '<div style="padding:0 16px 16px;">' +
-                    uploadBox + sessionBox + stocksBox + filesBox +
-                    '</div>' +
-                    '</div></div>';
-            }
-
-            /* ===== Stock Opname Helper Functions ===== */
-            function sopHandleFileUpload(fileList) {
-                if (!fileList || !fileList.length) return;
-                const file = fileList[0];
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const data = new Uint8Array(e.target.result);
-                    const wb = XLSX.read(data, {type: 'array'});
-                    const sopState = state.stockOpname || {files: [], session: null, stocks: []};
-                    const uploadRec = {name: file.name, date: new Date().toLocaleDateString('id-ID'), sheets: wb.SheetNames.join(', ')};
-                    sopState.files.push(uploadRec);
-
-                    // Parse IMEI sheet
-                    const stocks = [];
-                    wb.SheetNames.forEach(function(sheetName) {
-                        const ws = wb.Sheets[sheetName];
-                        const rows = XLSX.utils.sheet_to_json(ws, {header: 1});
-                        const norm = sheetName.toLowerCase().replace(/\s/g, '');
-                        if (norm.indexOf('masterdataimei') >= 0 || norm.indexOf('imei') >= 0) {
-                            rows.slice(1).forEach(function(r) {
-                                const imei = String(r[0] || '').replace(/'/g, '').trim();
-                                if (!imei) return;
-                                stocks.push({
-                                    imei: imei.toUpperCase(),
-                                    brand: String(r[1] || '').trim() || '-',
-                                    device_type: String(r[2] || '').trim() || '-',
-                                    qty: 1
-                                });
-                            });
-                        }
-                        if (norm.indexOf('masterdatanonimei') >= 0 || (norm.indexOf('material') >= 0 && norm.indexOf('actual') >= 0)) {
-                            rows.slice(1).forEach(function(r) {
-                                const material = String(r[0] || '').trim();
-                                if (!material) return;
-                                stocks.push({
-                                    imei: material,
-                                    brand: String(r[1] || '').trim() || '-',
-                                    device_type: String(r[3] || '').trim() || '-',
-                                    qty: Number(r[4] || 1) || 1
-                                });
-                            });
-                        }
-                    });
-                    sopState.stocks = stocks;
-                    state.stockOpname = sopState;
-                    render();
-                };
-                reader.readAsArrayBuffer(file);
-            }
-
-            function sopStartSession() {
-                const sopState = state.stockOpname || {files: [], session: null, stocks: []};
-                sopState.session = {
-                    status: 'AKTIF',
-                    found: sopState.stocks.length,
-                    locked: 0,
-                    started: new Date().toLocaleString('id-ID')
-                };
-                state.stockOpname = sopState;
-                render();
-            }
-
-            function sopCloseSession() {
-                const sopState = state.stockOpname || {files: [], session: null, stocks: []};
-                if (sopState.session) {
-                    sopState.session.status = 'SELESAI';
-                    sopState.session.ended = new Date().toLocaleString('id-ID');
-                }
-                state.stockOpname = sopState;
-                render();
-            }
-
-            function sopDownloadTemplate() {
-                const link = document.createElement('a');
-                link.href = 'template_opname.xlsx';
-                link.download = 'template_opname.xlsx';
-                link.click();
-            }
-
-            function sopDeleteFile(idx) {
-                const sopState = state.stockOpname || {files: [], session: null, stocks: []};
-                if (sopState.files && sopState.files[idx] !== undefined) {
-                    sopState.files.splice(idx, 1);
-                }
-                state.stockOpname = sopState;
-                render();
             }
 
             function renderCategoryDetailStore(d) {
