@@ -1,3 +1,5 @@
-# DOS Stock Monitoring
+# Tangsel 2 dashboard
 
-Daily Of Stock MultiBrand reads data automatically from `../TEMPLATE TS2 xlsx.xlsx`, sheet `Stock`. The page includes TSH, LOB, and Category filters. Data is read from the workbook on every visit, so the page always shows the latest workbook data. Public viewers can switch between light and dark dashboard themes; each choice is stored in that viewer's browser and is not shared with other users. The dashboard opens Stock Monitoring in an overlay so its loaded state is preserved; its theme, accent colors, font, and background are synchronized with the dashboard, and the back button closes the overlay. Serve it over HTTP(S) for reliable workbook loading; `file://` behavior may vary by browser.
+The dashboard currently runs as a static, read-only frontend. Admin, shared dashboard data, public presentations, and uploaded Stock Monitoring data are unavailable because no backend is configured.
+
+Serve this directory over HTTP(S) to view the dashboard UI.

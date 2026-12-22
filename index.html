@@ -51148,7 +51148,7 @@
                     return;
                 }
                 var sc = document.createElement('script');
-                sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                sc.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
                 sc.onload = function() {
                     cb();
                 }
@@ -52185,14 +52185,8 @@
             }
             function openAdminLogin() {
                 state.adminLoginOpen = true;
-                state.adminLoginError = '';
-                state.adminLoginUsername = '';
+                state.adminLoginError = 'Fitur Admin belum tersedia karena backend belum dikonfigurasi.';
                 render();
-                setTimeout(function() {
-                    const input = document.getElementById('admin-username');
-                    if (input)
-                        input.focus();
-                }, 0);
             }
             function closeAdminLogin() {
                 state.adminLoginOpen = false;
@@ -52202,37 +52196,9 @@
             }
             async function submitAdminLogin(event) {
                 event.preventDefault();
-                const email = document.getElementById('admin-username').value.trim().toLowerCase();
-                const password = document.getElementById('admin-password').value;
-                state.adminLoginUsername = email;
-                try {
-                    const result = await window.ts2SupabaseSignIn(email, password);
-                    if (!result.ok) {
-                        state.adminLoginError = result.message;
-                        render();
-                        return;
-                    }
-                    state.adminAuthenticated = true;
-                    state.adminLoginOpen = false;
-                    state.adminLoginError = '';
-                    state.adminLoginUsername = '';
-                    state.locked = false;
-                    state.editing = false;
-                    render();
-                } catch (error) {
-                    console.error('Verifikasi login Admin gagal:', error);
-                    state.adminLoginError = error.message || 'Login Admin tidak dapat diverifikasi.';
-                    render();
-                }
+                openAdminLogin();
             }
             async function logoutAdmin() {
-                try {
-                    await window.ts2SupabaseSignOut();
-                } catch (error) {
-                    console.error('Gagal keluar dari Supabase:', error);
-                    alert('Sesi Admin tidak dapat ditutup dengan benar. Periksa koneksi, lalu coba lagi.');
-                    return;
-                }
                 state.adminAuthenticated = false;
                 state.adminLoginOpen = false;
                 state.adminLoginError = '';
@@ -52332,11 +52298,8 @@
                     return '';
                 return '<div class="admin-login-overlay" role="presentation" onclick="if(event.target===this)closeAdminLogin()"><form class="admin-login-card" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" onsubmit="submitAdminLogin(event)" onclick="event.stopPropagation()">' +
                     '<button type="button" class="admin-login-close" aria-label="Tutup" onclick="closeAdminLogin()">✕</button>' +
-                    '<div class="admin-login-icon">🔐</div><h2 id="admin-login-title">Masuk Admin</h2><p>Masuk untuk mengakses pengaturan dan fitur administrasi.</p>' +
-                    '<label>Email Admin<input id="admin-username" name="email" type="email" autocomplete="username" value="' + escapeHtml(state.adminLoginUsername) + '" required></label>' +
-                    '<label>Password<input id="admin-password" name="password" type="password" autocomplete="current-password" required></label>' +
-                    (state.adminLoginError ? '<div class="admin-login-error" role="alert">' + escapeHtml(state.adminLoginError) + '</div>' : '') +
-                    '<div class="admin-login-actions"><button type="button" class="btn" onclick="closeAdminLogin()">Batal</button><button type="submit" class="btn active">Masuk</button></div></form></div>';
+                    '<div class="admin-login-icon">🔐</div><h2 id="admin-login-title">Admin tidak tersedia</h2><p>Fitur Admin memerlukan backend yang belum dikonfigurasi.</p>' +
+                    '<div class="admin-login-actions"><button type="button" class="btn" onclick="closeAdminLogin()">Tutup</button></div></form></div>';
             }
             function setPage(page) {
                 state.page = page === 'promo' ? 'promo' : 'dashboard';
@@ -54523,7 +54486,6 @@
                             state.selectedStore = '';
                             state.salesStoreFilter = '';
                             render();
-                            await window.ts2UploadMasterFile(file);
                         } catch (err) {
                             alert('Gagal membaca file: ' + err.message);
                         }
@@ -54650,8 +54612,6 @@
                 state.selectedStore = '';
                 state.salesStoreFilter = '';
                 render();
-                if (window.ts2ClearMasterFile)
-                    window.ts2ClearMasterFile();
             }
             function resetTargets() {
                 if (!requireAdmin())
@@ -57997,7 +57957,7 @@
                 'Harian': 'Daily',
                 'Klik batang / titik pada grafik untuk lihat detail tanggal lain': 'Click a bar or chart point to view details for another date',
                 'Klik baris jenis pembayaran untuk membuka detail metode dan toko-nya (klik lagi untuk menutup).': 'Click a payment type row to view payment method and store details (click again to close).',
-                'Dashboard tersambung ke Supabase. Data dashboard dapat dibaca publik.': 'Dashboard connected to Supabase. Dashboard data is publicly viewable.',
+                'Data dashboard belum tersedia.': 'Dashboard data is unavailable.',
                 'Belum ada data pada filter ini': 'No data for this filter',
                 'Data payment belum tersedia. Hubungi Admin.': 'Payment data is unavailable. Contact Admin.',
                 'Atur folder highlight melalui menu Promo Berjalan': 'Manage featured folders in Active Promotions',
@@ -72054,7 +72014,6 @@
                         if (!payTryWb(wb, file.name))
                             throw new Error('kolom Site, Transaction Date, Bank Name (atau Main Issuer Desc. untuk file lama) & Amount tidak ditemukan');
                         render();
-                        await window.ts2UploadPaymentFile(file);
                     } catch (err) {
                         alert('Gagal membaca data payment: ' + err.message);
                     }
@@ -73564,9 +73523,11 @@
             applyThemeToBody();
             render();
             startPromoBannerRotation();
+            window.ts2FinishInitialLoading();
 
-            // Expose for supabase-backend.js
+            // Expose dashboard state and helpers for optional backend adapters.
             window.state = state;
+            window.payS = payS;
             window.parseWorkbook = parseWorkbook;
             window.payTryWb = payTryWb;
             window.initialDateRangeForMonth = initialDateRangeForMonth;
@@ -73582,9 +73543,6 @@
             window.startPromoRotation = startPromoRotation;
             window.applyThemeToBody = applyThemeToBody;
         </script>
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-        <script src="supabase-config.js"></script>
-        <script src="supabase-backend.js"></script>
     </body>
 </html>
