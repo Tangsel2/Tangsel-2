@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunci Data Stok</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f1f6f6;color:#123;display:grid;place-items:center;min-height:100vh;padding:16px}
+form{background:#fff;border-radius:14px;padding:24px;width:100%;max-width:380px;display:grid;gap:12px}
+h1{margin:0;font-size:20px}
+input,button{padding:10px;border:1px solid #b7d3d0;border-radius:8px;font:inherit}
+button{background:#0f766e;color:#fff;cursor:pointer}
+p{margin:0;font-size:13px;color:#567}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Kunci Data Stok</h1>
+  <p>Pilih Excel, buat password, lalu upload hasilnya (stok.enc) ke repo. File tidak dikirim ke mana pun.</p>
+  <input type="file" id="file" accept=".xlsx,.xls,.xlsb,.csv" required>
+  <input type="password" id="pw" placeholder="Password (minimal 8 karakter)" minlength="8" autocomplete="new-password" required>
+  <input type="password" id="pw2" placeholder="Ulangi password" autocomplete="new-password" required>
+  <button>Buat stok.enc</button>
+  <p id="info"></p>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  if ($('pw').value !== $('pw2').value) return $('info').textContent = 'Password tidak sama.';
+  $('info').textContent = 'Memproses...';
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const dasar = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value), 'PBKDF2', false, ['deriveKey']);
+  const kunci = await crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, dasar, {name:'AES-GCM', length:256}, false, ['encrypt']);
+  const sandi = await crypto.subtle.encrypt({name:'AES-GCM', iv}, kunci, await $('file').files[0].arrayBuffer());
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([salt, iv, sandi]));
+  a.download = 'stok.enc';
+  a.click();
+  $('info').textContent = 'Selesai. File stok.enc ada di folder Download.';
+};
+</script>
+</body>
+</html>
