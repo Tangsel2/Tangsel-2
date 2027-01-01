@@ -41409,7 +41409,7 @@
                 top: 0;
                 z-index: 90;
                 display: grid;
-                grid-template-columns: minmax(0,1fr) auto;
+                grid-template-columns: minmax(0,1fr) minmax(0,1fr);
                 grid-template-areas:
                     "title nav"
                     "filters stores";
@@ -41460,6 +41460,7 @@
                 gap: 4px 5px;
                 flex-wrap: wrap;
                 min-width: 0;
+                width: 100%;
             }
 
             .dashboard-filter-controls > .controls {
@@ -41469,12 +41470,14 @@
 
             .dashboard-header-date-controls {
                 flex: 0 0 auto;
+                flex-wrap: wrap;
             }
 
             .dashboard-store-controls {
                 grid-area: stores;
                 justify-self: end;
                 min-width: 0;
+                width: 100%;
             }
 
             .dashboard-store-controls > .header-store-tsh-controls {
@@ -41486,16 +41489,21 @@
 
             .dashboard-header-layout > .promo-nav {
                 grid-area: nav;
-                gap: 4px;
+                gap: 6px;
+                row-gap: 6px;
                 justify-content: flex-end;
                 flex-wrap: wrap;
                 margin: 0;
+                min-width: 0;
+                width: 100%;
+                max-width: 100%;
             }
 
             .dashboard-header-layout .promo-nav .btn {
                 min-height: 32px;
                 padding: 5px 8px;
                 font-size: 10px;
+                white-space: nowrap;
             }
 
             .dashboard-header-layout .promo-nav .language-switch {
