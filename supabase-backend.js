@@ -188,12 +188,20 @@
     const { data } = requireClient().storage.from(BUCKET).getPublicUrl(path);
     const url = new URL(data.publicUrl);
     url.searchParams.set("v", version || String(Date.now()));
-    const response = await fetch(url.toString(), { cache: "no-store" });
+    const response = await fetch(url.toString(), { cache: "force-cache" });
     if (!response.ok) {
       throw new Error("Gagal mengunduh file dari Supabase (HTTP " + response.status + ").");
     }
     const bytes = new Uint8Array(await response.arrayBuffer());
-    return XLSX.read(fixZip64Local(bytes), { type: "array" });
+    return XLSX.read(fixZip64Local(bytes), {
+      type: "array",
+      dense: true,
+      cellFormula: false,
+      cellStyles: false,
+      cellNF: false,
+      cellText: false,
+      bookVBA: false
+    });
   }
 
   function applyMasterWorkbook(wb, fileName) {
