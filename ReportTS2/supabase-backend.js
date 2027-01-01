@@ -123,9 +123,6 @@
       paymentFileVersion,
       theme: window.state.theme,
       targets: window.state.targets,
-      promos: window.state.promos,
-      promoSpeed: window.state.promoSpeed,
-      promoImages: window.state.promoImages,
       displaySettings: window.state.displaySettings
     };
   }
@@ -188,12 +185,20 @@
     const { data } = requireClient().storage.from(BUCKET).getPublicUrl(path);
     const url = new URL(data.publicUrl);
     url.searchParams.set("v", version || String(Date.now()));
-    const response = await fetch(url.toString(), { cache: "no-store" });
+    const response = await fetch(url.toString(), { cache: "force-cache" });
     if (!response.ok) {
       throw new Error("Gagal mengunduh file dari Supabase (HTTP " + response.status + ").");
     }
     const bytes = new Uint8Array(await response.arrayBuffer());
-    return XLSX.read(fixZip64Local(bytes), { type: "array" });
+    return XLSX.read(fixZip64Local(bytes), {
+      type: "array",
+      dense: true,
+      cellFormula: false,
+      cellStyles: false,
+      cellNF: false,
+      cellText: false,
+      bookVBA: false
+    });
   }
 
   function applyMasterWorkbook(wb, fileName) {
@@ -231,9 +236,6 @@
       state.dateTo = range.to;
     }
     if (payload.targets && typeof payload.targets === "object") state.targets = payload.targets;
-    if (Array.isArray(payload.promos)) state.promos = payload.promos;
-    if (Number.isFinite(Number(payload.promoSpeed))) state.promoSpeed = Number(payload.promoSpeed);
-    if (Array.isArray(payload.promoImages)) state.promoImages = payload.promoImages;
     if (payload.displaySettings && typeof payload.displaySettings === "object") {
       state.displaySettings = Object.assign({}, state.displaySettings, payload.displaySettings);
     }
@@ -272,7 +274,6 @@
     applySavedPayload(data.payload);
     window.render();
     lastSharedUpdatedAt = data.updated_at || null;
-    window.startPromoBannerRotation();
     if (window.state.adminAuthenticated && !hasSharedTheme) {
       window.ts2ScheduleDashboardSave();
     }
@@ -330,8 +331,6 @@
     applySavedPayload(payload);
     lastSharedUpdatedAt = data.updated_at || null;
     window.render();
-    window.startPromoBannerRotation();
-    window.startPromoRotation();
     showStatus("Data dashboard diperbarui otomatis.", false);
   }
 
@@ -429,6 +428,10 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
 
+      if (typeof window.ts2FinishInitialLoading === "function") {
+        window.ts2FinishInitialLoading();
+      }
+      showStatus("Menghubungkan ke Supabase. Data dashboard shared sedang dimuat...", false);
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       if (data.session && !(await isAdmin(data.session.user.id))) {

@@ -51994,7 +51994,6 @@
                 saveDisplaySettings();
                 applyThemeToBody();
                 render();
-                startPromoBannerRotation();
             }
             function uploadDisplayBackground(event) {
                 if (!requireAdmin())
@@ -52025,9 +52024,6 @@
             }
 
             /* ============ PROMO STATE ============ */
-            const PROMO_STORAGE_KEY = 'dashboardTangsel2Promos_v1';
-            const PROMO_SPEED_KEY = 'dashboardTangsel2PromoSpeed_v1';
-            const PROMO_IMAGES_KEY = 'dashboardTangsel2PromoImages_v1';
             const DISPLAY_SETTINGS_KEY = 'dashboardTangsel2DisplaySettings_v1';
             function loadDisplaySettings() {
                 const defaults = {
@@ -52053,129 +52049,6 @@
                 }
                 if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
                     window.ts2ScheduleDashboardSave();
-            }
-            function loadPromos() {
-                try {
-                    const raw = localStorage.getItem(PROMO_STORAGE_KEY);
-                    const parsed = raw ? JSON.parse(raw) : [];
-                    return Array.isArray(parsed) ? parsed : [];
-                } catch (e) {
-                    return [];
-                }
-            }
-            function loadPromoSpeed() {
-                try {
-                    const value = Number(localStorage.getItem(PROMO_SPEED_KEY));
-                    return [3, 5, 8, 12].indexOf(value) >= 0 ? value : 5;
-                } catch (e) {
-                    return 5;
-                }
-            }
-            function loadPromoImages() {
-                try {
-                    const parsed = JSON.parse(localStorage.getItem(PROMO_IMAGES_KEY) || '[]');
-                    if (!Array.isArray(parsed))
-                        return [];
-                    return parsed.map(function(item) {
-                        if (item.folder)
-                            return item;
-                        return {
-                            id: item.id,
-                            name: item.name,
-                            type: item.type,
-                            data: item.data,
-                            folder: 'Galeri Umum',
-                            highlight: false
-                        };
-                    });
-                } catch (e) {
-                    return [];
-                }
-            }
-            function savePromoImages() {
-                try {
-                    localStorage.setItem(PROMO_IMAGES_KEY, JSON.stringify(state.promoImages));
-                    if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
-                        window.ts2ScheduleDashboardSave();
-                    return true;
-                } catch (e) {
-                    console.error('Gagal menyimpan gambar promo:', e);
-                    alert('Folder gagal disimpan karena ruang penyimpanan browser tidak cukup. Pilih lebih sedikit gambar atau gambar berukuran lebih kecil.');
-                    return false;
-                }
-            }
-            function savePromos() {
-                try {
-                    localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(state.promos));
-                } catch (e) {
-                    console.error('Gagal menyimpan promo di browser:', e);
-                }
-                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
-                    window.ts2ScheduleDashboardSave();
-            }
-            function savePromoSpeed() {
-                try {
-                    localStorage.setItem(PROMO_SPEED_KEY, String(state.promoSpeed));
-                } catch (e) {
-                    console.error('Gagal menyimpan kecepatan promo di browser:', e);
-                }
-                if (state.adminAuthenticated && window.ts2ScheduleDashboardSave)
-                    window.ts2ScheduleDashboardSave();
-            }
-            let promoTimer = null;
-            let promoBannerTimer = null;
-            function startPromoBannerRotation() {
-                clearInterval(promoBannerTimer);
-                if (state.page !== 'dashboard')
-                    return;
-                const slides = Array.from(document.querySelectorAll('[data-promo-slide]'));
-                if (slides.length < 2)
-                    return;
-                state.promoBannerIndex %= slides.length;
-                promoBannerTimer = setInterval(function() {
-                    const currentSlides = Array.from(document.querySelectorAll('[data-promo-slide]'));
-                    if (currentSlides.length < 2)
-                        return;
-                    state.promoBannerIndex = (state.promoBannerIndex + 1) % currentSlides.length;
-                    currentSlides.forEach(function(slide, index) {
-                        slide.style.opacity = index === state.promoBannerIndex ? '1' : '0';
-                    });
-                    const activeSlide = currentSlides[state.promoBannerIndex];
-                    const activeImage = activeSlide && activeSlide.querySelector('img');
-                    if (activeImage)
-                        setPromoBannerImageOrientation(activeImage);
-                }, state.promoSpeed * 1000);
-            }
-            function startPromoRotation() {
-                clearInterval(promoTimer);
-                if (state.page !== 'promo')
-                    return;
-                const promos = activePromos();
-                if (promos.length < 2)
-                    return;
-                promoTimer = setInterval(function() {
-                    state.promoIndex = (state.promoIndex + 1) % promos.length;
-                    const promo = promos[state.promoIndex];
-                    const title = document.getElementById('promo-stage-title');
-                    const description = document.getElementById('promo-stage-description');
-                    if (title)
-                        title.textContent = promo.name;
-                    if (description)
-                        description.textContent = promo.description || 'Nikmati penawaran spesial pada periode promo yang berjalan.';
-                    const images = promoImagesFor(promo);
-                    const image = images.length ? images[state.promoIndex % images.length] : null;
-                    const stage = document.getElementById('promo-stage');
-                    if (stage) {
-                        stage.classList.toggle('portrait', !!image && image.orientation === 'portrait');
-                        const stageImage = stage.querySelector('.promo-stage-image');
-                        if (stageImage) {
-                            stageImage.src = image ? image.data : '';
-                            stageImage.hidden = !image;
-                        } else if (image) {
-                            stage.insertAdjacentHTML('afterbegin', '<img class="promo-stage-image" src="' + image.data + '" alt="' + escapeHtml(image.name) + '" onload="setPromoStageImageOrientation(this)">');
-                        }
-                    }
-                }, state.promoSpeed * 1000);
             }
             function requireAdmin() {
                 if (state.adminAuthenticated)
@@ -52238,7 +52111,6 @@
                 state.editing = false;
                 state.displaySettingsOpen = false;
                 state.menuOpen = false;
-                state.page = 'dashboard';
                 render();
             }
             const UI_LANGUAGE_STORAGE_KEY = 'tangsel-dashboard-language';
@@ -52320,9 +52192,8 @@
                     ? '<button class="btn' + (state.displaySettingsOpen ? ' active' : '') + '" onclick="toggleDisplaySettings()">⚙ Tampilan</button>'
                     : '';
                 const languageControl = '<select class="language-switch" data-focuskey="uiLanguage" aria-label="Bahasa / Language" onchange="setUiLanguage(this.value)"><option value="id"' + (uiLanguage === 'id' ? ' selected' : '') + '>Indonesia</option><option value="en"' + (uiLanguage === 'en' ? ' selected' : '') + '>English</option></select>';
-                const pptLink = '<a class="btn" href="ppt-public/" style="text-decoration:none">PPT Publik</a>';
                 const dosLink = '<a class="btn" href="DOS/index.html" onclick="openStockMonitoring(event)" style="text-decoration:none">Stock Monitoring</a>';
-                return '<div class="promo-nav"><button class="btn' + (state.page === 'dashboard' ? ' active' : '') + '" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button><button class="btn' + (state.page === 'promo' ? ' active' : '') + '" onclick="setPage(&quot;promo&quot;)">Promo Berjalan</button>' + pptLink + dosLink + displaySettings + languageControl + account + '</div>';
+                return '<div class="promo-nav"><button class="btn active" onclick="setPage(&quot;dashboard&quot;)">Dashboard</button>' + dosLink + displaySettings + languageControl + account + '</div>';
             }
             function renderAdminLoginModal() {
                 if (!state.adminLoginOpen)
@@ -52335,447 +52206,6 @@
                     (state.adminLoginError ? '<div class="admin-login-error" role="alert">' + escapeHtml(state.adminLoginError) + '</div>' : '') +
                     '<div class="admin-login-actions"><button type="button" class="btn" onclick="closeAdminLogin()">Batal</button><button type="submit" class="btn active">Masuk</button></div></form></div>';
             }
-            function setPage(page) {
-                state.page = page === 'promo' ? 'promo' : 'dashboard';
-                state.menuOpen = false;
-                render();
-                startPromoRotation();
-                startPromoBannerRotation();
-            }
-            function addPromo() {
-                if (!requireAdmin())
-                    return;
-                document.getElementById('promo-name').value = '';
-                document.getElementById('promo-description').value = '';
-                document.getElementById('promo-start').value = todayISO();
-                document.getElementById('promo-end').value = todayISO();
-                document.getElementById('promo-highlight').checked = true;
-                document.getElementById('promo-image-highlight').checked = true;
-                document.getElementById('promo-folder-existing').value = '';
-                document.getElementById('promo-folder-upload').value = '';
-                document.getElementById('promo-folder-upload-status').textContent = 'Belum ada folder baru dipilih.';
-                document.getElementById('promo-editor-title').textContent = 'Tambah Promo';
-                state.editPromoId = null;
-                state.pendingPromoImages = [];
-                state.pendingPromoFolder = '';
-                state.pendingPromoUploadLoading = false;
-                document.getElementById('promo-name').focus();
-            }
-            function editPromo(id) {
-                if (!requireAdmin())
-                    return;
-                const promo = state.promos.find(function(item) { return item.id === id; });
-                if (!promo)
-                    return;
-                document.getElementById('promo-name').value = promo.name;
-                document.getElementById('promo-description').value = promo.description;
-                document.getElementById('promo-start').value = promo.start;
-                document.getElementById('promo-end').value = promo.end;
-                document.getElementById('promo-highlight').checked = promo.highlight;
-                document.getElementById('promo-image-highlight').checked = promo.imageHighlight !== false;
-                document.getElementById('promo-folder-existing').value = promo.imageFolder || '';
-                document.getElementById('promo-folder-upload').value = '';
-                document.getElementById('promo-folder-upload-status').textContent = promo.imageFolder ? 'Folder terkait: ' + promo.imageFolder : 'Belum ada folder baru dipilih.';
-                document.getElementById('promo-editor-title').textContent = 'Edit Promo';
-                state.editPromoId = id;
-                state.pendingPromoImages = [];
-                state.pendingPromoFolder = '';
-                state.pendingPromoUploadLoading = false;
-                document.getElementById('promo-name').focus();
-            }
-            function savePromoForm(event) {
-                event.preventDefault();
-                if (!requireAdmin())
-                    return;
-                const name = document.getElementById('promo-name').value.trim();
-                const description = document.getElementById('promo-description').value.trim();
-                const start = document.getElementById('promo-start').value;
-                const end = document.getElementById('promo-end').value;
-                if (state.pendingPromoUploadLoading) {
-                    alert('Tunggu hingga gambar di folder selesai dibaca sebelum menyimpan promo.');
-                    return;
-                }
-                const uploadedFolder = state.pendingPromoFolder;
-                const selectedFolder = document.getElementById('promo-folder-existing').value;
-                const imageFolder = uploadedFolder || selectedFolder;
-                const imageHighlight = document.getElementById('promo-image-highlight').checked;
-                if (!name || !start || !end || start > end) {
-                    alert('Lengkapi nama promo dan pastikan periode tanggal valid.');
-                    return;
-                }
-                const promo = {
-                    id: state.editPromoId || ('promo-' + Date.now()),
-                    name: name,
-                    description: description,
-                    start: start,
-                    end: end,
-                    highlight: document.getElementById('promo-highlight').checked,
-                    imageFolder: imageFolder,
-                    imageHighlight: imageHighlight
-                };
-                const previousPromos = state.promos.map(function(item) { return Object.assign({}, item); });
-                const previousImages = state.promoImages.map(function(item) { return Object.assign({}, item); });
-                const previousPromo = state.promos.find(function(item) { return item.id === promo.id; });
-                if (previousPromo && previousPromo.imageFolder && previousPromo.imageFolder !== imageFolder) {
-                    state.promoImages.forEach(function(image) {
-                        if (image.promoId === promo.id) {
-                            delete image.promoId;
-                            image.highlight = false;
-                        }
-                    });
-                }
-                const index = state.promos.findIndex(function(item) { return item.id === promo.id; });
-                if (index >= 0)
-                    state.promos[index] = promo;
-                else
-                    state.promos.push(promo);
-                if (state.pendingPromoImages.length) {
-                    state.promoImages = state.promoImages.filter(function(image) {
-                        return image.promoId !== promo.id || image.folder !== imageFolder;
-                    }).concat(state.pendingPromoImages.map(function(image) {
-                        return Object.assign({}, image, {
-                            promoId: promo.id,
-                            folder: imageFolder,
-                            highlight: imageHighlight
-                        });
-                    }));
-                } else if (imageFolder) {
-                    state.promoImages.forEach(function(image) {
-                        if (image.folder === imageFolder) {
-                            image.promoId = promo.id;
-                            image.highlight = imageHighlight;
-                        }
-                    });
-                }
-                savePromos();
-                if (!savePromoImages()) {
-                    state.promos = previousPromos;
-                    state.promoImages = previousImages;
-                    savePromos();
-                    render();
-                    return;
-                }
-                addPromo();
-                render();
-                startPromoRotation();
-                startPromoBannerRotation();
-            }
-            function deletePromo(id) {
-                if (!requireAdmin())
-                    return;
-                if (!confirm('Hapus promo ini?'))
-                    return;
-                state.promos = state.promos.filter(function(item) { return item.id !== id; });
-                state.promoImages.forEach(function(image) {
-                    if (image.promoId === id) {
-                        delete image.promoId;
-                        image.highlight = false;
-                    }
-                });
-                savePromos();
-                savePromoImages();
-                render();
-                startPromoBannerRotation();
-            }
-            function isPromoImageFile(file) {
-                return /^image\/(png|jpeg)$/.test(file.type) || /\.(png|jpe?g)$/i.test(file.name);
-            }
-            function uploadPromoFolder(event) {
-                if (!requireAdmin()) {
-                    event.target.value = '';
-                    return;
-                }
-                const files = Array.from(event.target.files || []).filter(isPromoImageFile);
-                if (!files.length) {
-                    alert('Folder tidak berisi file PNG atau JPEG.');
-                    return;
-                }
-                const firstPath = files[0].webkitRelativePath || '';
-                const folderName = firstPath.split('/').length > 1 ? firstPath.split('/')[0] : 'Galeri Umum';
-                const previousImages = state.promoImages;
-                Promise.all(files.map(readPromoImageFile)).then(function(images) {
-                    state.promoImages = state.promoImages.concat(images.map(function(image, index) {
-                        return Object.assign({}, image, {
-                            id: 'image-' + Date.now() + '-' + index,
-                            folder: folderName,
-                            highlight: false
-                        });
-                    }));
-                    if (!savePromoImages()) {
-                        state.promoImages = previousImages;
-                        return;
-                    }
-                    state.promoFolderOpen[folderName] = true;
-                    render();
-                    startPromoRotation();
-                    startPromoBannerRotation();
-                }).catch(function(error) {
-                    alert('Gagal membaca folder gambar: ' + error.message);
-                });
-            }
-            function readPromoImageFile(file) {
-                return new Promise(function(resolve, reject) {
-                    const reader = new FileReader();
-                    reader.onerror = function() { reject(new Error('File ' + file.name + ' tidak dapat dibaca.')); };
-                    reader.onload = function() {
-                        const data = String(reader.result);
-                        const probe = new Image();
-                        probe.onerror = function() { reject(new Error('Gambar ' + file.name + ' tidak valid.')); };
-                        probe.onload = function() {
-                            resolve({
-                                name: file.name,
-                                type: file.type,
-                                data: data,
-                                orientation: probe.naturalHeight > probe.naturalWidth ? 'portrait' : 'landscape'
-                            });
-                        };
-                        probe.src = data;
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-            function uploadPromoFolderForForm(event) {
-                if (!requireAdmin()) {
-                    event.target.value = '';
-                    return;
-                }
-                const files = Array.from(event.target.files || []).filter(isPromoImageFile);
-                if (!files.length) {
-                    alert('Pilih folder yang berisi gambar PNG atau JPEG.');
-                    return;
-                }
-                const firstPath = files[0].webkitRelativePath || '';
-                const folderName = firstPath.split('/').length > 1 ? firstPath.split('/')[0] : 'Galeri Umum';
-                state.pendingPromoUploadLoading = true;
-                document.getElementById('promo-folder-upload-status').textContent = 'Membaca ' + files.length + ' gambar...';
-                Promise.all(files.map(readPromoImageFile)).then(function(images) {
-                    state.pendingPromoFolder = folderName;
-                    state.pendingPromoImages = images;
-                    state.pendingPromoUploadLoading = false;
-                    document.getElementById('promo-folder-existing').value = '';
-                    document.getElementById('promo-folder-upload-status').textContent =
-                        folderName + ' · ' + images.length + ' gambar siap. Klik “Simpan Promo” untuk menayangkan ke semua pengguna.';
-                }).catch(function(error) {
-                    state.pendingPromoImages = [];
-                    state.pendingPromoFolder = '';
-                    state.pendingPromoUploadLoading = false;
-                    alert('Gagal membaca folder gambar: ' + error.message);
-                });
-            }
-            function promoImagesFor(promo) {
-                return state.promoImages.filter(function(image) {
-                    return image.promoId === promo.id || (!image.promoId && promo.imageFolder && image.folder === promo.imageFolder);
-                });
-            }
-            function promoForImage(image) {
-                return state.promos.find(function(promo) {
-                    return promo.id === image.promoId || (!image.promoId && promo.imageFolder && promo.imageFolder === image.folder);
-                });
-            }
-            function openPromoImage(id) {
-                const image = state.promoImages.find(function(item) { return item.id === id; });
-                if (!image)
-                    return;
-                const existing = document.querySelector('.promo-image-lightbox');
-                if (existing)
-                    existing.remove();
-                state.promoImagePreviewId = id;
-                document.body.insertAdjacentHTML('beforeend',
-                    '<div class="promo-image-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar promo" onclick="if(event.target===this)closePromoImage()">' +
-                    '<div class="promo-image-lightbox-head"><strong>' + escapeHtml(image.name) + '</strong><button type="button" onclick="closePromoImage()">Tutup ✕</button></div>' +
-                    '<img src="' + image.data + '" alt="' + escapeHtml(image.name) + '">' +
-                    '<div class="promo-image-lightbox-actions"><span>' + escapeHtml(image.folder || 'Galeri Umum') + '</span><button type="button" onclick="downloadPromoImage(\'' + image.id + '\')">Unduh gambar</button></div></div>');
-            }
-            function closePromoImage() {
-                state.promoImagePreviewId = null;
-                const lightbox = document.querySelector('.promo-image-lightbox');
-                if (lightbox)
-                    lightbox.remove();
-            }
-            function selectPromoFolder(folder) {
-                if (!requireAdmin())
-                    return;
-                state.pendingPromoFolder = '';
-                state.pendingPromoImages = [];
-                state.pendingPromoUploadLoading = false;
-                document.getElementById('promo-folder-upload').value = '';
-                document.getElementById('promo-folder-upload-status').textContent =
-                    folder ? 'Folder terkait: ' + folder : 'Belum ada folder baru dipilih.';
-            }
-            function setPromoImageOrientation(image) {
-                const card = image.closest('.promo-image-card');
-                if (card)
-                    card.classList.toggle('portrait', image.naturalHeight > image.naturalWidth);
-            }
-            function setPromoStageImageOrientation(image) {
-                const stage = image.closest('.promo-stage');
-                if (stage)
-                    stage.classList.toggle('portrait', image.naturalHeight > image.naturalWidth);
-            }
-            function setPromoBannerImageOrientation(image) {
-                const slide = image.closest('[data-promo-slide]');
-                const slider = image.closest('.promo-banner-slider');
-                if (!slide || !slider)
-                    return;
-                slide.dataset.orientation = image.naturalHeight > image.naturalWidth ? 'portrait' : 'landscape';
-                if (slide.dataset.promoSlide !== String(state.promoBannerIndex))
-                    return;
-                const portrait = slide.dataset.orientation === 'portrait';
-                slider.classList.toggle('portrait', portrait);
-                if (portrait) {
-                    slider.style.setProperty('--promo-image-ratio', image.naturalWidth + ' / ' + image.naturalHeight);
-                    const maxHeight = Math.min(window.innerHeight * 0.8, 620);
-                    const availableWidth = slider.parentElement ? slider.parentElement.clientWidth : 420;
-                    const width = Math.min(420, availableWidth, maxHeight * image.naturalWidth / image.naturalHeight);
-                    slider.style.width = 'min(100%, ' + Math.round(width) + 'px)';
-                } else {
-                    slider.style.removeProperty('--promo-image-ratio');
-                    slider.style.removeProperty('width');
-                }
-            }
-            window.addEventListener('resize', function() {
-                const activeImage = document.querySelector('[data-promo-slide="' + state.promoBannerIndex + '"] img');
-                if (activeImage)
-                    setPromoBannerImageOrientation(activeImage);
-            });
-            function downloadPromoImage(id) {
-                const image = state.promoImages.find(function(item) { return item.id === id; });
-                if (!image)
-                    return;
-                const link = document.createElement('a');
-                link.href = image.data;
-                link.download = image.name;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-            }
-            function deletePromoImage(id) {
-                if (!requireAdmin())
-                    return;
-                const image = state.promoImages.find(function(item) { return item.id === id; });
-                if (!image)
-                    return;
-                if (!confirm('Hapus gambar "' + image.name + '" dari galeri promo?'))
-                    return;
-                state.promoImages = state.promoImages.filter(function(item) { return item.id !== id; });
-                syncPromoImageHighlight(image);
-                savePromoImages();
-                savePromos();
-                render();
-                startPromoBannerRotation();
-            }
-            function deletePromoFolder(folder) {
-                if (!requireAdmin())
-                    return;
-                const images = state.promoImages.filter(function(image) { return (image.folder || 'Galeri Umum') === folder; });
-                if (!images.length)
-                    return;
-                if (!confirm('Hapus folder "' + folder + '" beserta ' + images.length + ' gambar dari galeri promo?'))
-                    return;
-                state.promoImages = state.promoImages.filter(function(image) { return (image.folder || 'Galeri Umum') !== folder; });
-                images.forEach(syncPromoImageHighlight);
-                state.promoFolderHighlight = state.promoFolderHighlight === folder ? '' : state.promoFolderHighlight;
-                savePromoImages();
-                savePromos();
-                render();
-                startPromoBannerRotation();
-            }
-            function syncPromoImageHighlight(image) {
-                const promo = state.promos.find(function(item) {
-                    return item.id === image.promoId || (!image.promoId && item.imageFolder === image.folder);
-                });
-                if (!promo)
-                    return;
-                const promoImages = promoImagesFor(promo);
-                promo.imageHighlight = promoImages.length > 0 && promoImages.every(function(item) { return item.highlight; });
-            }
-            function togglePromoFolder(folder) {
-                state.promoFolderOpen[folder] = !state.promoFolderOpen[folder];
-                render();
-            }
-            function toggleUserPromoFolder(button) {
-                const promoId = button && button.dataset ? button.dataset.promoId : '';
-                if (!promoId)
-                    return;
-                state.userPromoOpenId = state.userPromoOpenId === promoId ? '' : promoId;
-                render();
-            }
-            function setPromoFolderHighlight(folder) {
-                if (!requireAdmin())
-                    return;
-                const current = state.promoImages.some(function(image) {
-                    return image.folder === folder && image.highlight;
-                });
-                state.promoFolderHighlight = current ? '' : folder;
-                state.promoImages.forEach(function(image) {
-                    image.highlight = state.promoFolderHighlight === folder && image.folder === folder;
-                });
-                savePromoImages();
-                state.promos.forEach(function(promo) {
-                    if (promo.imageFolder === folder)
-                        promo.imageHighlight = state.promoFolderHighlight === folder;
-                });
-                savePromos();
-                render();
-                startPromoBannerRotation();
-            }
-            function setPromoImageHighlight(id) {
-                if (!requireAdmin())
-                    return;
-                const image = state.promoImages.find(function(item) { return item.id === id; });
-                if (!image)
-                    return;
-                image.highlight = !image.highlight;
-                savePromoImages();
-                syncPromoImageHighlight(image);
-                savePromos();
-                render();
-                startPromoBannerRotation();
-            }
-            function downloadAllPromoImages(folder) {
-                const images = folder ? state.promoImages.filter(function(image) {
-                    return (image.folder || 'Galeri Umum') === folder;
-                }) : state.promoImages;
-                downloadPromoImageList(images);
-            }
-            function downloadPromoImagesForPromo(promoId) {
-                const promo = state.promos.find(function(item) { return item.id === promoId; });
-                if (!promo)
-                    return;
-                downloadPromoImageList(promoImagesFor(promo));
-            }
-            function downloadPromoImageList(images) {
-                if (!images.length) {
-                    alert('Belum ada gambar promo.');
-                    return;
-                }
-                images.forEach(function(image, index) {
-                    setTimeout(function() {
-                        const link = document.createElement('a');
-                        link.href = image.data;
-                        link.download = image.name;
-                        document.body.appendChild(link);
-                        link.click();
-                        link.remove();
-                    }, index * 250);
-                });
-            }
-            function setPromoSpeed(value) {
-                if (!requireAdmin())
-                    return;
-                state.promoSpeed = Number(value) || 5;
-                savePromoSpeed();
-                render();
-                startPromoRotation();
-                startPromoBannerRotation();
-            }
-            function activePromos() {
-                const today = todayISO();
-                return state.promos
-                    .filter(function(item) { return item.highlight && item.start <= today && item.end >= today; })
-                    .sort(function(a, b) { return a.start.localeCompare(b.start); });
-            }
-
             /* ============ STATE ============ */
             /*BAKED_START*/
             const BAKED_RAW = null;
@@ -52813,27 +52243,12 @@
             }
             const BAKED_WEEKLY_RANGE = initialWeeklyRangeForData(BAKED_RAW);
             let state = {
-                page: 'dashboard',
                 adminAuthenticated: false,
                 adminLoginOpen: false,
                 adminLoginError: '',
                 adminLoginUsername: '',
                 displaySettings: loadDisplaySettings(),
                 displaySettingsOpen: false,
-                promos: loadPromos(),
-                promoSpeed: loadPromoSpeed(),
-                promoImages: loadPromoImages(),
-                editPromoId: null,
-                pendingPromoImages: [],
-                pendingPromoFolder: '',
-                pendingPromoUploadLoading: false,
-                promoImagePreviewId: null,
-                promoFormDraft: null,
-                promoIndex: 0,
-                userPromoOpenId: '',
-                promoBannerIndex: 0,
-                promoFolderOpen: {},
-                promoFolderHighlight: '',
                 raw: BAKED_RAW,
                 rawFull: BAKED_RAW,
                 // data lengkap seluruh area; state.raw = tampilan yang sudah disaring menurut Area terpilih
@@ -57890,7 +57305,6 @@
                 'Bahasa / Language': 'Language',
                 'Promo Berjalan': 'Active Promotions',
                 'PROMO BERJALAN': 'ACTIVE PROMOTIONS',
-                'PPT Publik': 'Public PPT',
                 'TOP 10 METODE DETAIL': 'TOP 10 PAYMENT METHODS',
                 'Metode': 'Method',
                 'Urutkan': 'Sort by',
@@ -58397,18 +57811,6 @@
                 let focusKey = null
                   , selStart = null
                   , selEnd = null;
-                const promoForm = document.querySelector('.promo-editor');
-                if (promoForm) {
-                    state.promoFormDraft = {
-                        name: document.getElementById('promo-name').value,
-                        description: document.getElementById('promo-description').value,
-                        start: document.getElementById('promo-start').value,
-                        end: document.getElementById('promo-end').value,
-                        highlight: document.getElementById('promo-highlight').checked,
-                        imageHighlight: document.getElementById('promo-image-highlight').checked,
-                        folder: document.getElementById('promo-folder-existing').value
-                    };
-                }
                 if (active && active.dataset && active.dataset.focuskey && active.dataset.focuskey !== 'dateFrom' && active.dataset.focuskey !== 'dateTo') {
                     focusKey = active.dataset.focuskey;
                     if ('selectionStart' in active) {
@@ -61003,31 +60405,9 @@
                 return '';
             }
 
-            function getPromoHighlights() {
-                return state.promoImages.filter(function(image) {
-                    if (!image.highlight)
-                        return false;
-                    const linkedPromo = image.promoId
-                        ? state.promos.find(function(promo) { return promo.id === image.promoId; })
-                        : state.promos.find(function(promo) { return promo.imageFolder && promo.imageFolder === image.folder; });
-                    return !linkedPromo || (linkedPromo.highlight && linkedPromo.start <= todayISO() && linkedPromo.end >= todayISO());
-                });
-            }
-
             function renderEmptyBanner() {
                 const text = state.displaySettings.tickerText || 'Selamat datang di Dashboard Tangsel 2';
                 return '<section class="promo-marquee-block"><div class="promo-marquee"><div class="promo-marquee-track" style="animation-duration:' + Number(state.displaySettings.tickerSpeed || 24) + 's"><span>' + escapeHtml(text) + '</span></div></div></section>';
-            }
-
-            function renderPromoHighlightCard() {
-                const highlights = getPromoHighlights();
-                const slides = highlights.length ? highlights.map(function(image, index) {
-                    return '<div class="promo-banner-slide" data-promo-slide="' + index + '" data-orientation="' + (image.orientation || 'landscape') + '" style="opacity:' + (index === 0 ? '1' : '0') + '"><img src="' + image.data + '" alt="' + escapeHtml(image.name) + '" onload="setPromoBannerImageOrientation(this)"></div>';
-                }).join('') : '<div class="promo-banner-empty"><div><span>✦</span><strong>Highlight Promo</strong><small>Atur folder highlight melalui menu Promo Berjalan</small></div></div>';
-                const key = 'promoHighlight';
-                const collapsed = !!state.collapsed[key];
-                const body = '<div class="promo-banner-slider-wrap"><div class="promo-banner-slider' + (highlights.length && highlights[0].orientation === 'portrait' ? ' portrait' : '') + '">' + slides + '</div></div>';
-                return '<div class="card promo-highlight-card' + (collapsed ? ' collapsed' : '') + '">' + sectionTitleWithToggle(key, 'Promo Highlight', '', true, 'promo-highlight-title') + collapsibleBody(key, body) + '</div>';
             }
 
             function renderStoreFilter(d, focusKey) {
@@ -70619,159 +69999,9 @@
                 return '<td style="text-align:right;font-weight:800;' + bg + 'color:' + color + ';">' + pf(pct) + '%</td>';
             }
 
-            function renderUserPromoPage() {
-                const promos = state.promos.slice().sort(function(a, b) {
-                    return a.start.localeCompare(b.start) || a.name.localeCompare(b.name);
-                });
-                const today = todayISO();
-                const items = promos.map(function(promo) {
-                    const active = promo.highlight && promo.start <= today && promo.end >= today;
-                    const open = state.userPromoOpenId === promo.id;
-                    const images = promoImagesFor(promo);
-                    const folder = promo.imageFolder || (images.length ? images[0].folder : 'Folder belum ditautkan');
-                    const cards = images.map(function(image) {
-                        const promoForImageItem = promoForImage(image);
-                        const dateLabel = promoForImageItem
-                            ? escapeHtml(formatDateLabelShort(promoForImageItem.start)) + ' – ' + escapeHtml(formatDateLabelShort(promoForImageItem.end))
-                            : '';
-                        return '<div class="promo-image-card"><img src="' + image.data + '" alt="' + escapeHtml(image.name) +
-                            '" title="Klik untuk pratinjau penuh" onclick="openPromoImage(\'' + image.id + '\')" onload="setPromoImageOrientation(this)">' +
-                            '<div class="promo-image-name" title="' + escapeHtml(image.name) + '">' + escapeHtml(image.name) + '</div>' +
-                            (dateLabel ? '<div class="promo-image-name">Periode: ' + dateLabel + '</div>' : '') +
-                            '<div class="promo-image-actions" style="grid-template-columns:1fr;"><button type="button" class="promo-user-download" onclick="downloadPromoImage(\'' +
-                            image.id + '\')">Unduh</button></div></div>';
-                    }).join('');
-                    return '<div class="promo-user-entry"><button type="button" class="promo-user-toggle' + (active ? ' active' : '') +
-                        '" data-promo-id="' + escapeHtml(promo.id) + '" aria-expanded="' + (open ? 'true' : 'false') +
-                        '" onclick="toggleUserPromoFolder(this)"><span class="promo-dot"></span><span><span class="promo-item-name">' +
-                        escapeHtml(promo.name) + '</span><span class="promo-item-date">' + escapeHtml(formatDateLabelShort(promo.start)) + ' – ' +
-                        escapeHtml(formatDateLabelShort(promo.end)) + (active ? ' · Sedang berjalan' : promo.highlight ? ' · Belum/sudah berakhir' : ' · Tidak ditampilkan') +
-                        '<br>📁 ' + escapeHtml(folder) + '</span></span><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>' +
-                        (open ? '<div class="promo-user-folder"><div class="promo-user-folder-header"><strong>Folder: ' + escapeHtml(folder) +
-                            ' · ' + images.length + ' gambar</strong>' + (images.length ? '<button type="button" class="btn promo-user-download" data-promo-id="' +
-                            escapeHtml(promo.id) + '" onclick="downloadPromoImagesForPromo(this.dataset.promoId)">↓ Unduh Semua</button>' : '') +
-                            '</div>' + (images.length ? '<div class="promo-image-grid">' + cards + '</div>' :
-                            '<div class="promo-user-folder-empty">Belum ada gambar pada folder promo ini.</div>') + '</div>' : '') + '</div>';
-                }).join('');
-                const activePromosNow = activePromos();
-                state.promoIndex = activePromosNow.length ? state.promoIndex % activePromosNow.length : 0;
-                const promo = activePromosNow.length ? activePromosNow[state.promoIndex] : null;
-                const promoImages = promo ? promoImagesFor(promo) : [];
-                const featuredImage = promoImages.length ? promoImages[state.promoIndex % promoImages.length] : null;
-                const preview = promo
-                    ? '<div class="promo-stage' + (featuredImage && featuredImage.orientation === 'portrait' ? ' portrait' : '') + '" id="promo-stage">' +
-                        (featuredImage ? '<img class="promo-stage-image" src="' + featuredImage.data + '" alt="' + escapeHtml(featuredImage.name) + '" onload="setPromoStageImageOrientation(this)">' : '') +
-                        '<div class="promo-stage-content"><span class="promo-stage-label">PROMO BERJALAN</span><h2 id="promo-stage-title">' + escapeHtml(promo.name) +
-                        '</h2><p id="promo-stage-description">' + escapeHtml(promo.description || 'Nikmati penawaran spesial pada periode promo yang berjalan.') + '</p></div></div>'
-                    : '<div class="promo-empty-preview">Belum ada promo highlight<br>yang sedang berjalan.</div>';
-                return '<div class="promo-page">' + renderNavigation() +
-                    '<section class="promo-preview promo-user-running"><div class="promo-preview-title">Promo Berjalan</div>' + preview + '</section>' +
-                    '<section class="promo-readonly"><div class="promo-editor-title">Daftar Promo</div><div class="promo-user-list">' +
-                    (items || '<div style="font-size:12px;color:var(--muted);">Belum ada promo.</div>') + '</div></section></div>';
-            }
-            function renderPromoPage() {
-                if (!state.adminAuthenticated)
-                    return renderUserPromoPage();
-                const promos = state.promos.slice().sort(function(a, b) {
-                    return a.start.localeCompare(b.start) || a.name.localeCompare(b.name);
-                });
-                const today = todayISO();
-                const items = promos.map(function(promo) {
-                    const active = promo.highlight && promo.start <= today && promo.end >= today;
-                    return '<div class="promo-item' + (active ? '' : ' inactive') + '">' +
-                        '<span class="promo-dot"></span><div><div class="promo-item-name">' + escapeHtml(promo.name) + '</div>' +
-                        '<div class="promo-item-date">' + escapeHtml(formatDateLabelShort(promo.start)) + ' – ' + escapeHtml(formatDateLabelShort(promo.end)) +
-                            (promo.highlight ? ' · Highlight' : ' · Tidak ditampilkan') + (promo.imageFolder ? ' · Folder: ' + escapeHtml(promo.imageFolder) : '') + '</div></div>' +
-                        '<div class="promo-actions"><button onclick="editPromo(\'' + promo.id + '\')" title="Edit">✎</button><button onclick="deletePromo(\'' + promo.id + '\')" title="Hapus">🗑</button></div></div>';
-                }).join('');
-                const folders = [];
-                state.promoImages.forEach(function(image) {
-                    if (folders.indexOf(image.folder || 'Galeri Umum') < 0)
-                        folders.push(image.folder || 'Galeri Umum');
-                });
-                const highlightImages = state.promoImages.filter(function(image) { return image.highlight; });
-                const highlightBox = '<div class="promo-highlight-box"><div style="grid-column:1/-1;font-size:11px;font-weight:900;color:var(--blue);">⭐ Folder Highlight (' + highlightImages.length + ' gambar)</div>' +
-                    (highlightImages.map(function(image) {
-                        const promo = promoForImage(image);
-                        const dateLabel = promo ? escapeHtml(formatDateLabelShort(promo.start)) + ' – ' + escapeHtml(formatDateLabelShort(promo.end)) : '';
-                        return '<div class="promo-image-card"><img src="' + image.data + '" alt="' + escapeHtml(image.name) + '" title="Klik untuk pratinjau penuh" onclick="openPromoImage(\'' + image.id + '\')" onload="setPromoImageOrientation(this)"><div class="promo-image-name">' + escapeHtml(image.name) + '</div>' +
-                            (dateLabel ? '<div class="promo-image-name">Periode: ' + dateLabel + '</div>' : '') +
-                            '<div class="promo-image-actions"><button onclick="setPromoImageHighlight(\'' + image.id + '\')">Batal</button><button onclick="downloadPromoImage(\'' + image.id + '\')">Unduh</button><button class="delete" onclick="deletePromoImage(\'' + image.id + '\')">Hapus</button></div></div>';
-                    }).join('') || '<div style="grid-column:1/-1;font-size:11px;color:var(--muted);padding:8px;">Belum ada gambar highlight.</div>') + '</div>';
-                const folderItems = folders.map(function(folder) {
-                    const images = state.promoImages.filter(function(image) { return (image.folder || 'Galeri Umum') === folder; });
-                    const isHighlight = images.length > 0 && images.every(function(image) { return image.highlight; });
-                    const folderPromo = state.promos.find(function(promo) {
-                        return promo.imageFolder === folder || images.some(function(image) { return image.promoId === promo.id; });
-                    });
-                    const folderPeriod = folderPromo
-                        ? ' · ' + escapeHtml(folderPromo.name) + ': ' + escapeHtml(formatDateLabelShort(folderPromo.start)) + ' – ' + escapeHtml(formatDateLabelShort(folderPromo.end))
-                        : '';
-                    const open = state.promoFolderOpen[folder] !== false;
-                    const cards = images.map(function(image) {
-                        const promo = promoForImage(image);
-                        const dateLabel = promo ? escapeHtml(formatDateLabelShort(promo.start)) + ' – ' + escapeHtml(formatDateLabelShort(promo.end)) : '';
-                        return '<div class="promo-image-card"><img src="' + image.data + '" alt="' + escapeHtml(image.name) + '" title="Klik untuk pratinjau penuh" onclick="openPromoImage(\'' + image.id + '\')" onload="setPromoImageOrientation(this)"><div class="promo-image-name" title="' + escapeHtml(image.name) + '">' +
-                            escapeHtml(image.name) + '</div>' + (dateLabel ? '<div class="promo-image-name">Periode: ' + dateLabel + '</div>' : '') +
-                            '<div class="promo-image-actions"><button onclick="setPromoImageHighlight(\'' + image.id + '\')">' + (image.highlight ? '★ Highlight' : '☆ Jadikan') + '</button><button onclick="downloadPromoImage(\'' + image.id + '\')">Unduh</button><button class="delete" onclick="deletePromoImage(\'' + image.id + '\')">Hapus</button></div></div>';
-                    }).join('');
-                    return '<div class="promo-folder"><div class="promo-folder-header' + (isHighlight ? ' highlight' : '') + '"><button type="button" onclick="togglePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')" style="border:0;background:transparent;color:var(--blue);padding:0;">' + (open ? 'Tutup' : 'Buka') + '</button><span class="promo-folder-name" onclick="togglePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">' + escapeHtml(folder) + '<span class="promo-folder-count">' + images.length + ' gambar' + folderPeriod + '</span></span><button type="button" class="btn" onclick="setPromoFolderHighlight(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">' + (isHighlight ? '★ Highlight Aktif' : '☆ Jadikan Highlight') + '</button><button type="button" class="btn" onclick="downloadAllPromoImages(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">Unduh Semua</button><button type="button" class="btn" title="Hapus seluruh folder" onclick="deletePromoFolder(\'' + escapeHtml(folder).replace(/'/g,'&#39;') + '\')">🗑 Hapus</button></div>' +
-                        (open ? '<div class="promo-folder-body"><div class="promo-image-grid">' + cards + '</div></div>' : '') + '</div>';
-                }).join('');
-                const activePromosNow = activePromos();
-                const preview = activePromosNow.length ? (function() {
-                    state.promoIndex = state.promoIndex % activePromosNow.length;
-                    const promo = activePromosNow[state.promoIndex];
-                    const promoImages = promoImagesFor(promo);
-                    const featuredImage = promoImages.length ? promoImages[0] : null;
-                    return '<div class="promo-stage' + (featuredImage && featuredImage.orientation === 'portrait' ? ' portrait' : '') + '" id="promo-stage">' +
-                        (featuredImage ? '<img class="promo-stage-image" src="' + featuredImage.data + '" alt="' + escapeHtml(featuredImage.name) + '" onload="setPromoStageImageOrientation(this)">' : '') +
-                        '<div class="promo-stage-content"><span class="promo-stage-label">PROMO BERJALAN</span><h2 id="promo-stage-title">' +
-                        escapeHtml(promo.name) + '</h2><p id="promo-stage-description">' + escapeHtml(promo.description || 'Nikmati penawaran spesial pada periode promo yang berjalan.') +
-                        '</p></div></div>';
-                })() : '<div class="promo-empty-preview">Belum ada promo highlight<br>yang sedang berjalan.</div>';
-                const foldersForSelect = folders.slice().sort(function(a, b) { return a.localeCompare(b, 'id'); });
-                const formPromo = state.promos.find(function(promo) { return promo.id === state.editPromoId; });
-                const draft = state.promoFormDraft || {};
-                const formName = draft.name !== undefined ? draft.name : (formPromo ? formPromo.name : '');
-                const formDescription = draft.description !== undefined ? draft.description : (formPromo ? formPromo.description : '');
-                const formStart = draft.start !== undefined ? draft.start : (formPromo ? formPromo.start : today);
-                const formEnd = draft.end !== undefined ? draft.end : (formPromo ? formPromo.end : today);
-                const formHighlight = draft.highlight !== undefined ? draft.highlight : (formPromo ? formPromo.highlight : true);
-                const formImageHighlight = draft.imageHighlight !== undefined ? draft.imageHighlight : (formPromo ? formPromo.imageHighlight !== false : true);
-                const selectedFolder = draft.folder !== undefined ? draft.folder : (formPromo ? formPromo.imageFolder || '' : '');
-                const uploadStatus = state.pendingPromoUploadLoading
-                    ? 'Sedang membaca folder gambar...'
-                    : state.pendingPromoFolder
-                        ? state.pendingPromoFolder + ' · ' + state.pendingPromoImages.length + ' gambar siap ditautkan'
-                        : (selectedFolder ? 'Folder terkait: ' + selectedFolder : 'Belum ada folder baru dipilih.');
-                return '<div class="promo-page">' +
-                    renderNavigation() + renderDisplaySettings() +
-                    '<div class="promo-layout"><form class="promo-editor" onsubmit="savePromoForm(event)">' +
-                    '<div class="promo-editor-title" id="promo-editor-title">Tambah Promo</div><div class="promo-form-grid">' +
-                    '<label class="promo-field">Nama promo<input id="promo-name" maxlength="80" value="' + escapeHtml(formName) + '" placeholder="Contoh: Promo Gadget Akhir Bulan"></label>' +
-                    '<label class="promo-field">Deskripsi<textarea id="promo-description" maxlength="220" placeholder="Tuliskan informasi atau keuntungan promo">' + escapeHtml(formDescription) + '</textarea></label>' +
-                    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><label class="promo-field">Tanggal mulai<input id="promo-start" type="date" value="' + escapeHtml(formStart) + '"></label><label class="promo-field">Tanggal berakhir<input id="promo-end" type="date" value="' + escapeHtml(formEnd) + '"></label></div>' +
-                    '<label class="promo-check"><input id="promo-highlight" type="checkbox"' + (formHighlight ? ' checked' : '') + '> Tampilkan sebagai promo highlight</label>' +
-                    '<label class="promo-field">Folder foto promo<select id="promo-folder-existing" onchange="selectPromoFolder(this.value)"><option value="">Pilih folder yang sudah diunggah</option>' +
-                    foldersForSelect.map(function(folder) { return '<option value="' + escapeHtml(folder) + '"' + (selectedFolder === folder ? ' selected' : '') + '>' + escapeHtml(folder) + '</option>'; }).join('') +
-                    '</select></label><label class="promo-folder-button"><input id="promo-folder-upload" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" webkitdirectory directory multiple onchange="uploadPromoFolderForForm(event)"><strong>＋ Unggah Folder Foto untuk Promo Ini</strong><span id="promo-folder-upload-status">' + escapeHtml(uploadStatus) + '</span></label>' +
-                    '<label class="promo-check"><input id="promo-image-highlight" type="checkbox"' + (formImageHighlight ? ' checked' : '') + '> Masukkan foto folder ini ke folder Highlight</label>' +
-                    '<label class="promo-field">Kecepatan rotasi highlight<select id="promo-speed" onchange="setPromoSpeed(this.value)">' +
-                    '<option value="3"' + (state.promoSpeed === 3 ? ' selected' : '') + '>Cepat · 3 detik</option><option value="5"' + (state.promoSpeed === 5 ? ' selected' : '') + '>Normal · 5 detik</option><option value="8"' + (state.promoSpeed === 8 ? ' selected' : '') + '>Lambat · 8 detik</option><option value="12"' + (state.promoSpeed === 12 ? ' selected' : '') + '>Sangat lambat · 12 detik</option>' +
-                    '</select></label><button class="btn" type="submit" style="background:var(--green);border-color:var(--green);color:#fff;">Simpan Promo</button></div>' +
-                    '<div class="promo-list">' + (items || '<div style="font-size:12px;color:var(--muted);">Belum ada promo.</div>') + '</div></form>' +
-                    '<div class="promo-preview"><div class="promo-preview-title">Preview Promo Highlight</div>' + preview +
-                    '<div class="promo-image-tools"><label class="promo-folder-button"><input type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" webkitdirectory directory multiple onchange="uploadPromoFolder(event)"><strong>＋ Unggah Folder Gambar Promo</strong><span>Format PNG atau JPEG</span></label>' +
-                    '<div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:11px;font-weight:900;color:var(--text-mid);">Galeri Promo (' + state.promoImages.length + ')</div><button class="btn" type="button" onclick="downloadAllPromoImages()">↓ Unduh Semua</button></div>' +
-                    highlightBox + '<div class="promo-folder-list">' + (folderItems || '<div style="font-size:11px;color:var(--muted);padding:10px;text-align:center;">Belum ada folder yang diunggah.</div>') + '</div></div></div></div></div>';
-            }
-
             function buildAppHTML() {
                 const d = computeDerived();
-                if (state.page === 'promo')
-                    return renderPromoPage();
-                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + '<div class="daily-promo-layout">' + renderDailyCard(d) + renderPromoHighlightCard() + '</div>' + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d) + renderWeeklyDetail();
+                return renderDisplaySettings() + '<div class="dashboard-header-layout">' + renderHeader(d) + renderNavigation() + '</div>' + renderEmptyBanner() + '<div class="row1">' + renderKPI(d) + renderWeeklyCard(d) + renderCategoryCard(d) + '</div>' + renderDailyCard(d) + renderBrandRow(d) + renderStoreSection(d) + '<div class="row-top">' + renderTopStoreCard(d) + renderTopSalesCard(d) + '</div>' + renderSalesAchievementCard(d) + renderPaymentCard(d) + renderRacingPopup(d) + renderSamIncPopup(d) + renderSamSumPopup(d) + renderSamSchemePopup(d) + renderWeeklyDetail();
             }
 
             /* ============ DOWNLOAD SLIDE SEBAGAI GAMBAR (PNG) ============ */
@@ -73560,7 +72790,6 @@
 
             applyThemeToBody();
             render();
-            startPromoBannerRotation();
             window.setTimeout(function () {
                 if (typeof window.ts2FinishInitialLoading === 'function') {
                     window.ts2FinishInitialLoading();
@@ -73581,8 +72810,6 @@
             window.initialWeeklyRangeForData = initialWeeklyRangeForData;
             window.computeDerived = computeDerived;
             window.render = render;
-            window.startPromoBannerRotation = startPromoBannerRotation;
-            window.startPromoRotation = startPromoRotation;
             window.applyThemeToBody = applyThemeToBody;
         </script>
         <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>

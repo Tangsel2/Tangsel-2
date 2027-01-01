@@ -33,7 +33,6 @@ The dashboard data is intentionally public because the user view does not requir
 ## Data behavior
 
 - Master Data and optional separate payment workbooks are stored in Supabase Storage.
-- Admins can upload and delete `.ppt` and `.pptx` files from the separate **PPT Publik** menu. Files and a JSON catalog are stored under `public-ppt/` in the public `dashboard-files` bucket, separate from Report Years data. Visitors can preview with Microsoft Office Online or download the files.
 - Targets, promo information, promo images, display settings, and the selected theme (light, dark, or Navy reference) are stored in the `dashboard_state` row.
 - Public visitors can read the dashboard and download the stored workbooks and promo images.
 - Admin setting changes saved to the shared dashboard state are checked by open user pages every five seconds, including theme changes; selecting a promo opens its linked image folder.
