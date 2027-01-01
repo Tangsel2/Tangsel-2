@@ -123,9 +123,6 @@
       paymentFileVersion,
       theme: window.state.theme,
       targets: window.state.targets,
-      promos: window.state.promos,
-      promoSpeed: window.state.promoSpeed,
-      promoImages: window.state.promoImages,
       displaySettings: window.state.displaySettings
     };
   }
@@ -239,9 +236,6 @@
       state.dateTo = range.to;
     }
     if (payload.targets && typeof payload.targets === "object") state.targets = payload.targets;
-    if (Array.isArray(payload.promos)) state.promos = payload.promos;
-    if (Number.isFinite(Number(payload.promoSpeed))) state.promoSpeed = Number(payload.promoSpeed);
-    if (Array.isArray(payload.promoImages)) state.promoImages = payload.promoImages;
     if (payload.displaySettings && typeof payload.displaySettings === "object") {
       state.displaySettings = Object.assign({}, state.displaySettings, payload.displaySettings);
     }
@@ -280,7 +274,6 @@
     applySavedPayload(data.payload);
     window.render();
     lastSharedUpdatedAt = data.updated_at || null;
-    window.startPromoBannerRotation();
     if (window.state.adminAuthenticated && !hasSharedTheme) {
       window.ts2ScheduleDashboardSave();
     }
@@ -338,8 +331,6 @@
     applySavedPayload(payload);
     lastSharedUpdatedAt = data.updated_at || null;
     window.render();
-    window.startPromoBannerRotation();
-    window.startPromoRotation();
     showStatus("Data dashboard diperbarui otomatis.", false);
   }
 
