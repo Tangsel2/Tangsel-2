@@ -53493,24 +53493,16 @@
                 // sumber utama scope leader, sedangkan mapping Target hanya menjadi fallback bila STO kosong.
                 const allTargetResults = Object.keys(targetsByMonthResult).map(k => targetsByMonthResult[k]).concat(defaultTargetResult ? [defaultTargetResult] : []);
                 const leaderByStoreMerged = {};
-                const targetOnlyStoresSet = new Set();
                 allTargetResults.forEach(tr => {
-                    Object.keys(tr.targets.store).forEach(n => targetOnlyStoresSet.add(n));
                     Object.keys(tr.leaderByStore).forEach(n => {
-                        targetOnlyStoresSet.add(n);
                         leaderByStoreMerged[n] = tr.leaderByStore[n];
                     }
                     );
                 }
                 );
                 Object.keys(storeReference.storeLeaderByStore).forEach(function(store) {
-                    targetOnlyStoresSet.add(store);
                     leaderByStoreMerged[store] = storeReference.storeLeaderByStore[store];
                 });
-                Object.keys(brandTargetResult.targets).forEach(n => targetOnlyStoresSet.add(n));
-                const targetOnlyStores = [...targetOnlyStoresSet].filter(name => !storeCodes.includes(name));
-                if (targetOnlyStores.length)
-                    storeCodes = [...storeCodes, ...targetOnlyStores];
 
                 // Target per Leader per grup (DEVICE/ACC/VAS): master data hanya punya target per toko total,
                 // jadi di sini dipecah proporsional berdasar porsi grup di target ALL BUSSINES bulan tsb.
