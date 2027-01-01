@@ -188,7 +188,7 @@
     const { data } = requireClient().storage.from(BUCKET).getPublicUrl(path);
     const url = new URL(data.publicUrl);
     url.searchParams.set("v", version || String(Date.now()));
-    const response = await fetch(url.toString());
+    const response = await fetch(url.toString(), { cache: "no-store" });
     if (!response.ok) {
       throw new Error("Gagal mengunduh file dari Supabase (HTTP " + response.status + ").");
     }
@@ -363,7 +363,7 @@
     const path = "master/master.xlsx";
     const { error } = await client.storage.from(BUCKET).upload(path, file, {
       upsert: true,
-      cacheControl: "3600",
+      cacheControl: "0",
       contentType: file.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     });
     if (error) throw error;
@@ -389,7 +389,7 @@
     const path = "payment/payment.xlsx";
     const { error } = await client.storage.from(BUCKET).upload(path, file, {
       upsert: true,
-      cacheControl: "3600",
+      cacheControl: "0",
       contentType: file.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     });
     if (error) throw error;

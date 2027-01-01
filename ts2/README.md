@@ -1,5 +1,5 @@
 # Tangsel 2 dashboard
 
-The dashboard currently runs as a static, read-only frontend. Admin, shared dashboard data, public presentations, and uploaded Stock Monitoring data are unavailable because no backend is configured.
+The public dashboard uses Supabase Auth, Postgres, and Storage. Admin actions are restricted to user IDs registered in `dashboard_admins`. The DOS Stock Monitoring page reads the latest Master Data workbook from the public `dashboard-files` Storage bucket.
 
-Serve this directory over HTTP(S) to view the dashboard UI.
+See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) and run [supabase-setup.sql](./supabase-setup.sql) in the Supabase SQL Editor before the first upload.
