@@ -42195,7 +42195,7 @@
                 left: 0;
                 z-index: 4;
                 padding: 7px 10px;
-                background: rgba(74, 222, 156, .16) !important;
+                background: #163b35 !important;
                 color: var(--green);
                 text-align: left;
                 letter-spacing: .08em;
@@ -42205,7 +42205,7 @@
             }
 
             .daily-sales-pivot tbody .daily-sales-section td {
-                background: rgba(74, 222, 156, .10) !important;
+                background: #163b35 !important;
                 color: var(--text-strong);
                 font-weight: 800;
                 border-top: 2px solid var(--green);
@@ -42239,7 +42239,25 @@
             }
 
             .daily-sales-pivot tbody .daily-sales-operator-brand td {
-                background: rgba(74, 222, 156, .045) !important;
+                background: var(--card) !important;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-provider-indosat th,
+            .daily-sales-pivot tbody .daily-sales-provider-indosat td {
+                background: #f5d547 !important;
+                color: #1f1a00 !important;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-provider-xl th,
+            .daily-sales-pivot tbody .daily-sales-provider-xl td {
+                background: #75b9e6 !important;
+                color: #08253a !important;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-provider-telkomsel th,
+            .daily-sales-pivot tbody .daily-sales-provider-telkomsel td {
+                background: #e45b62 !important;
+                color: #ffffff !important;
             }
 
             .daily-sales-pivot .daily-sales-empty {
@@ -65380,7 +65398,12 @@
                     if (!entry)
                         return '';
                     const label = provider === 'XL Axiata' ? 'XL' : provider;
-                    return dataRow(label, entry.cells, 'daily-sales-brand daily-sales-operator-brand');
+                    const providerClass = provider === 'Indosat'
+                        ? 'daily-sales-provider-indosat'
+                        : provider === 'XL Axiata'
+                            ? 'daily-sales-provider-xl'
+                            : 'daily-sales-provider-telkomsel';
+                    return dataRow(label, entry.cells, 'daily-sales-brand daily-sales-operator-brand ' + providerClass);
                 }).join('');
                 const sectionRow = function(label, cells) {
                     const totals = byDay.map(function(day) {
