@@ -42193,7 +42193,7 @@
             .daily-sales-pivot tbody .daily-sales-section th {
                 position: sticky;
                 left: 0;
-                z-index: 4;
+                z-index: 9;
                 padding: 7px 10px;
                 background: #163b35 !important;
                 color: var(--green);
@@ -42242,20 +42242,23 @@
                 background: var(--card) !important;
             }
 
-            .daily-sales-pivot tbody .daily-sales-provider-indosat th,
-            .daily-sales-pivot tbody .daily-sales-provider-indosat td {
+            .daily-sales-pivot tbody tr.daily-sales-provider-indosat th,
+            .daily-sales-pivot tbody tr.daily-sales-provider-indosat td,
+            .daily-sales-pivot tbody tr.daily-sales-provider-indosat td.is-selected {
                 background: #f5d547 !important;
                 color: #1f1a00 !important;
             }
 
-            .daily-sales-pivot tbody .daily-sales-provider-xl th,
-            .daily-sales-pivot tbody .daily-sales-provider-xl td {
+            .daily-sales-pivot tbody tr.daily-sales-provider-xl th,
+            .daily-sales-pivot tbody tr.daily-sales-provider-xl td,
+            .daily-sales-pivot tbody tr.daily-sales-provider-xl td.is-selected {
                 background: #75b9e6 !important;
                 color: #08253a !important;
             }
 
-            .daily-sales-pivot tbody .daily-sales-provider-telkomsel th,
-            .daily-sales-pivot tbody .daily-sales-provider-telkomsel td {
+            .daily-sales-pivot tbody tr.daily-sales-provider-telkomsel th,
+            .daily-sales-pivot tbody tr.daily-sales-provider-telkomsel td,
+            .daily-sales-pivot tbody tr.daily-sales-provider-telkomsel td.is-selected {
                 background: #e45b62 !important;
                 color: #ffffff !important;
             }
