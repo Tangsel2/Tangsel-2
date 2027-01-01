@@ -42191,19 +42191,25 @@
             }
 
             .daily-sales-pivot tbody .daily-sales-section th {
-                position: static;
+                position: sticky;
+                left: 0;
+                z-index: 4;
                 padding: 7px 10px;
-                background: var(--track);
+                background: rgba(74, 222, 156, .16) !important;
                 color: var(--green);
                 text-align: left;
                 letter-spacing: .08em;
                 font-size: 9px;
+                border-top: 2px solid var(--green);
+                border-bottom: 2px solid var(--green);
             }
 
             .daily-sales-pivot tbody .daily-sales-section td {
-                background: var(--track);
+                background: rgba(74, 222, 156, .10) !important;
                 color: var(--text-strong);
                 font-weight: 800;
+                border-top: 2px solid var(--green);
+                border-bottom: 2px solid var(--green);
             }
 
             .daily-sales-pivot tbody .daily-sales-grand-total th,
@@ -42224,6 +42230,16 @@
             .daily-sales-pivot tbody .daily-sales-brand th {
                 padding-left: 18px;
                 font-weight: 700;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-operator-brand th {
+                padding-left: 30px;
+                color: var(--text-mid);
+                font-weight: 700;
+            }
+
+            .daily-sales-pivot tbody .daily-sales-operator-brand td {
+                background: rgba(74, 222, 156, .045) !important;
             }
 
             .daily-sales-pivot .daily-sales-empty {
@@ -65262,6 +65278,7 @@
                 };
                 const categories = new Map();
                 const brands = new Map();
+                const operatorProviders = new Map();
                 (records || []).forEach(function(record) {
                     const date = String(record[0] || '');
                     if (!dayKeys.has(date) || (state.selectedStore && record[1] !== state.selectedStore))
@@ -65286,6 +65303,14 @@
                         add(brandEntry.cells);
                         brandEntry.total += value;
                         brands.set(brandKey, brandEntry);
+                    }
+                    if (record[2] === 'Operator') {
+                        const provider = operatorBrandLabel(record[3]);
+                        if (provider !== 'Operator Lainnya') {
+                            const providerEntry = operatorProviders.get(provider) || {label: provider, cells: emptyCells()};
+                            add(providerEntry.cells);
+                            operatorProviders.set(provider, providerEntry);
+                        }
                     }
                 });
                 const dateGroups = [];
@@ -65350,6 +65375,13 @@
                 const sortedCategories = Array.from(categories.values()).sort(function(a, b) {
                     return a.label.localeCompare(b.label, 'id');
                 });
+                const operatorProviderRows = ['Indosat', 'XL Axiata', 'Telkomsel'].map(function(provider) {
+                    const entry = operatorProviders.get(provider);
+                    if (!entry)
+                        return '';
+                    const label = provider === 'XL Axiata' ? 'XL' : provider;
+                    return dataRow(label, entry.cells, 'daily-sales-brand daily-sales-operator-brand');
+                }).join('');
                 const sectionRow = function(label, cells) {
                     const totals = byDay.map(function(day) {
                         const cell = cells.get(day.date) || {qty: 0, value: 0};
@@ -65365,7 +65397,8 @@
                     sectionRow('ALL CATEGORY', sumRows(sortedCategories.concat(sortedBrands))) +
                     (sortedCategories.length
                         ? sortedCategories.map(function(category) {
-                            return dataRow(category.label, category.cells, 'daily-sales-category');
+                            const row = dataRow(category.label, category.cells, 'daily-sales-category');
+                            return category.label === 'Operator' ? row + operatorProviderRows : row;
                         }).join('')
                         : '<tr><td class="daily-sales-empty" colspan="' + (1 + byDay.length * 2) + '">Tidak ada transaksi kategori lain pada periode ini.</td></tr>') +
                     sectionRow('BY BRAND', sumRows(sortedBrands)) +
