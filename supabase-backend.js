@@ -437,6 +437,10 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
 
+      if (typeof window.ts2FinishInitialLoading === "function") {
+        window.ts2FinishInitialLoading();
+      }
+      showStatus("Menghubungkan ke Supabase. Data dashboard shared sedang dimuat...", false);
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       if (data.session && !(await isAdmin(data.session.user.id))) {
@@ -446,10 +450,6 @@
         state.adminAuthenticated = true;
         state.locked = false;
       }
-      if (typeof window.ts2FinishInitialLoading === "function") {
-        window.ts2FinishInitialLoading();
-      }
-      showStatus("Menghubungkan ke Supabase. Data dashboard shared sedang dimuat...", false);
       await loadSharedState();
       startPublicStateRefresh();
       showStatus("Dashboard tersambung ke Supabase. Data dashboard dapat dibaca publik.", false);
